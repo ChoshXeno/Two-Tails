@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa1ab6ee9cd42694ea543b57e8edb54a, type: 3}
+  m_Name: Level2Riverside
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.LevelBlockoutProfile
+  profileId: two-tails-level2riverside
+  version: 1
+  level: 3
+  defaults:
+    timeOfDay: TBD
+    weather: TBD
+    lighting: TBD
+    visibilityMode: TBD
+    environmentTheme: TBD
+    artStyle: Cozy Stylized 3D
+    vegetationDensity: TBD
+    assetCategories: []
+    environmentalVfx: TBD
+    boundaryDefaults: TBD
+  allowCosmeticEnvironmentInference: 1
+  additionalDesignNotes: 
+  handoffSource: https://app.notion.com/p/4240be84637f81ffa0c3d10663e843c9
+  handoffVersion: 2026-11-29
+  confirmedGameplayConstraints: 
+  unresolvedSettings: Any defaults labeled TBD and any unspecified gameplay details require confirmation.

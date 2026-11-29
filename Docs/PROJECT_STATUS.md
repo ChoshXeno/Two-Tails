@@ -354,3 +354,12 @@ Follow-up probes confirmed transient rope release before regrab and matching sam
 
 
 
+## Codex-Ready Level Blockout Toolkit — 2026-11-29
+
+Implemented the Editor authoring window, semantic markers, six editable profiles, scene validation and topology-aware JSON export. Read the Notion handoff and checked confirmed defaults into Profile assets. Verified Unity C# compilation, disposable scene save/reopen, creation Undo, filtering state, JSON file export, distinct Tutorial and Level 1 visibility defaults, validation diagnostics and non-readable irregular mesh topology. Full visual sweep, native ProBuilder authoring and player build stripping remain unverified. See [toolkit usage and handoff](Level_Blockout_Toolkit.md).
+## Blockout marker identities and geometry registration
+
+Implemented world-origin marker placement, scene/type high-water numbering, duplicate and move reconciliation, batch static mesh registration, and schema 2 terrain metadata. Unity compilation passed. Two-preview-scene checks passed transformed-parent spawn, independent counters, duplication, move, deletion, geometry preservation, registration Undo and JSON export. Saving the new counters across scene reload or restart remains unverified because an unsaved additive user scene blocked disposable regular-scene testing and preview scenes cannot be saved. See [toolkit notes](Level_Blockout_Toolkit.md).
+## Tutorial Phase 1 playable graybox — 2026-11-30
+
+Saved a separate playable copy from the latest dirty Editor source. Local split screen has authored spawns, per-player cave night mask, two wired climb faces, a provisional trunk seat and death/reset. Controlled Play Mode checks verified grounding, animator and camera targets, zone membership, Monkey mantle and Fox rejection, trunk landing, a controller crossing and individual respawn. The second climb marker has no verified landing and remains a design marker. Full-route manual, rendered cave, touch and old-scene regressions remain untested. The Tutorial-specific Host/Client entry and trunk authority are incomplete. See [delivery and marker mapping](Tutorial_Phase1_Playable.md).

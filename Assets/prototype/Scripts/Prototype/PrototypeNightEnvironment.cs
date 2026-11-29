@@ -36,14 +36,29 @@ namespace TwoTails.Prototype
   private readonly Dictionary<ScriptableRendererFeature,bool> originalNightFeatures=new();
 
 
+  [SerializeField] private BoxCollider[] darkZones = System.Array.Empty<BoxCollider>();
+  [SerializeField] private bool restrictVisionToZones;
   private GameObject ui;
+
+  public bool UsesNightVisionAt(Vector3 feet)
+  {
+   if (!restrictVisionToZones) return true;
+   foreach (var zone in darkZones)
+   {
+    if (zone == null || !zone.enabled || !zone.gameObject.activeInHierarchy) continue;
+    Vector3 local = zone.transform.InverseTransformPoint(feet + Vector3.up) - zone.center;
+    Vector3 half = zone.size * .5f;
+    if (Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z) return true;
+   }
+   return false;
+  }
   private void Awake()
   {
    DeveloperLights=false;FoxNightVision=true;
    CaptureOriginalShadowModes();
-   if(daylight!=null)daylight.enabled=false;
+   if(daylight!=null&&!restrictVisionToZones)daylight.enabled=false;
    ConfigureMoon();
-   ApplyNightShadowPolicy();
+   if(!restrictVisionToZones)ApplyNightShadowPolicy();
   }
   private void OnEnable(){RenderPipelineManager.beginCameraRendering+=BeforeCamera;RenderPipelineManager.endCameraRendering+=AfterCamera;}
   private void Start()
@@ -153,6 +168,7 @@ namespace TwoTails.Prototype
   {
    var follow=camera.GetComponent<PrototypeFollowCamera>();
    var actor=follow!=null&&follow.Target!=null?follow.Target.GetComponent<PrototypeAnimal>():null;
+   if (restrictVisionToZones && (actor == null || !UsesNightVisionAt(actor.transform.position))) return;
    bool fox=actor!=null&&actor.Species==PrototypeSpecies.Fox;
    var cmd=CommandBufferPool.Get("Animal view constants");
    Vector3 position=actor!=null?actor.transform.position:Vector3.zero;
