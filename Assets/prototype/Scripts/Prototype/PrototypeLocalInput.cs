@@ -25,6 +25,8 @@ namespace TwoTails.Prototype
         private static bool EditingText => EventSystem.current?.currentSelectedGameObject?
             .GetComponent<InputField>()?.isFocused == true;
         public event System.Action InteractionPressed;
+        public bool IsInteractHeld => isActiveAndEnabled && hasFocus && !paused && !EditingText &&
+            interact?.IsPressed() == true;
 
         private void Awake()
         {

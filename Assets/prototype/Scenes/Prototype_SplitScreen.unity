@@ -17655,6 +17655,8 @@ MonoBehaviour:
   moonShadows: 2
   suppressRealtimeShadowsAtNight: 1
   suppressScreenSpaceAmbientOcclusionAtNight: 1
+  darkZones: []
+  restrictVisionToZones: 0
 --- !u!4 &1603481409
 Transform:
   m_ObjectHideFlags: 0
@@ -18466,6 +18468,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1678905625}
   - component: {fileID: 1678905626}
+  - component: {fileID: 1678905627}
   m_Layer: 0
   m_Name: Rope B
   m_TagString: Untagged
@@ -18509,6 +18512,33 @@ MonoBehaviour:
   maxAngle: 58
   climbSpeed: 2
   visual: {fileID: 121383195}
+--- !u!114 &1678905627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678905624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3097932776
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &1681076087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19242,6 +19272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1731644742}
   - component: {fileID: 1731644743}
+  - component: {fileID: 1731644744}
   m_Layer: 0
   m_Name: Climb Rope
   m_TagString: Untagged
@@ -19285,6 +19316,33 @@ MonoBehaviour:
   maxAngle: 58
   climbSpeed: 2
   visual: {fileID: 332961016}
+--- !u!114 &1731644744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731644741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2160354767
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &1734917273
 GameObject:
   m_ObjectHideFlags: 0
@@ -21994,6 +22052,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1967790014}
   - component: {fileID: 1967790015}
+  - component: {fileID: 1967790016}
   m_Layer: 0
   m_Name: Rope A
   m_TagString: Untagged
@@ -22037,6 +22096,33 @@ MonoBehaviour:
   maxAngle: 58
   climbSpeed: 2
   visual: {fileID: 1566945880}
+--- !u!114 &1967790016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967790013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 376901029
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &1970818203
 GameObject:
   m_ObjectHideFlags: 0

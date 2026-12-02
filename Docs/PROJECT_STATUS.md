@@ -363,3 +363,21 @@ Implemented world-origin marker placement, scene/type high-water numbering, dupl
 ## Tutorial Phase 1 playable graybox — 2026-11-30
 
 Saved a separate playable copy from the latest dirty Editor source. Local split screen has authored spawns, per-player cave night mask, two wired climb faces, a provisional trunk seat and death/reset. Controlled Play Mode checks verified grounding, animator and camera targets, zone membership, Monkey mantle and Fox rejection, trunk landing, a controller crossing and individual respawn. The second climb marker has no verified landing and remains a design marker. Full-route manual, rendered cave, touch and old-scene regressions remain untested. The Tutorial-specific Host/Client entry and trunk authority are incomplete. See [delivery and marker mapping](Tutorial_Phase1_Playable.md).
+## Level 1 detailed graybox — 2026-12-02
+
+Saved an independent local split-screen Level 1 scene from the authored rough scene. Wired a first pass for E01–E10, with new traversal geometry and a prototype E04/E05 crate loop. Unity compiled and entered Play Mode. Controlled probes passed the first ravine jump, a six-metre lethal landing and the exact threshold, bridge plate states, crate-only transport and recognition of two crates at the tail. A full traversal, physical crate return, complete river reunion, Monkey's P1 return and online authority remain incomplete or unverified. See [Level 1 marker mapping and acceptance checklist](Level1_Detailed_Playable.md).
+## Level 1 Playtest Feedback Pass — 2026-12-02
+
+Applied the latest Notion feedback to the current detailed scene and preserved the original rough scene. The user's E02 pads, speed 6, view radius/fade 2/3 and existing E09 swing anchors matched the pre-edit backup. Authored the river groups, local fall zones, marker-based controls and updated E04–E10 mechanics. Controlled Play Mode probes exercised bridge reversal, torque math, waterwheel cargo, rescue and boarding, ferry and trolley carriage, threshold scope, and Beaver dialogue. Full river navigation, physical two-crate recovery, tree corner traversal and independent Host/Client remain unverified. See [feedback handoff](Level1_Playtest_Feedback.md).
+
+## Level 1 Playtest Round 3 — 2026-12-02
+
+Implemented Monkey access via Geometry/46, the 2.21 s log release delay, bidirectional crate approach geometry, visual fulcrum alignment, individual Otter hints, shared local hold controls for Elevator/Trolley, landing-based fall sampling that resets on recovery, and missing vine root repairs. Controlled Unity Play Mode probes exercised Monkey mantle and Fox rejection, both hold endpoints and cancellation, fall thresholds and physical respawn, hints, Left-route Vine and Crate 2 returning from its far-bank spawn to the actual basin. The full two-crate loop, complete Pattern Match timing, moving-platform boarding from the normal route, and Host/Client remain pending. Level 1 is still a local split-screen scene. See the [Round 3 handoff](Level1_Playtest_Round3.md).
+
+## Level 1 DeathZone and seesaw correction — 2026-12-02
+
+Implemented four authored DeathZone triggers with independent respawns, and a midpoint physical hinge with contact loads for E04. Unity Play Mode verified all four triggers, axle settling, weight-dependent torque, both crates pushed up from the basin floor and retained, Reset, ordinary one-load Platform 1 access and consecutive dual-load Platform 2 access. A deliberately far-tail single crate still permits a timed Platform 2 bypass. Full E04/E05 progression into Otter Pond and Host/Client remain unverified. See the [correction handoff and measurements](Level1_DeathZone_Seesaw.md).
+
+## E04 seesaw balance follow-up — 2026-12-02
+
+Added a bounded tail bay and side loading ramp, corrected support carry at the rising deck and sampled the grounded footprint at edges. Unity Play Mode reproduced the original tail-animal bypass in both roles and verified that the tested extreme one-animal and one-crate configurations could no longer reach Platform 2. Both animals reached Platform 1 with one crate kept loaded, and reached the main Platform 2 cliff in sequence after two crates were physically pushed into the bay. Full level progression and networking remain outside those checks. See the [balance settings and measurements](Level1_Seesaw_Balance.md).

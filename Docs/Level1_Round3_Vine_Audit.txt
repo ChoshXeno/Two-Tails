@@ -1,0 +1,16 @@
+Asset | Rope | Online | Local roots | Owner | NetworkTransform | Visual | Prefab / overrides | Length
+Assets/prototype/Scenes/Prototype_SplitScreen.unity | Climb Rope | False | 1 | Climb Rope | False | True | NotAPrefab/False | 5
+Assets/prototype/Scenes/Prototype_SplitScreen.unity | Rope A | False | 1 | Rope A | False | True | NotAPrefab/False | 5.6
+Assets/prototype/Scenes/Prototype_SplitScreen.unity | Rope B | False | 1 | Rope B | False | True | NotAPrefab/False | 5.6
+Assets/prototype/Scenes/Prototype_OnlineTest.unity | Climb Rope | True | 1 | Climb Rope | False | True | NotAPrefab/False | 5
+Assets/prototype/Scenes/Prototype_OnlineTest.unity | Rope A | True | 1 | Rope A | False | True | NotAPrefab/False | 5.6
+Assets/prototype/Scenes/Prototype_OnlineTest.unity | Rope B | True | 1 | Rope B | False | True | NotAPrefab/False | 5.6
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 1 | False | 1 | Vine 1 | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 2 | False | 1 | Vine 2 | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 3 | False | 1 | Vine 3 | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 4 | False | 1 | Vine 4 | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 5 (disabled) | False | 1 | Vine 5 (disabled) | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Vine 6 (disabled) | False | 1 | Vine 6 (disabled) | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | Left-route Vine | False | 1 | Left-route Vine | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | East Branch Vine | False | 1 | East Branch Vine | False | True | NotAPrefab/False | 5.5
+Assets/Scenes/Greybox/Level 1 (Night Level)/Level1_DetailedPlayableGreybox.unity | East Branch Vine (1) | False | 1 | East Branch Vine (1) | False | True | NotAPrefab/False | 5.5

@@ -16,6 +16,13 @@ namespace TwoTails.Prototype
 
         private void Update()
         {
+            string hint = interactor != null ? interactor.GetComponent<PrototypeMotor>()?.ContextHint : null;
+            if (!string.IsNullOrEmpty(hint))
+            {
+                label.text = hint;
+                previous = null;
+                return;
+            }
             var mechanics=interactor!=null?interactor.GetComponent<AnimalMechanicsActor>():null;
             if(mechanics!=null&&!string.IsNullOrEmpty(mechanics.Prompt)){label.text=(debugPlayer?"0: ":"E / Interact: ")+mechanics.Prompt;previous=null;return;}
             var feedback = interactor != null && interactor.isActiveAndEnabled

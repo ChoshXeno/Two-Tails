@@ -8,6 +8,18 @@ namespace TwoTails.Editor
 {
     public static class PrototypeRopeCourseSetup
     {
+        internal static void ConfigureRope(GameObject rope, Transform visual, float length, bool online)
+        {
+            if (rope.GetComponentInParent<NetworkObject>(true) == null)
+                rope.AddComponent<NetworkObject>();
+
+            var settings = new SerializedObject(rope.AddComponent<PrototypeSwingRope>());
+            settings.FindProperty("online").boolValue = online;
+            settings.FindProperty("length").floatValue = length;
+            settings.FindProperty("visual").objectReferenceValue = visual;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         public static void Save()
         {
             var previous = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
@@ -42,12 +54,7 @@ namespace TwoTails.Editor
                         var mesh = Cube("Rope Visual", rope.transform, anchor + Vector3.down * (length * .5f),
                             new Vector3(.12f, length, .12f), wood);
                         Object.DestroyImmediate(mesh.GetComponent<Collider>());
-                        if (online) rope.AddComponent<NetworkObject>();
-                        var settings = new SerializedObject(rope.AddComponent<PrototypeSwingRope>());
-                        settings.FindProperty("online").boolValue = online;
-                        settings.FindProperty("length").floatValue = length;
-                        settings.FindProperty("visual").objectReferenceValue = mesh.transform;
-                        settings.ApplyModifiedPropertiesWithoutUndo();
+                        ConfigureRope(rope, mesh.transform, length, online);
                     }
                     Cube("Safety Floor", root, new Vector3(33, -.25f, -10), new Vector3(21, .5f, 8), stone);
                     Cube("Launch Step", root, new Vector3(24.3f,.3f,-10), new Vector3(1,.6f,2.8f), stone);

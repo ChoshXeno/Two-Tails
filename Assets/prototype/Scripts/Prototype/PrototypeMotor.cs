@@ -64,11 +64,16 @@ namespace TwoTails.Prototype
         internal Vector3 MantleEdge { get; private set; }
         internal float MantleProgress => mantleElapsed / MantleSeconds;
         private float deathUntil;
+        public bool IsRecovering => Time.time < deathUntil;
+        public int RecoveryRevision { get; private set; }
+        internal bool HoldingPuzzleLever { get; set; }
+        internal string ContextHint { get; set; }
         private PrototypeMotion MonkeyMotion
         {
             get
             {
                 if (Time.time < deathUntil) return PrototypeMotion.Death;
+                if (HoldingPuzzleLever) return PrototypeMotion.Pull;
                 if (IsGripping)
                     return gripDirection < -.1f ? PrototypeMotion.Pull : PrototypeMotion.Push;
                 if (IsOnRope) return Mathf.Abs(ropeClimb) > .01f ? PrototypeMotion.Vine_Climb : PrototypeMotion.Rope;
@@ -191,18 +196,42 @@ namespace TwoTails.Prototype
             if (grip != null) grip.Submit(this, false, Vector3.zero);
             grip = null;
         }
+        public event System.Action<ControllerColliderHit> CollisionContact;
+
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
             if (hit.collider.TryGetComponent<CooperativeWeightBox>(out var box)) box.Push(this);
             if (hit.collider.TryGetComponent<ElephantFreePushBlock>(out var freeBlock)) freeBlock.TryPush(this, hit.moveDirection);
+            CollisionContact?.Invoke(hit);
         }
-        public void Warp(Vector3 position){ClearRope();GetComponent<PrototypeSwimmer>()?.ResetState();ClearPendingInput();climbing=null;climbReattachAt=0;verticalSpeed=0;jumpsUsed=0;controller.enabled=false;transform.position=position;controller.enabled=true;}
+        public void Warp(Vector3 position){RecoveryRevision++;HoldingPuzzleLever=false;ClearRope();GetComponent<PrototypeSwimmer>()?.ResetState();ClearPendingInput();climbing=null;climbReattachAt=0;verticalSpeed=0;jumpsUsed=0;controller.enabled=false;transform.position=position;controller.enabled=true;}
         public void Ride(Vector3 delta){if(enabled&&controller.enabled&&!IsClimbing&&verticalSpeed<=0)controller.Move(delta);}
         public void ResetToSpawn()
         {
+            RecoveryRevision++;
+            HoldingPuzzleLever = false;
             ClearRope(); ClearPendingInput(); GetComponent<PrototypeSwimmer>()?.ResetState(); climbing=null; climbReattachAt=0; verticalSpeed=0; jumpsUsed=0;
             controller.enabled=false; transform.position=spawnPosition; controller.enabled=true;
         }
+
+        public void FallDeath()
+        {
+            DieAndRespawn(null);
+        }
+
+        public void DieAndRespawn(Transform destination)
+        {
+            if (IsRecovering || !isActiveAndEnabled || !controller.enabled) return;
+            deathUntil = Time.time + .65f;
+            if (destination != null) Warp(destination.position);
+            else ResetToSpawn();
+        }
+
+        public bool CanLoadMovingSupport => isActiveAndEnabled && controller != null && controller.enabled &&
+            controller.isGrounded && !IsRecovering && verticalSpeed <= 0f && !IsOnRope && !IsClimbing && !IsGripping;
+
+        internal bool CanFollowSeesaw => isActiveAndEnabled && controller != null && controller.enabled &&
+            !jumpPending && !IsRecovering && verticalSpeed <= 0f && !IsOnRope && !IsClimbing && !IsGripping;
         internal const float RopeGripHeight = 1.25f;
         private PrototypeSwingRope rope, releasedRope;
         private float ropeDepth, ropeClimb, regrabAt;
