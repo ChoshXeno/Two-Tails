@@ -13,6 +13,15 @@ Shader "Two Tails/Stylized Spline River"
         _Opacity("Water Opacity", Range(0,1)) = .8
         _PatternScale("Surface Pattern Scale", Float) = 1
         _PatternIntensity("Surface Pattern Intensity", Range(0,1)) = .4
+        _WaveFrequency("Wave Frequency", Float) = 1
+        _WaveStrength("Wave Strength", Range(0,2)) = .45
+        _WaveAnimationSpeed("Wave Animation Speed", Float) = .25
+        _WaveStretch("Wave Stretch", Float) = 1
+        _Smoothness("Smoothness", Range(0,1)) = .77
+        _SpecularIntensity("Specular Intensity", Range(0,2)) = .65
+        _FresnelStrength("Fresnel Strength", Range(0,2)) = .3
+        _FresnelPower("Fresnel Power", Float) = 4
+        _EnvironmentReflectionIntensity("Environment Reflection Intensity", Range(0,1)) = .25
         _IntersectionEnabled("Enable Intersection Foam", Float) = 1
         _FoamWidth("Foam Distance", Float) = .35
         _FoamAnimationSpeed("Foam Animation Speed", Float) = .4
@@ -32,6 +41,7 @@ Shader "Two Tails/Stylized Spline River"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "../../prototype/Shaders/PrototypeVisibility.hlsl"
@@ -41,26 +51,41 @@ Shader "Two Tails/Stylized Spline River"
             float _FlowSpeed, _FoamIntensity, _FoamScale;
             float _Opacity, _PatternScale, _PatternIntensity, _IntersectionEnabled, _FoamWidth;
             float _FoamAnimationSpeed, _FoamSoftness, _EdgeEnabled, _EdgeWidth, _EdgeIntensity;
+            float _WaveFrequency, _WaveStrength, _WaveAnimationSpeed, _WaveStretch;
+            float _Smoothness, _SpecularIntensity, _FresnelStrength, _FresnelPower, _EnvironmentReflectionIntensity;
             CBUFFER_END
             TEXTURE2D(_WaveNormal); SAMPLER(sampler_WaveNormal);
-            struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float2 uv : TEXCOORD1; };
+            struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD2; float3 tangentWS : TEXCOORD3; float3 bitangentWS : TEXCOORD4; float2 uv : TEXCOORD1; };
             Varyings Vert(Attributes input)
             {
                 Varyings output;
                 output.positionWS = TransformObjectToWorld(input.positionOS);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
+                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                output.tangentWS = TransformObjectToWorldDir(input.tangentOS.xyz);
+                output.bitangentWS = cross(output.normalWS, output.tangentWS) * input.tangentOS.w;
                 output.uv = input.uv;
                 return output;
             }
             half4 Frag(Varyings input) : SV_Target
             {
                 float2 flow = float2(input.uv.x, input.uv.y - _Time.y * _FlowSpeed) * _RiverTiling.xy;
-                half3 a = UnpackNormal(SAMPLE_TEXTURE2D(_WaveNormal, sampler_WaveNormal, flow * _PatternScale));
+                float2 waveUV = flow * float2(1, 1 / max(_WaveStretch,.1)) * _WaveFrequency * _PatternScale;
+                half3 a = UnpackNormal(SAMPLE_TEXTURE2D(_WaveNormal, sampler_WaveNormal,
+                    waveUV + float2(0,-_Time.y * _WaveAnimationSpeed)));
                 half3 b = UnpackNormal(SAMPLE_TEXTURE2D(_WaveNormal, sampler_WaveNormal,
-                    flow * (_PatternScale * .35) + float2(.27,.43)));
+                    waveUV * .35 + float2(.27,.43 - _Time.y * _WaveAnimationSpeed * .45)));
                 // Bitgem's normal blend, with both layers transported in river UV space.
                 half3 wave = normalize(half3(a.xy + b.xy, a.z * b.z));
+                half3 normalWS = normalize(input.normalWS * wave.z +
+                    (input.tangentWS * wave.x + input.bitangentWS * wave.y) * _WaveStrength);
+                half3 viewDir = normalize(GetWorldSpaceViewDir(input.positionWS));
+                Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                half3 halfDir = normalize(viewDir + mainLight.direction);
+                half specular = pow(saturate(dot(normalWS, halfDir)), lerp(8, 128, _Smoothness))
+                    * _SpecularIntensity * mainLight.distanceAttenuation * mainLight.shadowAttenuation;
+                half fresnel = pow(1 - saturate(dot(normalWS, viewDir)), _FresnelPower) * _FresnelStrength;
                 float gap = 1000;
                 if (_IntersectionEnabled > .5)
                 {
@@ -80,6 +105,9 @@ Shader "Two Tails/Stylized Spline River"
                     min(input.uv.x, 1 - input.uv.x) + noise * _EdgeWidth * .5)) * _EdgeEnabled * _EdgeIntensity;
                 half3 color = lerp(_WaterColor.rgb, _DeepColor.rgb, saturate(gap / 3));
                 color *= 1 + wave.x * _PatternIntensity;
+                color += mainLight.color * specular + _FoamColor.rgb * fresnel * .3;
+                color += GlossyEnvironmentReflection(reflect(-viewDir, normalWS), _Smoothness, 1)
+                    * _EnvironmentReflectionIntensity * fresnel;
                 half foam = saturate(max(contact, edge) * _FoamIntensity);
                 color = lerp(color, _FoamColor.rgb, foam);
                 float visibility = AnimalVisibility(input.positionWS);

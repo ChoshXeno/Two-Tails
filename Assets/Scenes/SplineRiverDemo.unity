@@ -337,7 +337,7 @@ Transform:
   m_GameObject: {fileID: 103585799}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.58, y: -0.119, z: 17.79}
+  m_LocalPosition: {x: 5.58, y: -0.747, z: 17.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -655,6 +655,7 @@ MonoBehaviour:
   samplingDistance: 0.6
   surfaceOffset: 0.03
   autoRebuild: 1
+  bakedMesh: {fileID: 4300000, guid: 261e2d3b8f163a94aa984cf7031ef5b7, type: 2}
   widthOverrides:
   - 4
   - 5
@@ -662,23 +663,34 @@ MonoBehaviour:
   - 3
   - 5
   - 6
+  additionalSplineWidths: []
   waterMaterial: {fileID: 2100000, guid: 1398c5d5f6bc7f5498eae6deb20b28af, type: 2}
-  waterColor: {r: 0.05, g: 0.48, b: 0.63, a: 1}
-  deepWaterColor: {r: 0.049, g: 0.213, b: 0.453, a: 1}
+  materialControl: 1
+  waterColor: {r: 0.049999967, g: 0.47999996, b: 0.63, a: 1}
+  deepWaterColor: {r: 0.048999958, g: 0.21299994, b: 0.453, a: 1}
   waterOpacity: 0.8
   surfacePatternScale: 1
   surfacePatternIntensity: 0.4
-  waveNormal: {fileID: 2800000, guid: f87d53fcaf34530488b706ee35d9b519, type: 3}
+  waveNormal: {fileID: 0}
+  waveFrequency: 1
+  waveStrength: 1
+  waveAnimationSpeed: 0.25
+  waveStretch: 1
+  smoothness: 0.57
+  specularIntensity: 0.65
+  fresnelStrength: 0.3
+  fresnelPower: 4
+  environmentReflectionIntensity: 0.25
   flowSpeed: 1
   reverseFlow: 0
   uvTiling: {x: 1, y: 0.35}
   foamColor: {r: 0.85, g: 0.96, b: 1, a: 1}
-  foamIntensity: 1
-  foamScale: 2
+  foamIntensity: 0.55
+  foamScale: 5
   enableIntersectionFoam: 1
-  foamWidth: 1
+  foamWidth: 0.35
   foamAnimationSpeed: 0.4
-  foamSoftness: 1
+  foamSoftness: 0.25
   enableRiverEdgeFoam: 1
   edgeFoamWidth: 0.035
   edgeFoamIntensity: 0.35
@@ -739,7 +751,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1245863870}
-  m_Mesh: {fileID: 4300000, guid: 261e2d3b8f163a94aa984cf7031ef5b7, type: 2}
+  m_Mesh: {fileID: 0}
 --- !u!114 &1245863874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -793,107 +805,89 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -2.6689284
+        z: -2.7900898
       TangentOut:
         x: 0
         y: 0
-        z: 2.8982742
+        z: 3.1472902
       Rotation:
         value:
-          x: 0
-          y: 0.13919637
-          z: 0
-          w: 0.99026483
+          x: 0.0012401708
+          y: 0.08089224
+          z: -0.000100599915
+          w: 0.99672204
     - Position:
-        x: 5
-        y: 0
-        z: 16
+        x: 3.24
+        y: -0.05
+        z: 17.65
       TangentIn:
         x: -0
         y: -0
-        z: -3.082207
+        z: -2.7178767
       TangentOut:
         x: 0
         y: 0
-        z: 3.082207
+        z: 1.9317094
       Rotation:
         value:
-          x: 0.053123757
-          y: 0.19377954
-          z: -0.010509218
-          w: 0.97954935
+          x: 0.08157515
+          y: 0.05374978
+          z: -0.014734863
+          w: 0.9951077
     - Position:
-        x: 7
-        y: -2
-        z: 25
+        x: 2.64
+        y: -1.65
+        z: 22.5
       TangentIn:
         x: -0
         y: -0
-        z: -3.00068
+        z: -1.9559615
       TangentOut:
         x: 0
         y: 0
-        z: 2.7739623
+        z: 2.6900249
       Rotation:
         value:
-          x: 0.084128514
-          y: 0.05501183
-          z: -0.01620914
-          w: 0.99480313
+          x: 0.11303
+          y: 0.034467336
+          z: -0.15703681
+          w: 0.98049766
     - Position:
-        x: 7
-        y: -3
-        z: 33
+        x: 4.39
+        y: -3.08
+        z: 31.96
       TangentIn:
         x: -0
         y: -0
-        z: -2.6770284
+        z: -3.2896585
       TangentOut:
         x: 0
         y: 0
-        z: 2.6666718
+        z: 3.4105296
       Rotation:
         value:
-          x: 0.031083738
-          y: 0.0000000073894455
-          z: 6.9119105e-10
-          w: 0.9995167
+          x: 0.03366085
+          y: 0.09472194
+          z: 0.0022289616
+          w: 0.994932
     - Position:
-        x: 7
-        y: -3
-        z: 41
+        x: 6.44
+        y: -2.93
+        z: 42.21
       TangentIn:
         x: -0
         y: -0
-        z: -1.8874103
+        z: -1.0454066
       TangentOut:
         x: 0
         y: 0
-        z: 1.0337776
+        z: 1.0454066
       Rotation:
         value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
-    - Position:
-        x: 7
-        y: -3
-        z: 43.4
-      TangentIn:
-        x: 0
-        y: 0
-        z: -0.8
-      TangentOut:
-        x: 0
-        y: 0
-        z: 0.8
-      Rotation:
-        value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
+          x: -0.0066512944
+          y: 0.09856925
+          z: 0.005636494
+          w: 0.99509203
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -906,8 +900,6 @@ MonoBehaviour:
     - Mode: 0
       Tension: 0.5
     - Mode: 0
-      Tension: 0.5
-    - Mode: 2
       Tension: 0.5
     m_Closed: 0
     m_IntData:
@@ -1075,7 +1067,7 @@ Transform:
   m_GameObject: {fileID: 1334665000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.18, y: -2.69, z: 30.43}
+  m_LocalPosition: {x: -2.88, y: 0.1, z: 6.95}
   m_LocalScale: {x: 2, y: 1, z: 8}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1187,7 +1179,7 @@ Transform:
   m_GameObject: {fileID: 1447499604}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 5}
+  m_LocalPosition: {x: 0, y: -0.65, z: 5}
   m_LocalScale: {x: 8, y: 0.2, z: 14}
   m_ConstrainProportionsScale: 0
   m_Children: []

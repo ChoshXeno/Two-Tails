@@ -20,7 +20,7 @@ namespace TwoTails.Rivers
             Spline.Changed += (spline, _, _) =>
             {
                 foreach (var river in Object.FindObjectsByType<SplineRiver>(FindObjectsSortMode.None))
-                    if (river.autoRebuild && river.GetComponent<SplineContainer>().Spline == spline) Queue(river);
+                    if (river.autoRebuild && river.GetComponent<SplineContainer>().Splines.Any(item => item == spline)) Queue(river);
             };
             EditorApplication.update += UpdatePreviews;
             AssemblyReloadEvents.beforeAssemblyReload += ReleasePreviews;
@@ -30,6 +30,7 @@ namespace TwoTails.Rivers
                 if (state == PlayModeStateChange.EnteredEditMode) QueueLoaded();
             };
             EditorSceneManager.sceneOpened += (_, _) => QueueLoaded();
+            EditorApplication.hierarchyChanged += QueueLoaded;
             Undo.undoRedoPerformed += QueueLoaded;
             EditorApplication.delayCall += QueueLoaded;
         }
@@ -59,7 +60,13 @@ namespace TwoTails.Rivers
 
         private static void Release(SplineRiver river)
         {
-            if (Previews.Remove(river, out var mesh)) DestroyImmediate(mesh);
+            if (!Previews.Remove(river, out var mesh)) return;
+            if (river)
+            {
+                var filter = river.GetComponent<MeshFilter>();
+                if (filter && filter.sharedMesh == mesh) filter.sharedMesh = river.bakedMesh;
+            }
+            if (mesh) DestroyImmediate(mesh);
         }
 
         private static void ReleasePreviews()
@@ -68,90 +75,99 @@ namespace TwoTails.Rivers
             Pending.Clear();
         }
 
-        // Draw a transient preview independently of the serialized MeshFilter asset.
-        [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-        private static void DrawPreview(SplineRiver river, GizmoType flags)
-        {
-            if (Application.isPlaying || !Previews.TryGetValue(river, out var mesh) || !mesh) return;
-            if (river.GetComponent<MeshFilter>().sharedMesh) return;
-            if (river.waterMaterial && river.waterMaterial.SetPass(0))
-                Graphics.DrawMeshNow(mesh, river.transform.localToWorldMatrix);
-        }
-
         private static void Preview(SplineRiver river)
         {
-            Release(river);
+            var filter = river.GetComponent<MeshFilter>();
+            if (!river.bakedMesh && filter.sharedMesh && AssetDatabase.Contains(filter.sharedMesh))
+            {
+                river.bakedMesh = filter.sharedMesh;
+                EditorUtility.SetDirty(river);
+            }
             var mesh = Generate(river);
+            if (Previews.Remove(river, out var old))
+            {
+                if (filter.sharedMesh == old) filter.sharedMesh = null;
+                if (old) DestroyImmediate(old);
+            }
             if (mesh)
             {
                 mesh.hideFlags = HideFlags.HideAndDontSave;
                 Previews.Add(river, mesh);
+                filter.sharedMesh = mesh;
             }
+            else filter.sharedMesh = null;
             river.ApplyAppearance();
             SceneView.RepaintAll();
         }
 
         public static Mesh Generate(SplineRiver river)
         {
-            var spline = river.GetComponent<SplineContainer>().Spline;
-            if (spline.Count < 2 || spline.Closed) return null;
-            var centers = new List<Vector3>();
-            var widths = new List<float>();
+            var container = river.GetComponent<SplineContainer>();
+            if (!container) return null;
+            var vertices = new List<Vector3>();
+            var uv = new List<Vector2>();
+            var triangles = new List<int>();
             var frame = river.transform;
-            for (int curve = 0; curve < spline.Count - 1; curve++)
+            for (int splineIndex = 0; splineIndex < container.Splines.Count; splineIndex++)
             {
-                var bezier = spline.GetCurve(curve);
-                var length = Vector3.Distance(frame.TransformPoint((Vector3)bezier.P0), frame.TransformPoint((Vector3)bezier.P1))
-                    + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P1), frame.TransformPoint((Vector3)bezier.P2))
-                    + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P2), frame.TransformPoint((Vector3)bezier.P3));
-                int steps = Mathf.Clamp(Mathf.CeilToInt(length / Mathf.Max(.1f, river.samplingDistance)), 2, 512);
-                for (int i = curve == 0 ? 0 : 1; i <= steps; i++)
+                var spline = container.Splines[splineIndex];
+                if (spline.Count < 2 || spline.Closed) continue;
+                var centers = new List<Vector3>();
+                var widths = new List<float>();
+                for (int curve = 0; curve < spline.Count - 1; curve++)
                 {
-                    float t = (float)i / steps;
-                    var point = frame.TransformPoint((Vector3)CurveUtility.EvaluatePosition(bezier, t));
-                    if (centers.Count > 0 && (centers[^1] - point).sqrMagnitude < .000001f) continue;
-                    centers.Add(point);
-                    widths.Add(Mathf.SmoothStep(river.Width(curve), river.Width(curve + 1), t));
-                    if (centers.Count > 8192) return null;
-                }
-            }
-            int count = centers.Count;
-            if (count < 2) return null;
-            var vertices = new Vector3[count * 2];
-            var uv = new Vector2[vertices.Length];
-            var triangles = new int[(count - 1) * 6];
-            Vector3 side = Vector3.right;
-            float distance = 0;
-            for (int i = 0; i < count; i++)
-            {
-                var previous = centers[Mathf.Max(i - 1, 0)];
-                var next = centers[Mathf.Min(i + 1, count - 1)];
-                distance += Vector3.Distance(previous, centers[i]);
-                var tangent = Vector3.ProjectOnPlane(next - previous, Vector3.up);
-                if (tangent.sqrMagnitude > .000001f) side = Vector3.Cross(Vector3.up, tangent.normalized);
-                var center = centers[i] + Vector3.up * river.surfaceOffset;
-                float half = Mathf.Max(.05f, widths[i] * .5f);
-                if (i > 0 && i < count - 1)
-                {
-                    var incoming = Vector3.ProjectOnPlane(centers[i] - previous, Vector3.up);
-                    var outgoing = Vector3.ProjectOnPlane(next - centers[i], Vector3.up);
-                    float cross = Vector3.Cross(incoming, outgoing).magnitude;
-                    if (cross > .00001f)
+                    var bezier = spline.GetCurve(curve);
+                    var length = Vector3.Distance(frame.TransformPoint((Vector3)bezier.P0), frame.TransformPoint((Vector3)bezier.P1))
+                        + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P1), frame.TransformPoint((Vector3)bezier.P2))
+                        + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P2), frame.TransformPoint((Vector3)bezier.P3));
+                    int steps = Mathf.Clamp(Mathf.CeilToInt(length / Mathf.Max(.1f, river.samplingDistance)), 2, 512);
+                    for (int i = curve == 0 ? 0 : 1; i <= steps; i++)
                     {
-                        float radius = incoming.magnitude * outgoing.magnitude * (incoming + outgoing).magnitude / (2 * cross);
-                        half = Mathf.Min(half, .8f * radius);
+                        float t = (float)i / steps;
+                        var point = frame.TransformPoint((Vector3)CurveUtility.EvaluatePosition(bezier, t));
+                        if (centers.Count > 0 && (centers[^1] - point).sqrMagnitude < .000001f) continue;
+                        centers.Add(point);
+                        widths.Add(Mathf.SmoothStep(river.Width(splineIndex, curve), river.Width(splineIndex, curve + 1), t));
+                        if (centers.Count + vertices.Count / 2 > 8192) return null;
                     }
                 }
-                vertices[2*i] = frame.InverseTransformPoint(center - side * half);
-                vertices[2*i+1] = frame.InverseTransformPoint(center + side * half);
-                uv[2*i] = new Vector2(0, distance);
-                uv[2*i+1] = new Vector2(1, distance);
-                if (i == count - 1) continue;
-                int v = 2*i, j = 6*i;
-                triangles[j] = v; triangles[j+1] = v+2; triangles[j+2] = v+1;
-                triangles[j+3] = v+1; triangles[j+4] = v+2; triangles[j+5] = v+3;
+                int count = centers.Count;
+                if (count < 2) continue;
+                int firstVertex = vertices.Count;
+                Vector3 side = Vector3.right;
+                float distance = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    var previous = centers[Mathf.Max(i - 1, 0)];
+                    var next = centers[Mathf.Min(i + 1, count - 1)];
+                    distance += Vector3.Distance(previous, centers[i]);
+                    var tangent = Vector3.ProjectOnPlane(next - previous, Vector3.up);
+                    if (tangent.sqrMagnitude > .000001f) side = Vector3.Cross(Vector3.up, tangent.normalized);
+                    var center = centers[i] + Vector3.up * river.surfaceOffset;
+                    float half = Mathf.Max(.05f, widths[i] * .5f);
+                    if (i > 0 && i < count - 1)
+                    {
+                        var incoming = Vector3.ProjectOnPlane(centers[i] - previous, Vector3.up);
+                        var outgoing = Vector3.ProjectOnPlane(next - centers[i], Vector3.up);
+                        float cross = Vector3.Cross(incoming, outgoing).magnitude;
+                        if (cross > .00001f)
+                        {
+                            float radius = incoming.magnitude * outgoing.magnitude * (incoming + outgoing).magnitude / (2 * cross);
+                            half = Mathf.Min(half, .8f * radius);
+                        }
+                    }
+                    vertices.Add(frame.InverseTransformPoint(center - side * half));
+                    vertices.Add(frame.InverseTransformPoint(center + side * half));
+                    uv.Add(new Vector2(0, distance));
+                    uv.Add(new Vector2(1, distance));
+                    if (i == count - 1) continue;
+                    int v = firstVertex + 2 * i;
+                    triangles.Add(v); triangles.Add(v + 2); triangles.Add(v + 1);
+                    triangles.Add(v + 1); triangles.Add(v + 2); triangles.Add(v + 3);
+                }
             }
-            var mesh = new Mesh { name = river.name + " Surface", vertices = vertices, uv = uv, triangles = triangles };
+            if (vertices.Count < 4) return null;
+            var mesh = new Mesh { name = river.name + " Surface", vertices = vertices.ToArray(), uv = uv.ToArray(), triangles = triangles.ToArray() };
             mesh.RecalculateNormals();
             mesh.RecalculateTangents();
             mesh.RecalculateBounds();
@@ -161,12 +177,47 @@ namespace TwoTails.Rivers
         public override void OnInspectorGUI()
         {
             var river = (SplineRiver)target;
-            if (DrawDefaultInspector())
+            serializedObject.Update();
+            void Field(string name) => EditorGUILayout.PropertyField(serializedObject.FindProperty(name), true);
+            EditorGUILayout.LabelField("River Geometry", EditorStyles.boldLabel);
+            EditorGUI.BeginChangeCheck();
+            foreach (var name in new[] { "defaultWidth", "samplingDistance", "surfaceOffset", "autoRebuild", "widthOverrides", "additionalSplineWidths" }) Field(name);
+            bool geometryChanged = EditorGUI.EndChangeCheck();
+            Field("waterMaterial");
+            Field("materialControl");
+            EditorGUILayout.HelpBox(river.materialControl == RiverMaterialControl.UseMaterialSettings
+                ? "Appearance is controlled by the shared Material asset."
+                : "Appearance is controlled by this river's overrides.", MessageType.Info);
+            if (river.materialControl == RiverMaterialControl.OverridePerRiver)
+                foreach (var name in new[] { "waterColor", "deepWaterColor", "waterOpacity", "surfacePatternScale",
+                    "surfacePatternIntensity", "waveNormal", "waveFrequency", "waveStrength",
+                    "waveAnimationSpeed", "waveStretch", "smoothness", "specularIntensity",
+                    "fresnelStrength", "fresnelPower", "environmentReflectionIntensity",
+                    "flowSpeed", "reverseFlow", "uvTiling", "foamColor", "foamIntensity", "foamScale",
+                    "enableIntersectionFoam", "foamWidth", "foamAnimationSpeed", "foamSoftness",
+                    "enableRiverEdgeFoam", "edgeFoamWidth", "edgeFoamIntensity" }) Field(name);
+            Field("showFlowDirectionGizmos");
+            if (serializedObject.ApplyModifiedProperties())
             {
                 river.ApplyAppearance();
-                if (river.autoRebuild) Queue(river);
+                if (geometryChanged && river.autoRebuild) Queue(river);
+            }
+            if (GUILayout.Button("Copy Settings from Material"))
+            {
+                Undo.RecordObject(river, "Copy River Material Settings");
+                river.CopySettingsFromMaterial();
+            }
+            if (GUILayout.Button("Reset Overrides"))
+            {
+                Undo.RecordObject(river, "Reset River Overrides");
+                river.materialControl = RiverMaterialControl.UseMaterialSettings;
+                river.ApplyAppearance();
             }
             using var disabled = new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode);
+            if (!river.GetComponent<SplineContainer>().Splines.Any(s => s.Count >= 2 && !s.Closed))
+                EditorGUILayout.HelpBox("Draw at least two distinct knots on an open spline to generate a river surface.", MessageType.Info);
+            if (river.bakedMesh && river.GetComponent<MeshFilter>().sharedMesh != river.bakedMesh)
+                EditorGUILayout.HelpBox("The editable mesh differs from the baked asset. Bake a new mesh before building a player.", MessageType.Warning);
             if (GUILayout.Button("Rebuild Mesh")) Preview(river);
             if (GUILayout.Button("Bake Mesh")) Bake(river);
             if (GUILayout.Button("Clear Generated Mesh"))
@@ -197,49 +248,42 @@ namespace TwoTails.Rivers
         private static void SaveMesh(SplineRiver river, string path)
         {
             var filter = river.GetComponent<MeshFilter>();
-            var existing = AssetDatabase.LoadMainAssetAtPath(path);
-            if (existing && existing != filter.sharedMesh)
-                throw new System.InvalidOperationException("Choose an unused path or this river's assigned mesh.");
+            path = AssetDatabase.GenerateUniqueAssetPath(path);
             var generated = Generate(river);
             if (!generated) throw new System.InvalidOperationException("Use an open spline with at least two distinct knots and fewer than 8193 samples.");
             Undo.RecordObject(filter, "Bake River Mesh");
-            if (existing is Mesh mesh)
-            {
-                Undo.RecordObject(mesh, "Update River Mesh");
-                EditorUtility.CopySerialized(generated, mesh);
-                DestroyImmediate(generated);
-                EditorUtility.SetDirty(mesh);
-                filter.sharedMesh = mesh;
-            }
-            else
-            {
-                AssetDatabase.CreateAsset(generated, path);
-                filter.sharedMesh = generated;
-            }
+            Undo.RecordObject(river, "Bake River Mesh");
+            AssetDatabase.CreateAsset(generated, path);
+            filter.sharedMesh = generated;
+            river.bakedMesh = generated;
+            Release(river);
             EditorSceneManager.MarkSceneDirty(river.gameObject.scene);
-            AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("GameObject/Two Tails/Environment/Create Spline River")]
         [MenuItem("GameObject/Two Tails/Environment/Spline River")]
         private static void CreateMenu(MenuCommand command)
         {
-            var river = Create();
-            GameObjectUtility.SetParentAndAlign(river.gameObject, command.context as GameObject);
+            var river = Create(false);
+            if (command.context is GameObject parent) Undo.SetTransformParent(river.transform, parent.transform, "Parent Spline River");
             Selection.activeGameObject = river.gameObject;
             Queue(river);
         }
 
-        private static SplineRiver Create()
+        private static SplineRiver Create(bool demo = true)
         {
             var go = new GameObject("Spline River");
             Undo.RegisterCreatedObjectUndo(go, "Create Spline River");
             var river = Undo.AddComponent<SplineRiver>(go);
             var spline = go.GetComponent<SplineContainer>().Spline;
             spline.Clear();
-            foreach (var point in new[] { new float3(0,0,0), new float3(0,0,8), new float3(5,0,16),
-                new float3(7,-2,25), new float3(7,-3,33), new float3(7,-3,41) })
-                spline.Add(new BezierKnot(point), TangentMode.AutoSmooth);
-            river.widthOverrides = new[] { 4f, 5f, 3f, 3f, 5f, 6f };
+            if (demo)
+            {
+                foreach (var point in new[] { new float3(0,0,0), new float3(0,0,8), new float3(5,0,16),
+                    new float3(7,-2,25), new float3(7,-3,33), new float3(7,-3,41) })
+                    spline.Add(new BezierKnot(point), TangentMode.AutoSmooth);
+                river.widthOverrides = new[] { 4f, 5f, 3f, 3f, 5f, 6f };
+            }
             river.waveNormal = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Imported/Bitgem/StylisedWater/URP/Textures/waves_n.png");
             river.waterMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
             if (!river.waterMaterial)

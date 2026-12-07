@@ -1,5 +1,13 @@
 # Two Tails project status
 
+## River mesh generation workflow — 2026-12-07
+
+Fixed the Editor rebuild path to assign fresh geometry to MeshFilter after Clear and knot edits. Added an empty-river creation menu, multi-spline generation, per-spline width arrays, safe unique bake assets and preview/bake separation. Unity 6000.6.8f1 compilation and controlled live Editor checks covered single and multiple spline geometry, Auto Rebuild, Clear/Rebuild, Undo, duplicate independence, bake integrity, disposable scene reopen and Demo Play Mode using its 152-vertex baked mesh. Interactive Spline Draw, Redo, visual flow/foam regression, split screen and mobile remain unverified. Details: [Spline River](Spline_River.md). Next: user checks creation in Scene View and rebakes edited rivers before building.
+
+## River V3 lighting and material workflow — 2026-12-07
+
+Added shared-material and per-river control modes, material copy/reset commands, Bitgem-normal-based main-light specular, Fresnel and optional environment reflection, plus wave controls and three material presets. The existing default material gained its missing waves_n texture reference. Unity shader diagnostics reported zero messages, and a controlled demo-scene probe confirmed property block clearing and restoring without material instantiation. Rendered and mobile acceptance remain pending. See Docs/Spline_River.md.
+
 ## River water and foam refinement — 2026-12-07
 
 Implemented Bitgem-texture-based river normal blending, shallow/deep color, opacity, independent edge and depth intersection foam controls. Saved demo opaque test objects and camera depth override. Unity rendered the demo and ShaderUtil reported no shader errors. The image shows object and bank foam. Interactive animation, moving objects, split screen, night vision and mobile remain pending. Details in Docs/Spline_River.md.
