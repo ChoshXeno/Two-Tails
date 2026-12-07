@@ -91,18 +91,21 @@ Shader "Two Tails/Stylized Spline River"
                 {
                     float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
                     float depth = SampleSceneDepth(screenUV);
-                    #if !UNITY_REVERSED_Z
-                        depth = lerp(UNITY_NEAR_CLIP_VALUE, 1, depth);
-                    #endif
-                    float3 sceneWS = ComputeWorldSpacePosition(screenUV, depth, UNITY_MATRIX_I_VP);
-                    gap = max(0, -TransformWorldToView(sceneWS).z + TransformWorldToView(input.positionWS).z);
+                    // Match URP soft particles: sample the target pixel, then compare eye depths.
+                    // No inverse projection of target-wide UVs into a split-camera viewport.
+                    if (abs(depth - UNITY_RAW_FAR_CLIP_VALUE) > 1e-6)
+                    {
+                        float sceneEyeDepth = unity_OrthoParams.w == 0
+                            ? LinearEyeDepth(depth, _ZBufferParams) : LinearDepthToEyeDepth(depth);
+                        gap = max(0, sceneEyeDepth + TransformWorldToView(input.positionWS).z);
+                    }
                 }
                 half noise = SAMPLE_TEXTURE2D(_WaveNormal, sampler_WaveNormal,
                     flow * _FoamScale + float2(0, -_Time.y * _FoamAnimationSpeed)).g;
                 half contact = (1 - smoothstep(_FoamWidth * (1 - _FoamSoftness), _FoamWidth,
                     gap + noise * _FoamWidth * .5)) * _IntersectionEnabled;
                 half edge = (1 - smoothstep(_EdgeWidth * .3, _EdgeWidth,
-                    min(input.uv.x, 1 - input.uv.x) + noise * _EdgeWidth * .5)) * _EdgeEnabled * _EdgeIntensity;
+                    min(input.uv.x, 1 - input.uv.x))) * lerp(.6, 1, noise) * _EdgeEnabled * _EdgeIntensity;
                 half3 color = lerp(_WaterColor.rgb, _DeepColor.rgb, saturate(gap / 3));
                 color *= 1 + wave.x * _PatternIntensity;
                 color += mainLight.color * specular + _FoamColor.rgb * fresnel * .3;

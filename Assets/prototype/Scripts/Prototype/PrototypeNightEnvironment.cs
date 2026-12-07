@@ -83,6 +83,12 @@ namespace TwoTails.Prototype
   public void Prepare(Renderer renderer)
   {
    if(renderer==null||nightShader==null)return;
+   // River materials carry their own flow, foam, and per-river property block.
+   // The generic night clone only copies BaseMap/BaseColor and would replace the
+   // custom river shader (the observed "DefaultSplineRiver (Level 1 runtime...)" issue).
+   // Keep the river shader and let its per-camera visibility function apply the
+   // same night-vision rules as the rest of the scene.
+   if(renderer.GetComponentInParent<TwoTails.Rivers.SplineRiver>()!=null)return;
    bool text=renderer.GetComponent<TextMesh>()!=null;
    var materials=renderer.sharedMaterials;
    for(int i=0;i<materials.Length;i++)

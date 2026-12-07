@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -61,6 +62,9 @@ namespace TwoTails.Rivers
         [Header("Editor Utilities")]
         public bool showFlowDirectionGizmos = true;
 
+        // Runtime-only mesh. Baked assets remain the preferred source when present.
+        [System.NonSerialized] private Mesh runtimeMesh;
+
         public float Width(int index) => index < widthOverrides.Length && widthOverrides[index] > 0
             ? widthOverrides[index] : defaultWidth;
 
@@ -73,7 +77,111 @@ namespace TwoTails.Rivers
             return knotIndex < widths.Length && widths[knotIndex] > 0 ? widths[knotIndex] : defaultWidth;
         }
 
-        private void OnEnable() => ApplyAppearance();
+        private void OnEnable()
+        {
+            if (Application.isPlaying) EnsureRuntimeMesh();
+            ApplyAppearance();
+        }
+
+        private void OnDisable()
+        {
+            if (runtimeMesh == null) return;
+            var filter = GetComponent<MeshFilter>();
+            if (filter != null && filter.sharedMesh == runtimeMesh) filter.sharedMesh = null;
+            Destroy(runtimeMesh);
+            runtimeMesh = null;
+        }
+
+        private void EnsureRuntimeMesh()
+        {
+            var filter = GetComponent<MeshFilter>();
+            if (filter == null) return;
+            if (bakedMesh != null)
+            {
+                filter.sharedMesh = bakedMesh;
+                return;
+            }
+            if (filter.sharedMesh != null) return;
+            runtimeMesh = GenerateMesh();
+            if (runtimeMesh == null) return;
+            runtimeMesh.name = name + " Runtime Surface";
+            runtimeMesh.hideFlags = HideFlags.DontSave;
+            filter.sharedMesh = runtimeMesh;
+        }
+
+        /// <summary>Generates an editable runtime mesh from every open spline with at least two knots.</summary>
+        public Mesh GenerateMesh()
+        {
+            var container = GetComponent<SplineContainer>();
+            if (container == null) return null;
+            var vertices = new List<Vector3>();
+            var uv = new List<Vector2>();
+            var triangles = new List<int>();
+            var frame = transform;
+            for (int splineIndex = 0; splineIndex < container.Splines.Count; splineIndex++)
+            {
+                var spline = container.Splines[splineIndex];
+                if (spline.Count < 2 || spline.Closed) continue;
+                var centers = new List<Vector3>();
+                var widths = new List<float>();
+                for (int curve = 0; curve < spline.Count - 1; curve++)
+                {
+                    var bezier = spline.GetCurve(curve);
+                    var length = Vector3.Distance(frame.TransformPoint((Vector3)bezier.P0), frame.TransformPoint((Vector3)bezier.P1))
+                        + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P1), frame.TransformPoint((Vector3)bezier.P2))
+                        + Vector3.Distance(frame.TransformPoint((Vector3)bezier.P2), frame.TransformPoint((Vector3)bezier.P3));
+                    int steps = Mathf.Clamp(Mathf.CeilToInt(length / Mathf.Max(.1f, samplingDistance)), 2, 512);
+                    for (int i = curve == 0 ? 0 : 1; i <= steps; i++)
+                    {
+                        float t = (float)i / steps;
+                        var point = frame.TransformPoint((Vector3)CurveUtility.EvaluatePosition(bezier, t));
+                        if (centers.Count > 0 && (centers[centers.Count - 1] - point).sqrMagnitude < .000001f) continue;
+                        centers.Add(point);
+                        widths.Add(Mathf.SmoothStep(Width(splineIndex, curve), Width(splineIndex, curve + 1), t));
+                        if (centers.Count + vertices.Count / 2 > 8192) return null;
+                    }
+                }
+                if (centers.Count < 2) continue;
+                int firstVertex = vertices.Count;
+                Vector3 side = Vector3.right;
+                float distance = 0;
+                for (int i = 0; i < centers.Count; i++)
+                {
+                    var previous = centers[Mathf.Max(i - 1, 0)];
+                    var next = centers[Mathf.Min(i + 1, centers.Count - 1)];
+                    distance += Vector3.Distance(previous, centers[i]);
+                    var tangent = Vector3.ProjectOnPlane(next - previous, Vector3.up);
+                    if (tangent.sqrMagnitude > .000001f) side = Vector3.Cross(Vector3.up, tangent.normalized);
+                    var center = centers[i] + Vector3.up * surfaceOffset;
+                    float half = Mathf.Max(.05f, widths[i] * .5f);
+                    if (i > 0 && i < centers.Count - 1)
+                    {
+                        var incoming = Vector3.ProjectOnPlane(centers[i] - previous, Vector3.up);
+                        var outgoing = Vector3.ProjectOnPlane(next - centers[i], Vector3.up);
+                        float cross = Vector3.Cross(incoming, outgoing).magnitude;
+                        if (cross > .00001f)
+                        {
+                            float radius = incoming.magnitude * outgoing.magnitude * (incoming + outgoing).magnitude / (2 * cross);
+                            half = Mathf.Min(half, .8f * radius);
+                        }
+                    }
+                    vertices.Add(frame.InverseTransformPoint(center - side * half));
+                    vertices.Add(frame.InverseTransformPoint(center + side * half));
+                    uv.Add(new Vector2(0, distance));
+                    uv.Add(new Vector2(1, distance));
+                    if (i == centers.Count - 1) continue;
+                    int v = firstVertex + 2 * i;
+                    triangles.Add(v); triangles.Add(v + 2); triangles.Add(v + 1);
+                    triangles.Add(v + 1); triangles.Add(v + 2); triangles.Add(v + 3);
+                }
+            }
+            if (vertices.Count < 4) return null;
+            var mesh = new Mesh { name = name + " Surface", vertices = vertices.ToArray(), uv = uv.ToArray(), triangles = triangles.ToArray() };
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
+            mesh.RecalculateBounds();
+            return mesh;
+        }
 
         public void ResetSettings()
         {

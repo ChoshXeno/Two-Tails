@@ -2437,7 +2437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
+  m_RequiresDepthTextureOption: 1
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
   m_Cameras: []
@@ -13188,7 +13188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
+  m_RequiresDepthTextureOption: 1
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
   m_Cameras: []
@@ -39923,9 +39923,17 @@ MonoBehaviour:
   samplingDistance: 0.6
   surfaceOffset: 0.03
   autoRebuild: 1
-  bakedMesh: {fileID: 0}
+  bakedMesh: {fileID: 4300000, guid: dbdad792438366349a48af363420733a, type: 2}
   widthOverrides:
-  - 0
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 60
+  - 40
   additionalSplineWidths: []
   waterMaterial: {fileID: 2100000, guid: 1398c5d5f6bc7f5498eae6deb20b28af, type: 2}
   materialControl: 0
@@ -40176,35 +40184,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -16.564741
+        z: -16.723572
       TangentOut:
         x: 0
         y: 0
-        z: 13.052977
+        z: 13.609504
       Rotation:
         value:
-          x: -0.0013268
-          y: 0.8567801
-          z: 0.0007985758
-          w: -0.51567966
+          x: -0.0011962382
+          y: 0.83535635
+          z: 0.0010296587
+          w: -0.5497066
     - Position:
-        x: -105.85731
-        y: 0
-        z: -231.0293
+        x: -110.01
+        y: 0.029999733
+        z: -226.33
       TangentIn:
         x: -0
         y: -0
-        z: -12.333962
+        z: -12.895406
       TangentOut:
         x: 0
         y: 0
-        z: 14.175153
+        z: 13.814474
       Rotation:
         value:
-          x: 0.00007120211
-          y: 0.79239064
-          z: -0.000054814227
-          w: -0.61001396
+          x: 0.00008588704
+          y: 0.7858496
+          z: -0.000034763056
+          w: -0.6184177
     - Position:
         x: -151.98851
         y: 0
@@ -40212,17 +40220,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -15.065564
+        z: -14.351512
       TangentOut:
         x: 0
         y: 0
-        z: 14.7767315
+        z: 14.622718
       Rotation:
         value:
-          x: 0.0029357327
-          y: 0.7947657
-          z: -0.0022418068
-          w: -0.6069051
+          x: 0.0028894802
+          y: 0.81235826
+          z: -0.002290638
+          w: -0.58314705
     - Position:
         x: -192.32068
         y: 0
@@ -46884,7 +46892,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
-  m_RequiresDepthTextureOption: 2
+  m_RequiresDepthTextureOption: 1
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
   m_Cameras: []
