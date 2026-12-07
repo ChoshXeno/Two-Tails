@@ -6,7 +6,6 @@ using UnityEngine;
 
 public static class SaveMonkeyLobbyDisplay
 {
-    [MenuItem("Tools/Two Tails/Save Monkey Lobby Display")]
     public static void Run()
     {
         foreach (var name in new[] { "Prototype_OnlineTest", "Prototype_SplitScreen" })

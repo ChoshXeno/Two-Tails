@@ -1,5 +1,16 @@
 # Stylized Spline River
 
+## Production Editor menu
+
+Daily tools are organized under **Tools > Two Tails**:
+
+- **Blockout Toolkit** opens the existing Editor-only blockout window.
+- **Environment > Create Spline River** creates an empty, selected river using the existing Spline River workflow. Draw the path with Unity's native Spline tools, then use the river Inspector to rebuild or bake it.
+- **Environment > Create River Material Presets** creates the existing Calm Creek, Flowing River and River Rapids material assets when they do not already exist.
+- **Build & Export > Build Android APK**, **Export iOS Project**, and **Build Windows** use enabled production scenes from Build Settings. Prototype, Archive, SampleScene and SplineRiverDemo paths are excluded. Android is forced to APK for the operation; the prior active target and Android bundle setting are restored afterward. iOS export produces an Xcode project folder only; signing and IPA creation still require macOS/Xcode.
+
+The old prototype setup and demo-generation scripts remain in the repository for their underlying implementation, but their early-stage Tools menu registrations are hidden from daily production use. The prior GameObject river creation aliases remain available for compatibility.
+
 ## Mesh generation and creation workflow — 2026-12-07
 
 The reported Rebuild failure was in the Editor path: `Rebuild Mesh` called `Generate`, but kept the result only in a Gizmo preview dictionary. It did not assign `MeshFilter.sharedMesh`; that preview was also skipped whenever a baked mesh was assigned. `Clear Generated Mesh` therefore exposed an empty MeshFilter that Rebuild could not refill. The old `Spline.Changed` comparison watched only Spline 0, and generation sampled only that spline.

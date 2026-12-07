@@ -19,7 +19,6 @@ namespace TwoTails.Level1
         private const string Donor = "Assets/prototype/Scenes/Prototype_OnlineTest.unity";
         private const string GuideBulbMaterial = "Assets/Art/Level1NightForest/Guide light bulb.mat";
 
-        [MenuItem("Tools/Two Tails/Configure Level 1 Online Entry")]
         public static string Install()
         {
             var scene = SceneManager.GetActiveScene();

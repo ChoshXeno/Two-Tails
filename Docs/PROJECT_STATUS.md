@@ -1,5 +1,9 @@
 # Two Tails project status
 
+## Production Editor tools menu — 2026-12-07
+
+Organized daily Editor actions under Tools > Two Tails. Hidden early prototype setup/build menu registrations while keeping their scripts and public implementation available. Added Environment river creation/preset entries and Build & Export entries for Android APK, iOS Xcode project export and Windows. Production builds use enabled non-prototype scenes, fall back to `Assets/Scenes/Final Scenes/Level1_Final.unity` when legacy Build Settings contain only archived entries, and restore temporary target settings. Unity compilation and live menu registration checks passed; full platform builds were not run.
+
 ## River mesh generation workflow — 2026-12-07
 
 Fixed the Editor rebuild path to assign fresh geometry to MeshFilter after Clear and knot edits. Added an empty-river creation menu, multi-spline generation, per-spline width arrays, safe unique bake assets and preview/bake separation. Unity 6000.6.8f1 compilation and controlled live Editor checks covered single and multiple spline geometry, Auto Rebuild, Clear/Rebuild, Undo, duplicate independence, bake integrity, disposable scene reopen and Demo Play Mode using its 152-vertex baked mesh. Interactive Spline Draw, Redo, visual flow/foam regression, split screen and mobile remain unverified. Details: [Spline River](Spline_River.md). Next: user checks creation in Scene View and rebakes edited rivers before building.

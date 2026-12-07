@@ -46,7 +46,6 @@ namespace TwoTails.Editor
   {var t=Point(parent,"Label",position).gameObject.AddComponent<TextMesh>();t.text=text;t.fontSize=48;t.characterSize=.018f;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;return t;}
   private static void Ramp(Transform parent,string name,Vector3 a,Vector3 b)
   {var rotation=Quaternion.LookRotation((b-a).normalized,Vector3.up);var g=Box(parent,name,(a+b)*.5f-rotation*Vector3.up*.15f,new Vector3(4,.3f,Vector3.Distance(a,b)+.5f),stone);g.transform.rotation=rotation;}
-  [MenuItem("Tools/Two Tails/Configure Animal Mechanisms")]
   public static void Configure()
   {
    if(EditorApplication.isPlayingOrWillChangePlaymode||UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new Exception("Save scene and exit Play Mode.");

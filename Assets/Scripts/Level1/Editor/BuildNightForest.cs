@@ -35,7 +35,6 @@ namespace TwoTails.Level1
         private Mesh cubeMesh;
         private int meshNumber, placementCount;
 
-        [MenuItem("Tools/Two Tails/Build Level 1 Night Forest Visuals")]
         public static string Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode ||

@@ -7,7 +7,6 @@ namespace TwoTails.Editor
 {
     public static class ElephantFreePushSetup
     {
-        [MenuItem("Tools/Two Tails/Configure Elephant Free Push Test")]
         public static void Configure()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -14,7 +14,6 @@ namespace TwoTails.Editor
     {
         private const string PlayerPath = "Assets/prototype/Prefabs/NetworkPlayerPrototype.prefab";
 
-        [MenuItem("Tools/Two Tails/Configure Network Puzzles")]
         private static void ConfigureSavedScene()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

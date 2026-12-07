@@ -9,7 +9,6 @@ namespace TwoTails.Editor
 {
  public static class PrototypeAbilitySetup
  {
-  [MenuItem("Tools/Two Tails/Configure Animal Test")]
   public static void Configure()
   {
    if(EditorApplication.isPlayingOrWillChangePlaymode || UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new Exception("Save scene and exit Play Mode first.");

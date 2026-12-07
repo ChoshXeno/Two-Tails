@@ -19,7 +19,6 @@ namespace TwoTails.Editor
         private const string InputPath = Root + "/Input/TwoTailsInput.inputactions";
         private const string UiInputPath = "Assets/InputSystem_Actions.inputactions";
 
-        [MenuItem("Tools/Two Tails/Build Prototype Greybox")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

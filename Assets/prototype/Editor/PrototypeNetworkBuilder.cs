@@ -19,7 +19,6 @@ namespace TwoTails.Editor
         private const string NetworkPrefab = "Assets/prototype/Prefabs/NetworkPlayerPrototype.prefab";
         private const string Profile = "Assets/Settings/Build Profiles/Windows Network Prototype.asset";
 
-        [MenuItem("Tools/Two Tails/Configure Online Rooms")]
         public static void ConfigureOnlineRooms()
         {
             Scene scene = SceneManager.GetActiveScene();
@@ -32,7 +31,6 @@ namespace TwoTails.Editor
                 EditorSceneManager.SaveScene(scene);
         }
 
-        [MenuItem("Tools/Two Tails/Build Network Prototype")]
         public static void Build()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

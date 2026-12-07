@@ -18,7 +18,6 @@ namespace TwoTails.Editor
         { var s=new SerializedObject(target);s.FindProperty(field).objectReferenceValue=value;s.ApplyModifiedPropertiesWithoutUndo(); }
         static void Flag(UnityEngine.Object target,string field,bool value)
         {var s=new SerializedObject(target);s.FindProperty(field).boolValue=value;s.ApplyModifiedPropertiesWithoutUndo();}
-        [MenuItem("Tools/Two Tails/Create Test Entrances")]
         public static void Create()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save scene and exit Play Mode first.");
@@ -69,7 +68,6 @@ namespace TwoTails.Editor
             var settings=new SerializedObject(profile);settings.FindProperty("m_PlatformBuildProfile.m_Development").boolValue=true;settings.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(profile);AssetDatabase.SaveAssets();
             if(!string.IsNullOrEmpty(original))EditorSceneManager.OpenScene(original);
         }
-        [MenuItem("Tools/Two Tails/Build Windows Friends Test")]
         public static void Build()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Menu,Local,Online},locationPathName="Builds/FriendsTest/TwoTails.exe",target=BuildTarget.StandaloneWindows64,options=BuildOptions.Development});

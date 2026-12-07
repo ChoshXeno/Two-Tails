@@ -5,7 +5,6 @@ namespace TwoTails.Rivers
 {
     internal static class RiverV3Presets
     {
-        [MenuItem("Tools/Two Tails/Create River Material Presets")]
         internal static void Create()
         {
             var shader = Shader.Find("Two Tails/Stylized Spline River");

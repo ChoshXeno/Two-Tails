@@ -18,7 +18,6 @@ namespace TwoTails.Editor
   {var g=new GameObject(name);g.transform.SetParent(parent,false);g.transform.localPosition=p;var t=g.AddComponent<TextMesh>();t.text=text;t.fontSize=48;t.characterSize=.06f;t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.color=Color.white;return t;}
   private static Material Mat(string name,Color color)
   {string p="Assets/prototype/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(p);if(m==null){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.18f);AssetDatabase.CreateAsset(m,p);}return m;}
-  [MenuItem("Tools/Two Tails/Configure Cooperative Test Areas")]
   public static void Configure()
   {
    if(EditorApplication.isPlayingOrWillChangePlaymode||UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new Exception("Save scene and exit Play Mode.");

@@ -9,7 +9,6 @@ namespace TwoTails.Editor
 {
     public static class PrototypeIosBuild
     {
-        [MenuItem("Tools/Two Tails/Export iOS Prototype")]
         public static void Export()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

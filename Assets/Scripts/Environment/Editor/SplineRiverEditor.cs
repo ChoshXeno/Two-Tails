@@ -270,6 +270,9 @@ namespace TwoTails.Rivers
             Queue(river);
         }
 
+        [MenuItem("Tools/Two Tails/Environment/Create Spline River", false, 10)]
+        private static void CreateProductionMenu() => CreateMenu(new MenuCommand(null));
+
         private static SplineRiver Create(bool demo = true)
         {
             var go = new GameObject("Spline River");
@@ -295,7 +298,6 @@ namespace TwoTails.Rivers
             return river;
         }
 
-        [MenuItem("Tools/Two Tails/Create Spline River Demo")]
         private static void CreateDemoMenu() => Debug.Log(CreateDemo());
 
         public static string CreateDemo()
