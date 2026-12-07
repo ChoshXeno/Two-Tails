@@ -23,6 +23,7 @@ namespace TwoTails.Level1
         [SerializeField, Range(0, 1)] private float crateStaticFriction = .08f;
         [SerializeField] private float wheelDegreesPerSecond = -45f;
         [SerializeField] private Transform wheelCarrier;
+        [SerializeField] private bool showDebugReset = true;
         private Vector3[] start;
         private Quaternion[] rotations;
         private Transform[] riderSupports;
@@ -71,7 +72,7 @@ namespace TwoTails.Level1
         }
         private void Start()
         {
-            if (!Application.isEditor && !Debug.isDebugBuild) return;
+            if (!showDebugReset || !Application.isEditor && !Debug.isDebugBuild) return;
             var canvas = PrototypeTestMenu.CanvasRoot("Level 1 Test Controls");
             canvas.transform.SetParent(transform, false);
             PrototypeTestMenu.ButtonAt(canvas.transform, "Reset Crate Puzzle", new Vector2(.5f,.97f),

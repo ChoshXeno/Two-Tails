@@ -17,6 +17,8 @@ namespace TwoTails.Prototype
         private Transform[] spawnPoints;
         [SerializeField, Min(1f), Tooltip("Maximum seconds to wait for a confirmed connection.")]
         private float connectionTimeout = 8f;
+        [SerializeField] private bool useScenePlayers;
+        internal bool UseScenePlayers => useScenePlayers;
 
         private NetworkManager manager;
         private UnityTransport transport;

@@ -1,0 +1,210 @@
+28c8b29765724df5a6389fd1cd55332e/Geometry/36 -> Geometry/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/36 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/37 -> Geometry (1)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/37 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/38 -> Geometry (3)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/38 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/39 -> Geometry (7)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/39 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/40 -> Geometry (8)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/40 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/41 -> Geometry (11)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/41 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/42 -> Geometry (9)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/42 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/69 -> Geometry (18)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/69 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/43 -> Geometry (15)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/43 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/44 -> Geometry (12)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/44 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/45 -> Geometry (13)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/45 -> cliff derived from 4 welded mesh boundary edges
+28c8b29765724df5a6389fd1cd55332e/Geometry/46 -> Geometry (14)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/47 -> Geometry (2)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/48 -> Geometry (16)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/49 -> Geometry (17)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/50 -> Geometry (4)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/51 -> Geometry (10)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/52 -> Geometry (6)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/70 -> Geometry (19)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/53 -> Geometry (5)/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/54 -> Geometry/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/55 -> Cylinder/Surface (60 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/56 -> Cylinder (1)/Surface (38 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/57 -> Cylinder (3)/Surface (38 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/58 -> Cylinder (4)/Surface (38 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/59 -> Cylinder (2)/Surface (38 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/61 -> Cube (1)/Surface (69 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/62 -> Arch/Surface (88 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/63 -> Stairs/Surface (218 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/64 -> Stairs (1)/Surface (146 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/65 -> Stairs (2)/Surface (218 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/66 -> Cube/Surface (24 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/67 -> Cube (1)/Surface (32 source vertices, physical mesh retained)
+28c8b29765724df5a6389fd1cd55332e/Geometry/68 -> Cube (2)/Surface (24 source vertices, physical mesh retained)
+Landing 1 -> Landing 1/Surface (24 source vertices, physical mesh retained)
+Landing 1 -> cliff derived from 4 welded mesh boundary edges
+Landing 2 -> Landing 2/Surface (24 source vertices, physical mesh retained)
+Landing 2 -> cliff derived from 4 welded mesh boundary edges
+Landing 3 -> Landing 3/Surface (24 source vertices, physical mesh retained)
+Landing 3 -> cliff derived from 4 welded mesh boundary edges
+Landing 4 -> Landing 4/Surface (24 source vertices, physical mesh retained)
+Landing 4 -> cliff derived from 4 welded mesh boundary edges
+Landing 5 -> Landing 5/Surface (24 source vertices, physical mesh retained)
+Landing 5 -> cliff derived from 4 welded mesh boundary edges
+Landing 6 -> Landing 6/Surface (24 source vertices, physical mesh retained)
+Landing 6 -> cliff derived from 4 welded mesh boundary edges
+Landing 7 -> Landing 7/Surface (24 source vertices, physical mesh retained)
+Landing 7 -> cliff derived from 4 welded mesh boundary edges
+Landing 8 -> Landing 8/Surface (24 source vertices, physical mesh retained)
+Landing 8 -> cliff derived from 4 welded mesh boundary edges
+Landing 9 -> Landing 9/Surface (24 source vertices, physical mesh retained)
+Landing 9 -> cliff derived from 4 welded mesh boundary edges
+Ramp Segment 1 -> Ramp Segment 1/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 2 -> Ramp Segment 2/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 3 -> Ramp Segment 3/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 4 -> Ramp Segment 4/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 5 -> Ramp Segment 5/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 6 -> Ramp Segment 6/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 7 -> Ramp Segment 7/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 8 -> Ramp Segment 8/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 9 -> Ramp Segment 9/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 10 -> Ramp Segment 10/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 11 -> Ramp Segment 11/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 12 -> Ramp Segment 12/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 13 -> Ramp Segment 13/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 14 -> Ramp Segment 14/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 15 -> Ramp Segment 15/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 16 -> Ramp Segment 16/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 17 -> Ramp Segment 17/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 18 -> Ramp Segment 18/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 19 -> Ramp Segment 19/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 20 -> Ramp Segment 20/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 21 -> Ramp Segment 21/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 22 -> Ramp Segment 22/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 23 -> Ramp Segment 23/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 24 -> Ramp Segment 24/Surface (24 source vertices, physical mesh retained)
+Annotated Vine Face -> Annotated Vine Face/Surface (24 source vertices, physical mesh retained)
+Asset gameplay/woodenCrate -> Assets/Prefabs/Scenes/gameplay/woodenCrate/Meshy_AI_Meshy_AI_Reinforced_Wooden_Crate_20261202_texture_remesh_tri.fbx
+PuzzlePlaceholder/24 -> Weight 2 Crate 1/Cedar crate shell
+PuzzlePlaceholder/25 -> Weight 2 Crate 2/Cedar crate shell
+Bridge Plate P1 -> Bridge Plate P1/Surface (24 source vertices, physical mesh retained)
+Bridge Plate P2 -> Bridge Plate P2/Surface (24 source vertices, physical mesh retained)
+Bridge Plate P3 -> Bridge Plate P3/Surface (24 source vertices, physical mesh retained)
+Seesaw Walkable Beam -> Seesaw Walkable Beam/Surface (24 source vertices, physical mesh retained)
+Intermediate Seesaw Landing -> Intermediate Seesaw Landing/Surface (24 source vertices, physical mesh retained)
+High Seesaw Landing -> High Seesaw Landing/Surface (24 source vertices, physical mesh retained)
+P1 entry sill -> P1 entry sill/Surface (24 source vertices, physical mesh retained)
+P2 entry sill -> P2 entry sill/Surface (24 source vertices, physical mesh retained)
+Asset gameplay/woodLog -> Assets/Prefabs/Scenes/gameplay/woodLog/Meshy_AI_Meshy_AI_Cracked_Wooden_Post_20260623_20261202_texture_remesh_tri.fbx
+E06 ferry deck and float -> Rescue Float/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 1 -> Ramp Segment 1/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 2 -> Ramp Segment 2/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 3 -> Ramp Segment 3/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 4 -> Ramp Segment 4/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 5 -> Ramp Segment 5/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 6 -> Ramp Segment 6/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 7 -> Ramp Segment 7/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 8 -> Ramp Segment 8/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 9 -> Ramp Segment 9/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 10 -> Ramp Segment 10/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 11 -> Ramp Segment 11/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 12 -> Ramp Segment 12/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 13 -> Ramp Segment 13/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 14 -> Ramp Segment 14/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 15 -> Ramp Segment 15/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 16 -> Ramp Segment 16/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 17 -> Ramp Segment 17/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 18 -> Ramp Segment 18/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 19 -> Ramp Segment 19/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 20 -> Ramp Segment 20/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 21 -> Ramp Segment 21/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 22 -> Ramp Segment 22/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 23 -> Ramp Segment 23/Surface (24 source vertices, physical mesh retained)
+Ramp Segment 24 -> Ramp Segment 24/Surface (24 source vertices, physical mesh retained)
+Tree Island 1 -> Tree Island 1/Surface (24 source vertices, physical mesh retained)
+Tree Island 1 -> cliff derived from 4 welded mesh boundary edges
+Asset tree/treeVariant1 -> Assets/Prefabs/Scenes/tree/treeVariant1/Meshy_AI_tree_20261202_texture_remesh_tri.fbx
+Tree Island 2 -> Tree Island 2/Surface (24 source vertices, physical mesh retained)
+Tree Island 2 -> cliff derived from 4 welded mesh boundary edges
+Tree Island 3 -> Tree Island 3/Surface (24 source vertices, physical mesh retained)
+Tree Island 3 -> cliff derived from 4 welded mesh boundary edges
+Tree Island 4 -> Tree Island 4/Surface (24 source vertices, physical mesh retained)
+Tree Island 4 -> cliff derived from 4 welded mesh boundary edges
+Group A Stone 1 -> Group A Stone 1/Surface (24 source vertices, physical mesh retained)
+Asset rock/stoneslab -> Assets/Prefabs/Scenes/rock/stoneslab/Meshy_AI_Stonestab_20261202_texture_remesh_tri.fbx
+Group A Stone 2 -> Group A Stone 2/Surface (24 source vertices, physical mesh retained)
+Group A Stone 3 -> Group A Stone 3/Surface (24 source vertices, physical mesh retained)
+Group A Stone 4 -> Group A Stone 4/Surface (24 source vertices, physical mesh retained)
+Group A Stone 8 -> Group A Stone 8/Surface (24 source vertices, physical mesh retained)
+Group A Stone 9 -> Group A Stone 9/Surface (24 source vertices, physical mesh retained)
+Group B Crossover 10 -> Group B Crossover 10/Surface (24 source vertices, physical mesh retained)
+Asset rock/singleStoneDecoVariant -> Assets/Prefabs/Scenes/rock/singleStoneDecoVariant/Meshy_AI_singleStoneDeco_20261202_texture_remesh_tri.fbx
+Group A Stone 11 -> Group A Stone 11/Surface (24 source vertices, physical mesh retained)
+Group A Stone 12 -> Group A Stone 12/Surface (24 source vertices, physical mesh retained)
+Group A Stone 13 -> Group A Stone 13/Surface (24 source vertices, physical mesh retained)
+Group A Stone 14 -> Group A Stone 14/Surface (24 source vertices, physical mesh retained)
+Group B Crossover 15 -> Group B Crossover 15/Surface (24 source vertices, physical mesh retained)
+Group A Stone 16 -> Group A Stone 16/Surface (24 source vertices, physical mesh retained)
+Group A Stone 17 -> Group A Stone 17/Surface (24 source vertices, physical mesh retained)
+Group B Stone 1 -> Group B Stone 1/Surface (24 source vertices, physical mesh retained)
+Group B Stone 2 -> Group B Stone 2/Surface (24 source vertices, physical mesh retained)
+Group B Stone 3 -> Group B Stone 3/Surface (24 source vertices, physical mesh retained)
+Group B Stone 4 -> Group B Stone 4/Surface (24 source vertices, physical mesh retained)
+Group B Stone 5 -> Group B Stone 5/Surface (24 source vertices, physical mesh retained)
+Group B Stone 6 -> Group B Stone 6/Surface (24 source vertices, physical mesh retained)
+Group B Stone 7 -> Group B Stone 7/Surface (24 source vertices, physical mesh retained)
+Group B Stone 8 -> Group B Stone 8/Surface (24 source vertices, physical mesh retained)
+Group B Stone 9 -> Group B Stone 9/Surface (24 source vertices, physical mesh retained)
+Group B Stone 10 -> Group B Stone 10/Surface (24 source vertices, physical mesh retained)
+Group B Stone 12 -> Group B Stone 12/Surface (24 source vertices, physical mesh retained)
+Group B Stone 13 -> Group B Stone 13/Surface (24 source vertices, physical mesh retained)
+Group B Stone 14 -> Group B Stone 14/Surface (24 source vertices, physical mesh retained)
+Group B Stone 15 -> Group B Stone 15/Surface (24 source vertices, physical mesh retained)
+Group B Stone 16 -> Group B Stone 16/Surface (24 source vertices, physical mesh retained)
+Group B Stone 17 -> Group B Stone 17/Surface (24 source vertices, physical mesh retained)
+Group B Stone 18 -> Group B Stone 18/Surface (24 source vertices, physical mesh retained)
+Start Triangle -> Start Triangle/Surface (24 source vertices, physical mesh retained)
+Start Circle -> Start Circle/Surface (24 source vertices, physical mesh retained)
+Start Square -> Start Square/Surface (24 source vertices, physical mesh retained)
+Finish Triangle -> Finish Triangle/Surface (24 source vertices, physical mesh retained)
+Finish Circle -> Finish Circle/Surface (24 source vertices, physical mesh retained)
+Finish Square -> Finish Square/Surface (24 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Cylinder -> Cylinder/Surface (88 source vertices, physical mesh retained)
+Fixed Stone Fulcrum -> Fixed Stone Fulcrum/Surface (24 source vertices, physical mesh retained)
+Waterwheel Cargo Pallet -> Waterwheel Cargo Pallet/Surface (24 source vertices, physical mesh retained)
+Near bank crate transition -> Near bank crate transition/Surface (24 source vertices, physical mesh retained)
+Far bank crate transition -> Far bank crate transition/Surface (24 source vertices, physical mesh retained)
+Bridge deck seam bevel -> Bridge deck seam bevel/Surface (24 source vertices, physical mesh retained)
+Asset tree/canopy -> Assets/Prefabs/Scenes/tree/canopy/Meshy_AI_canopy_20261202_texture_remesh_tri.fbx
+Asset tree/trunk -> Assets/Prefabs/Scenes/tree/trunk/Meshy_AI_trunk_20261202_texture_remesh_tri.fbx
+Asset tree/branch -> Assets/Prefabs/Scenes/tree/branch/Meshy_AI_Branch_20261202_texture_remesh_tri.fbx
+Asset tree/tallTree -> Assets/Prefabs/Scenes/tree/tallTree/Meshy_AI_tallTree_20261202_texture_remesh_tri.fbx
+Asset rock/BoulderVariant1 -> Assets/Prefabs/Scenes/rock/BoulderVariant1/Meshy_AI_Meshy_AI_Mossy_Rock_Formations_20261003_20261202_texture_remesh_tri.fbx
+Asset vegetation/grasstuff -> Assets/Prefabs/Scenes/vegetation/grasstuff/Meshy_AI_Meshy_AI_fantasy_low_poly_texture_20261202_texture_remesh_tri.fbx
+Asset vegetation/bushes -> Assets/Prefabs/Scenes/vegetation/bushes/Meshy_AI_Meshy_AI_Verdant_Canopy_20261108_texture_20261202_texture_remesh_tri.fbx
+Asset vegetation/mushroom -> Assets/Prefabs/Scenes/vegetation/mushroom/Meshy_AI_Meshy_AI_Whimsical_Toadstool_Gathering_20261202_texture_remesh_tri.fbx
+28c8b29765724df5a6389fd1cd55332e/VegetationZone/4 -> authored forest border
+28c8b29765724df5a6389fd1cd55332e/VegetationZone/5 -> authored forest border
+28c8b29765724df5a6389fd1cd55332e/VegetationZone/6 -> authored forest border
+Asset gameplay/beaverWoodCabin -> Assets/Prefabs/Scenes/gameplay/beaverWoodCabin.fbx
+Asset rock/cliffStoneDecoVariant1 -> Assets/Prefabs/Scenes/rock/cliffStoneDecoVariant1/Meshy_AI_CliffStoneDeco_20261202_texture_remesh_tri.fbx
+Asset rock/tallStone -> Assets/Prefabs/Scenes/rock/tallStone/Meshy_AI_tallStone_20261202_texture_remesh_tri.fbx
+Asset rock/stoneWall -> Assets/Prefabs/Scenes/rock/stoneWall/Meshy_AI_stonewall_20261202_texture_remesh_tri.fbx
+Asset tree/roots -> Assets/Prefabs/Scenes/tree/roots/Meshy_AI_Meshy_AI_Split_Timber_Stump_20261114_20261202_texture_remesh_tri.fbx
+Asset gameplay/lantern -> Assets/Prefabs/Scenes/gameplay/lantern/Meshy_AI_Meshy_AI_lantern_20261112_image_to_3d_20261202_texture.fbx
+28c8b29765724df5a6389fd1cd55332e/WaterZone/6 -> Otter pond visual sheet, render-only at Y 15.891
+28c8b29765724df5a6389fd1cd55332e/WaterZone/7 -> Otter pond visual sheet, render-only at Y 15.891
+28c8b29765724df5a6389fd1cd55332e/WaterZone/8 -> Wheel stream, render-only at Y 12.104
+28c8b29765724df5a6389fd1cd55332e/WaterZone/9 -> Wheel stream, render-only at Y 12.120
+28c8b29765724df5a6389fd1cd55332e/WaterZone/10 -> Wheel stream, render-only at Y 7.900
+28c8b29765724df5a6389fd1cd55332e/WaterZone/11 -> Fast river, render-only at Y 4.170
+28c8b29765724df5a6389fd1cd55332e/Spawn/3 -> P1 Fox (level-entry placement)
+28c8b29765724df5a6389fd1cd55332e/Spawn/4 -> P2 Monkey (level-entry placement)

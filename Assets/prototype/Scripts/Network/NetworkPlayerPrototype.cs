@@ -48,9 +48,19 @@ namespace TwoTails.Prototype
             session = NetworkManager.GetComponent<PrototypeNetworkSession>();
             if (IsServer)
                 slot.Value = (byte)(AnimalMechanicsWorld.Instance!=null?AnimalMechanicsWorld.Instance.AvailableSpecies((PrototypeSpecies)session.AnimalSlotFor(OwnerClientId),this):(PrototypeSpecies)session.AnimalSlotFor(OwnerClientId));
+            if (session.UseScenePlayers)
+            {
+                input.enabled = false;
+                Motor.enabled = false;
+                controller.enabled = false;
+                Motor.Facing.gameObject.SetActive(false);
+                if (serverProxy != null) serverProxy.enabled = false;
+                session.Register(this, IsOwner);
+                return;
+            }
+
             slot.OnValueChanged += ApplySlot;
             ApplySlot(0, slot.Value);
-
             if (IsOwner)
             {
                 Motor.SetLocalContext(Camera.main.transform);

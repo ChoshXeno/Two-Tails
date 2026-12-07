@@ -21,6 +21,7 @@ namespace TwoTails.Prototype
         private bool focused,paused;
         private void Awake()
         {
+            if (!enabled) return;
             if(!PrototypeTestMenu.LocalAllowed)
             {
                 foreach(var p in players) p.gameObject.SetActive(false);
@@ -68,7 +69,9 @@ namespace TwoTails.Prototype
         private void Update()
         {
             if(!focused||paused||!PrototypeTestMenu.LocalAllowed)return;
-            if(EventSystem.current?.currentSelectedGameObject?.GetComponent<InputField>()?.isFocused==true)return;
+            var events=EventSystem.current;
+            var selection=events!=null?events.currentSelectedGameObject:null;
+            if(selection!=null&&selection.TryGetComponent<InputField>(out var field)&&field.isFocused)return;
             var keyboard=Keyboard.current;
             if(keyboard==null)return;
             float Held(Key key)=>key!=Key.None && keyboard[key].isPressed?1f:0f;

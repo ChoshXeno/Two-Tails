@@ -146,6 +146,11 @@ namespace TwoTails.Blockout
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Scene View visibility", EditorStyles.boldLabel);
+            EditorGUI.BeginChangeCheck();
+            var showMarkerLabels = EditorGUILayout.Toggle(
+                new GUIContent("Show Marker Labels", "Show marker names, sequence numbers and scene-qualified IDs in the Scene View."),
+                BlockoutVisuals.ShowMarkerLabels);
+            if (EditorGUI.EndChangeCheck()) BlockoutVisuals.ShowMarkerLabels = showMarkerLabels;
             foreach (string category in BlockoutVisuals.Categories)
             {
                 bool wasVisible = BlockoutVisuals.Visible(category);

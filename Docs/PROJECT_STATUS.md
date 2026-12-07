@@ -1,6 +1,30 @@
 # Two Tails project status
 
-Last updated November 26, 2026 (Malaysia time).
+## River water and foam refinement — 2026-12-07
+
+Implemented Bitgem-texture-based river normal blending, shallow/deep color, opacity, independent edge and depth intersection foam controls. Saved demo opaque test objects and camera depth override. Unity rendered the demo and ShaderUtil reported no shader errors. The image shows object and bank foam. Interactive animation, moving objects, split screen, night vision and mobile remain pending. Details in Docs/Spline_River.md.
+
+## Stylized Spline River — 2026-12-07
+
+Implemented the editor-authored river strip, shared URP material, UV-driven foam and flow, per-knot widths, and mesh baking. Unity Package Manager resolved Splines 2.9.2. The standalone demo was saved and reopened in Unity 6000.6.8f1. Its mesh has 152 vertices, 150 triangles, 152 normals and tangents, and 43.07 m of sampled path length. ShaderUtil reported no errors for the assigned shader, and final Console status reported no compilation failure and zero current errors. Interactive knot edits, Play Mode rendering, night vision, split screen and mobile profiling remain to be verified. See [Spline River](Spline_River.md).
+
+## Blockout Toolkit marker label visibility — 2026-12-06
+
+Implemented an Editor-only `Show Marker Labels` toggle in Tools > Two Tails > Blockout Toolkit. The preference is stored with `EditorPrefs` (default on) and gates only the existing `Handles.Label` call in `BlockoutVisuals`; marker shapes, geometry, category visibility, selection, metadata and blueprint export are unchanged. The Scene View is repainted immediately when the toggle changes. Unity compile/runtime verification remains to be performed in the current Editor session.
+
+Last updated December 6, 2026 (Malaysia time).
+
+## Level 1 showcase builds and checkpoints — 2026-12-03
+
+The showcase uses the existing Night Forest online entry and a separate offline split-screen scene. Android uses the same Relay flow with safe-area joystick, Jump and Interact controls, plus Up and Down when Monkey grabs a rope. In split screen or as online host, G toggles 35% player gravity for both players. PgUp and PgDn select adjacent puzzle entrances. Normal traversal records independent recovery points. Both scenes have ten scene-authored checkpoint pairs with tested ground and clearance.
+
+Unity Play Mode observed two local viewports with no NetworkManager. A same-floor Fox jump measured about 1.37 m normally and 3.40 m in the lower-gravity mode. Repeating G restored the original value. Both Windows Development packages and the Android Development APK built with zero errors. The Windows archive contents and Android signature, ABI and packaged touch-control code were checked. Android runtime touch and Relay are awaiting a physical device. Build names, controls and remaining test coverage are in [the showcase handoff](Level1_Showcase_Builds.md).
+
+## Level 1 Night Forest environment and direct online entry — 2026-12-02
+
+Implemented the saved `Assets/Scenes/Final Scenes/level1_prototype.unity` copy from the existing Level 1 playable greybox at baseline `a6a8b57`. Added stylized surface and cliff meshes, a night sky, light and water dressing, and 229 imported visual instances for E01–E10. Existing Level 1 colliders and puzzle objects remain the gameplay source. The source greybox still provides the local split-screen baseline. The new scene uses Sessions + Relay and opens directly on the room panel. In development, T toggles lighting and Y toggles Fox Vision A/B without on-screen developer buttons.
+
+Verified in Unity 6000.6.8f1: scene loads, 0 Missing Scripts, local Sanctuary spawns settle, environment has no added colliders, and an Editor Host created a real Relay room and copied the invite to the system clipboard. T/Y altered the expected local settings when injected through the Input System. The Windows Development build completed with 0 errors. Two separate Windows players created, joined and left a same-PC Relay room with separate profiles, correct player counts, and distinct Fox/Monkey views. Unity captures and marker-to-asset mappings are saved. See [the environment handoff](Level1_NightForest_Environment.md) for test scope and the build archive. Next: complete the two-player E01–E10 route and measure Windows/mobile frame cost.
 
 ## Animal night visibility registration — 2026-11-27
 

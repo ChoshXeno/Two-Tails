@@ -10,6 +10,8 @@ namespace TwoTails.Prototype
         [SerializeField, Min(0f), Tooltip("Full-input movement speed in metres per second.")] private float speed = 4f;
         [SerializeField, Min(0f), Tooltip("Visual turning speed in degrees per second.")] private float turnSpeed = 720f;
         [SerializeField, Min(0f), Tooltip("Downward acceleration in metres per second squared.")] private float gravity = 24f;
+        internal float FallingGravityScale { get; set; } = 1f;
+        internal Vector3? ShowcaseCheckpoint { get; set; }
         [SerializeField, Tooltip("World Y below which the controller returns to its spawn.")] private float resetHeight = -5f;
 
         [SerializeField, Min(0), Tooltip("Jump apex height in metres.")] private float jumpHeight=1.2f;
@@ -211,7 +213,7 @@ namespace TwoTails.Prototype
             RecoveryRevision++;
             HoldingPuzzleLever = false;
             ClearRope(); ClearPendingInput(); GetComponent<PrototypeSwimmer>()?.ResetState(); climbing=null; climbReattachAt=0; verticalSpeed=0; jumpsUsed=0;
-            controller.enabled=false; transform.position=spawnPosition; controller.enabled=true;
+            controller.enabled=false; transform.position=ShowcaseCheckpoint ?? spawnPosition; controller.enabled=true;
         }
 
         public void FallDeath()
@@ -223,7 +225,7 @@ namespace TwoTails.Prototype
         {
             if (IsRecovering || !isActiveAndEnabled || !controller.enabled) return;
             deathUntil = Time.time + .65f;
-            if (destination != null) Warp(destination.position);
+            if (destination != null && !ShowcaseCheckpoint.HasValue) Warp(destination.position);
             else ResetToSpawn();
         }
 
@@ -476,7 +478,7 @@ namespace TwoTails.Prototype
             bool jump=jumpPending && (rabbit ? jumpsUsed < 2 : controller.isGrounded); jumpPending=false;
             verticalSpeed = controller.isGrounded && verticalSpeed <= 0f
                 ? -2f
-                : verticalSpeed - gravity * deltaTime;
+                : verticalSpeed - gravity * FallingGravityScale * deltaTime;
             if (jump)
             {
                 jumpsUsed++;

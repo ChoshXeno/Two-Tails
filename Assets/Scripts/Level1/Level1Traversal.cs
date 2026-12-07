@@ -48,6 +48,7 @@ namespace TwoTails.Level1
         private bool previouslyHeld;
         private int holdRecoveryRevision;
         public bool BeaverInteractionComplete => complete;
+        internal string OnlineDialogue => dialogue != null && Time.time <= dialogueEnd ? dialogue.text : "";
 
         private void Awake()
         {

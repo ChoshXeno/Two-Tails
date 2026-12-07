@@ -38,6 +38,9 @@ namespace TwoTails.Prototype
 
   [SerializeField] private BoxCollider[] darkZones = System.Array.Empty<BoxCollider>();
   [SerializeField] private bool restrictVisionToZones;
+  [SerializeField] private bool keyboardOnlyDiagnostics;
+  [SerializeField] private Material guideBulbMaterial;
+  [SerializeField] private bool useFoxSkybox;
   private GameObject ui;
 
   public bool UsesNightVisionAt(Vector3 feet)
@@ -65,10 +68,10 @@ namespace TwoTails.Prototype
   {
    foreach(var light in FindObjectsByType<Light>())
     if((light.type==LightType.Point||light.type==LightType.Spot)&&light.GetComponent<PrototypeGuideLight>()==null)
-     light.gameObject.AddComponent<PrototypeGuideLight>();
+     light.gameObject.AddComponent<PrototypeGuideLight>().Configure(guideBulbMaterial);
    foreach(var renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Include))
     if(renderer is MeshRenderer || renderer is SkinnedMeshRenderer)Prepare(renderer);
-   if(Application.isEditor||Debug.isDebugBuild)
+   if((Application.isEditor||Debug.isDebugBuild)&&!keyboardOnlyDiagnostics)
    {
     ui=PrototypeTestMenu.CanvasRoot("Developer Lighting");
     var safe=PrototypeTestMenu.Rect("SafeArea",ui.transform,Vector2.zero,Vector2.zero);
@@ -160,9 +163,13 @@ namespace TwoTails.Prototype
   private void Update()
   {
    if(!(Application.isEditor||Debug.isDebugBuild)||!Application.isFocused)return;
-   if(EventSystem.current?.currentSelectedGameObject?.GetComponent<InputField>()?.isFocused==true)return;
-   if(Keyboard.current?.pKey.wasPressedThisFrame==true)Toggle();
-   if(Keyboard.current?.nKey.wasPressedThisFrame==true)ToggleFox();
+   var events=EventSystem.current;
+   var selection=events!=null?events.currentSelectedGameObject:null;
+   if(selection!=null&&selection.TryGetComponent<InputField>(out var field)&&field.isFocused)return;
+   var keyboard=Keyboard.current;
+   if(keyboard==null)return;
+   if((keyboardOnlyDiagnostics?keyboard.tKey:keyboard.pKey).wasPressedThisFrame)Toggle();
+   if((keyboardOnlyDiagnostics?keyboard.yKey:keyboard.nKey).wasPressedThisFrame)ToggleFox();
   }
   private void BeforeCamera(ScriptableRenderContext context,Camera camera)
   {
@@ -193,7 +200,9 @@ namespace TwoTails.Prototype
     }
    }
    cmd.SetGlobalInt("_AnimalBlockerCount",count);cmd.SetGlobalMatrixArray("_AnimalBlockers",blockerMatrices);
-   context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);   camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=DeveloperLights?new Color(0.25f,0.35f,0.5f):Color.black;
+   context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);
+   camera.clearFlags=useFoxSkybox&&!DeveloperLights&&(actor==null||fox&&FoxNightVision)?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;
+   camera.backgroundColor=DeveloperLights?new Color(0.25f,0.35f,0.5f):Color.black;
   }
   private void AfterCamera(ScriptableRenderContext context,Camera camera){var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
   private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;Shader.SetGlobalFloat("_AnimalVisionEnabled",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}

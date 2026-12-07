@@ -1,0 +1,116 @@
+ Assets/Art/Level1.meta                             |      8 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_02.png              |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_02_Sunless.mat      |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_02_Sunless.mat.meta |     13 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_02_Sunless.png      |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_02_Sunless.png.meta |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_03_Sunless.mat.meta |     13 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_03_Sunless.png.meta |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_04.mat              |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_04.png              |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_04_Sunless.mat      |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_04_Sunless.png.meta |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_05.png              |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_05_Sunless.png      |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06.mat              |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06.png.meta         |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06_Sunless.mat      |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06_Sunless.mat.meta |     13 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06_Sunless.png      |      3 [32m+[m
+ .../Cubemaps/Classic/FS000_Day_06_Sunless.png.meta |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_01.mat            |     59 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_01.png.meta       |    129 [32m+[m
+ .../Classic/FS000_Night_01_Moonless.png.meta       |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_02.mat.meta       |     16 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_02.png.meta       |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_02_Moonless.png   |      3 [32m+[m
+ .../Classic/FS000_Night_02_Moonless.png.meta       |    129 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_03.mat            |    108 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_03.mat.meta       |     16 [32m+[m
+ .../Cubemaps/Classic/FS000_Night_03.png.meta       |    129 [32m+[m
+ .../Classic/FS000_Night_03_Moonless.mat.meta       |     16 [32m+[m
+ .../Classic/FS000_Night_03_Moonless.png.meta       |    129 [32m+[m
+ .../Panoramics/FS002/FS002_Day.mat                 |     84 [32m+[m
+ .../Panoramics/FS002/FS002_Night.png               |      3 [32m+[m
+ .../Panoramics/FS002/FS002_Rainy.mat               |     84 [32m+[m
+ .../Panoramics/FS002/FS002_Rainy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS002/FS002_Sunrise.mat.meta        |     15 [32m+[m
+ .../Panoramics/FS002/FS002_Sunset.png              |      3 [32m+[m
+ .../Panoramics/FS002/FS002_Sunset.png.meta         |    129 [32m+[m
+ .../Panoramics/FS003/FS003_Day.mat                 |     84 [32m+[m
+ .../Panoramics/FS003/FS003_Day.png                 |      3 [32m+[m
+ .../Panoramics/FS003/FS003_Day.png.meta            |    129 [32m+[m
+ .../Panoramics/FS003/FS003_Night_Moonless.png.meta |    129 [32m+[m
+ .../Panoramics/FS003/FS003_Rainy.mat               |     84 [32m+[m
+ .../Panoramics/FS003/FS003_Rainy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS003/FS003_Rainy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS003/FS003_Snowy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS003/FS003_Snowy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS003/FS003_Sunrise.png             |      3 [32m+[m
+ .../Panoramics/FS003/FS003_Sunset.mat              |     84 [32m+[m
+ .../Fantasy Skybox FREE/Panoramics/FS013.meta      |      8 [32m+[m
+ .../Panoramics/FS013/FS013_Day.png.meta            |    129 [32m+[m
+ .../Panoramics/FS013/FS013_Day_Sunless.mat         |     84 [32m+[m
+ .../Panoramics/FS013/FS013_Day_Sunless.png         |      3 [32m+[m
+ .../Panoramics/FS013/FS013_Day_Sunless.png.meta    |    129 [32m+[m
+ .../Panoramics/FS013/FS013_Night.png               |      3 [32m+[m
+ .../Panoramics/FS013/FS013_Night_Moonless.mat      |     84 [32m+[m
+ .../Panoramics/FS013/FS013_Night_Moonless.png      |      3 [32m+[m
+ .../Panoramics/FS013/FS013_Night_Moonless.png.meta |    129 [32m+[m
+ .../Panoramics/FS013/FS013_Rainy.png               |      3 [32m+[m
+ .../Panoramics/FS013/FS013_Rainy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS013/FS013_Snowy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS013/FS013_Snowy.png               |      3 [32m+[m
+ .../Panoramics/FS013/FS013_Snowy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS013/FS013_Sunset.png              |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Day.mat                 |     84 [32m+[m
+ .../Panoramics/FS017/FS017_Day.png                 |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Night.png               |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Night_Moonless.mat      |     84 [32m+[m
+ .../Panoramics/FS017/FS017_Night_Moonless.png      |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Rainy.mat               |     84 [32m+[m
+ .../Panoramics/FS017/FS017_Rainy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS017/FS017_Rainy.png               |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Rainy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS017/FS017_Snowy.mat               |     84 [32m+[m
+ .../Panoramics/FS017/FS017_Snowy.mat.meta          |     15 [32m+[m
+ .../Panoramics/FS017/FS017_Snowy.png               |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Snowy.png.meta          |    129 [32m+[m
+ .../Panoramics/FS017/FS017_Sunrise.png             |      3 [32m+[m
+ .../Panoramics/FS017/FS017_Sunrise.png.meta        |    129 [32m+[m
+ Assets/Art/Level1NightForest.meta                  |      8 [32m+[m
+ .../Level1NightForest/001 Surface Geometry.asset   |    196 [32m+[m
+ .../003 Surface Geometry (1).asset.meta            |      8 [32m+[m
+ .../004 Escarpment Geometry (1).asset              |    181 [32m+[m
+ .../004 Escarpment Geometry (1).asset.meta         |      8 [32m+[m
+ .../005 Surface Geometry (3).asset.meta            |      8 [32m+[m
+ .../006 Escarpment Geometry (3).asset.meta         |      8 [32m+[m
+ .../007 Surface Geometry (7).asset                 |    196 [32m+[m
+ .../008 Escarpment Geometry (7).asset              |    181 [32m+[m
+ .../008 Escarpment Geometry (7).asset.meta         |      8 [32m+[m
+ .../009 Surface Geometry (8).asset.meta            |      8 [32m+[m
+ .../010 Escarpment Geometry (8).asset.meta         |      8 [32m+[m
+ .../011 Surface Geometry (11).asset                |    196 [32m+[m
+ .../012 Escarpment Geometry (11).asset             |    181 [32m+[m
+ .../015 Surface Geometry (18).asset.meta           |      8 [32m+[m
+ .../017 Surface Geometry (15).asset                |    196 [32m+[m
+ .../022 Escarpment Geometry (13).asset             |    181 [32m+[m
+ .../023 Surface Geometry (14).asset.meta           |      8 [32m+[m
+ .../024 Surface Geometry (2).asset                 |    196 [32m+[m
+ .../024 Surface Geometry (2).asset.meta            |      8 [32m+[m
+ .../026 Surface Geometry (17).asset                |    196 [32m+[m
+ .../030 Surface Geometry (19).asset                |    196 [32m+[m
+ .../030 Surface Geometry (19).asset.meta           |      8 [32m+[m
+ .../031 Surface Geometry (5).asset                 |    196 [32m+[m
+ .../Level1NightForest/032 Surface Geometry.asset   |    196 [32m+[m
+ .../032 Surface Geometry.asset.meta                |      8 [32m+[m
+ .../033 Surface Cylinder.asset.meta                |      8 [32m+[m
+ .../035 Surface Cylinder (3).asset.meta            |      8 [32m+[m
+ .../036 Surface Cylinder (4).asset.meta            |      8 [32m+[m
+ .../Level1NightForest/039 Surface Arch.asset.meta  |      8 [32m+[m
+ .../042 Surface Stairs (2).asset.meta              |      8 [32m+[m
+ .../Art/Level1NightForest/043 Surface Cube.asset   |    196 [32m+[m
+ .../045 Surface Cube (2).asset.meta                |      8 [32m+[m
+ .../Level1NightForest/046 Surface Landing 1.asset  |    196 [32m+[m
+ .../047 Escarpment Landing 1.asset.meta            |      8 [32m+[m
+ .../051 Escarpment Landing

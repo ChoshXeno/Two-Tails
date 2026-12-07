@@ -8,6 +8,7 @@ namespace TwoTails.Blockout
     [InitializeOnLoad]
     internal static class BlockoutVisuals
     {
+        private const string ShowLabelsPreference = "TwoTails.Blockout.ShowMarkerLabels";
         internal static readonly string[] Categories =
             { "Geometry", "Routes", "Puzzles", "Vegetation", "Environment", "Clearance and Hazards", "Events" };
 
@@ -29,6 +30,20 @@ namespace TwoTails.Blockout
         {
             SessionState.SetBool("TwoTails.Blockout." + category, value);
             SceneView.RepaintAll();
+        }
+
+        /// <summary>
+        /// Controls only the editor label pass. Marker geometry, handles and metadata remain unchanged.
+        /// EditorPrefs is used intentionally so the choice survives Unity restarts.
+        /// </summary>
+        internal static bool ShowMarkerLabels
+        {
+            get => EditorPrefs.GetBool(ShowLabelsPreference, true);
+            set
+            {
+                EditorPrefs.SetBool(ShowLabelsPreference, value);
+                SceneView.RepaintAll();
+            }
         }
 
         internal static void Defaults(MarkerType type, out Color color, out float opacity, out MarkerShape shape, out Vector3 size)
@@ -127,7 +142,8 @@ namespace TwoTails.Blockout
                 using (new Handles.DrawingScope(marker.color))
                 {
                     Handles.ArrowHandleCap(0, t.position, t.rotation, HandleUtility.GetHandleSize(t.position)*.25f, EventType.Repaint);
-                    Handles.Label(t.position + Vector3.up * .25f, marker.DisplayName + "\n" + marker.QualifiedId);
+                    if (ShowMarkerLabels)
+                        Handles.Label(t.position + Vector3.up * .25f, marker.DisplayName + "\n" + marker.QualifiedId);
                 }
             }
             Handles.zTest = previousDepth;

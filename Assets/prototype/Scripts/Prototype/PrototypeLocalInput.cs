@@ -22,11 +22,24 @@ namespace TwoTails.Prototype
         private bool hasFocus;
         private bool paused;
         private bool waitForNeutral;
+        private bool externalInput;
+        private bool externalInteract;
         private static bool EditingText => EventSystem.current?.currentSelectedGameObject?
             .GetComponent<InputField>()?.isFocused == true;
         public event System.Action InteractionPressed;
-        public bool IsInteractHeld => isActiveAndEnabled && hasFocus && !paused && !EditingText &&
+        public bool IsInteractHeld => externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
             interact?.IsPressed() == true;
+
+        internal void ApplySceneInput(Vector2 direction, bool hold, bool press, bool jumpPressed, bool auxiliaryHeld)
+        {
+            externalInput = true;
+            if (externalInteract && !hold) motor.ReleaseGrip();
+            externalInteract = hold;
+            motor.SetMoveInput(direction);
+            motor.SetRopeClimb(hold, auxiliaryHeld);
+            if (jumpPressed) motor.RequestJump();
+            if (press && !motor.IsOnRope) InteractionPressed?.Invoke();
+        }
 
         private void Awake()
         {

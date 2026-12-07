@@ -1,0 +1,368 @@
+using System;
+using Unity.Collections;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.OnScreen;
+using UnityEngine.UI;
+using TwoTails.Prototype;
+
+namespace TwoTails.Level1
+{
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(NetworkObject))]
+    public sealed class Level1OnlinePlay : NetworkBehaviour
+    {
+        [SerializeField] private PrototypeNetworkSession session;
+        [SerializeField] private PrototypeOnlineRoom room;
+        [SerializeField] private PrototypeMotor[] actors;
+        [SerializeField] private PrototypeFollowCamera follow;
+        [SerializeField] private InputActionAsset inputActions;
+        [SerializeField] private Transform[] sharedTransforms;
+        [SerializeField] private Behaviour[] serverSimulation;
+        [SerializeField] private Rigidbody[] serverBodies;
+        private readonly Transform[] headings = new Transform[2];
+        private readonly double[] inputReceived = new double[2];
+        private readonly PrototypeLocalInput[] inputDrivers = new PrototypeLocalInput[2];
+        private readonly Vector3[] positions = new Vector3[24];
+        private readonly Quaternion[] rotations = new Quaternion[24];
+        private readonly byte[] states = new byte[24];
+        private InputActionAsset input;
+        private InputAction move, jump, interact, auxiliary;
+        private GameObject page, dragSurface;
+        private GameObject touchControls;
+        private Button create, join, copy, leave;
+        private InputField code;
+        private Text status, count, invite, leaveText, hint;
+        private Text touchInteract, touchDown;
+        private int localSeat = -1;
+        private double nextSubmit, nextState;
+        private bool wasConnected;
+        private bool pressedJump, pressedInteract;
+
+        private void Awake()
+        {
+            input = Instantiate(inputActions);
+            var map = input.FindActionMap("Gameplay", true);
+            move = map.FindAction("Move", true);
+            jump = map.FindAction("Jump", true);
+            interact = map.FindAction("Interact", true);
+            auxiliary = map.FindAction("Surface");
+            for (int i = 0; i < actors.Length; i++)
+            {
+                inputDrivers[i] = actors[i].GetComponent<PrototypeLocalInput>();
+                inputDrivers[i].enabled = false;
+                headings[i] = new GameObject($"Seat {i + 1} movement reference").transform;
+                headings[i].SetParent(transform, false);
+                actors[i].SetLocalContext(headings[i]);
+            }
+        }
+
+        private void Start()
+        {
+            if (!IsSpawned)
+                SetAvailableActors(0);
+            if (EventSystem.current != null)
+                EventSystem.current.sendNavigationEvents = false;
+            BuildRoomView();
+            session.Changed += Refresh;
+            room.Changed += Refresh;
+            Refresh();
+        }
+
+        public override void OnNetworkSpawn()
+        {
+            foreach (var behaviour in serverSimulation) behaviour.enabled = IsServer;
+            if (!IsServer)
+                foreach (var body in serverBodies) body.isKinematic = true;
+            for (int i = 0; i < actors.Length; i++)
+            {
+                actors[i].enabled = IsServer;
+                actors[i].GetComponent<CharacterController>().enabled = IsServer;
+            }
+            if (IsServer)
+                SetAvailableActors(session.PlayerCount);
+        }
+
+        public override void OnNetworkDespawn()
+        {
+            AssignSeat(-1);
+            for (int i = 0; i < actors.Length; i++)
+            {
+                if (inputDrivers[i] == null || actors[i] == null) continue;
+                inputDrivers[i].ApplySceneInput(Vector2.zero, false, false, false, false);
+                actors[i].ShowcaseCheckpoint = null;
+                if (actors[i].GetComponent<CharacterController>().enabled) actors[i].ResetToSpawn();
+            }
+            SetAvailableActors(0);
+        }
+
+        private void SetAvailableActors(int playerCount)
+        {
+            for (int i = 0; i < actors.Length; i++)
+            {
+                var actor = actors[i];
+                if (actor == null || actor.gameObject.activeSelf == (i < playerCount))
+                    continue;
+                if (i >= playerCount && inputDrivers[i] != null)
+                {
+                    inputDrivers[i].ApplySceneInput(Vector2.zero, false, false, false, false);
+                    actor.ShowcaseCheckpoint = null;
+                    if (actor.GetComponent<CharacterController>().enabled)
+                        actor.ResetToSpawn();
+                }
+                actor.gameObject.SetActive(i < playerCount);
+            }
+        }
+
+        public override void OnDestroy()
+        {
+            if (session != null) session.Changed -= Refresh;
+            if (room != null) room.Changed -= Refresh;
+            if (input != null) Destroy(input);
+            if (page != null) Destroy(page);
+            base.OnDestroy();
+        }
+
+        private void AssignSeat(int seat)
+        {
+            if (seat == localSeat) return;
+            localSeat = seat;
+            pressedJump = pressedInteract = false;
+            if (seat < 0)
+            {
+                input.Disable();
+                follow.Bind(null, null);
+            }
+            else
+            {
+                input.Enable();
+                follow.Bind(actors[seat].transform, actors[seat].Facing);
+            }
+            if (dragSurface != null) dragSurface.SetActive(seat >= 0);
+            if (touchControls != null) touchControls.SetActive(seat >= 0 && Application.isMobilePlatform);
+        }
+
+        private void Update()
+        {
+            bool connected = room.IsConnected || session.LocalConnected;
+            if (connected != wasConnected)
+            {
+                wasConnected = connected;
+                AssignSeat(connected ? (NetworkManager.IsHost ? 0 : 1) : -1);
+                Refresh();
+            }
+            if (localSeat >= 0)
+            {
+                if (hint != null && IsServer) hint.text = OnlineHint(actors[localSeat].ContextHint);
+                if (touchControls.activeSelf)
+                {
+                    bool rope = actors[localSeat].GetComponent<PrototypeAnimal>().Motion is
+                        PrototypeMotion.Rope or PrototypeMotion.Vine_Climb;
+                    touchInteract.text = rope ? "Up" : "Interact";
+                    touchDown.transform.parent.gameObject.SetActive(rope);
+                }
+                ReadLocalInput();
+            }
+            if (IsSpawned && IsServer)
+            {
+                SetAvailableActors(session.PlayerCount);
+                if (Time.unscaledTimeAsDouble - inputReceived[1] > .30)
+                    inputDrivers[1].ApplySceneInput(Vector2.zero, false, false, false, false);
+                if (Time.unscaledTimeAsDouble >= nextState)
+                {
+                    nextState = Time.unscaledTimeAsDouble + .066;
+                    SendState();
+                }
+            }
+        }
+
+        private void ReadLocalInput()
+        {
+            bool ready = Application.isFocused && code != null && !code.isFocused;
+            pressedInteract |= ready && interact.WasPressedThisFrame();
+            pressedJump |= ready && jump.WasPressedThisFrame();
+            if (!IsServer && Time.unscaledTimeAsDouble < nextSubmit) return;
+            nextSubmit = Time.unscaledTimeAsDouble + .033;
+            var axes = ready ? move.ReadValue<Vector2>() : Vector2.zero;
+            byte buttons = (byte)((ready && interact.IsPressed() ? 1 : 0) |
+                (ready && pressedInteract ? 2 : 0) | (ready && pressedJump ? 4 : 0) |
+                (ready && auxiliary != null && auxiliary.IsPressed() ? 8 : 0));
+            float yaw = follow.transform.eulerAngles.y;
+            if (IsServer) GiveInput(0, axes, buttons, yaw);
+            else if (IsSpawned) InputRpc(axes, buttons, yaw);
+            pressedInteract = pressedJump = false;
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        private void InputRpc(Vector2 axes, byte buttons, float yaw, RpcParams rpc = default)
+        {
+            if (session.SlotFor(rpc.Receive.SenderClientId) != 1 ||
+                !float.IsFinite(axes.x) || !float.IsFinite(axes.y) || !float.IsFinite(yaw)) return;
+            GiveInput(1, axes, buttons, yaw);
+        }
+
+        private void GiveInput(int seat, Vector2 axes, byte buttons, float yaw)
+        {
+            headings[seat].rotation = Quaternion.Euler(0f, yaw, 0f);
+            inputReceived[seat] = Time.unscaledTimeAsDouble;
+            inputDrivers[seat].ApplySceneInput(Vector2.ClampMagnitude(axes, 1f),
+                (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0);
+        }
+
+        private void SendState()
+        {
+            for (int start = 0; start < sharedTransforms.Length; start += positions.Length)
+            {
+                int length = Mathf.Min(positions.Length, sharedTransforms.Length - start);
+                for (int i = 0; i < length; i++)
+                {
+                    var t = sharedTransforms[start + i];
+                    positions[i] = t.localPosition;
+                    rotations[i] = t.localRotation;
+                    states[i] = (byte)((t.gameObject.activeSelf ? 1 : 0) |
+                        (t.TryGetComponent<Collider>(out var collider) && collider.enabled ? 2 : 0));
+                }
+                WorldRpc(start, length, positions, rotations, states);
+            }
+            ActorHudRpc((byte)actors[0].Motion, (byte)actors[1].Motion,
+                new FixedString128Bytes(OnlineHint(actors[1].ContextHint)), new FixedString512Bytes(TraversalMessage()));
+        }
+
+        private string TraversalMessage()
+        {
+            var traversal = Array.Find(serverSimulation, item => item is Level1Traversal) as Level1Traversal;
+            return traversal != null ? traversal.OnlineDialogue : "";
+        }
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
+        private void WorldRpc(int start, int length, Vector3[] p, Quaternion[] r, byte[] flags)
+        {
+            for (int i = 0; i < length; i++)
+            {
+                var t = sharedTransforms[start + i];
+                t.SetLocalPositionAndRotation(p[i], r[i]);
+                if (t.gameObject.activeSelf != ((flags[i] & 1) != 0)) t.gameObject.SetActive((flags[i] & 1) != 0);
+                if (t.GetComponent<CharacterController>() == null && t.TryGetComponent<Collider>(out var c))
+                    c.enabled = (flags[i] & 2) != 0;
+            }
+        }
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
+        private void ActorHudRpc(byte fox, byte monkey, FixedString128Bytes prompt, FixedString512Bytes message)
+        {
+            actors[0].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)fox);
+            actors[1].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)monkey);
+            if (hint != null) hint.text = message.Length == 0 ? prompt.ToString() : message.ToString();
+        }
+
+        private static string OnlineHint(string text) => (text ?? "").Replace("(0)", "(E)").Replace("Hold 0", "Hold E");
+
+        private void BuildRoomView()
+        {
+            page = PrototypeTestMenu.CanvasRoot("Night Forest Online Room");
+            var safe = PrototypeTestMenu.Rect("Safe Area", page.transform, Vector2.zero, Vector2.zero);
+            safe.anchorMax = Vector2.one;
+            safe.offsetMin = safe.offsetMax = Vector2.zero;
+            safe.gameObject.AddComponent<PrototypeSafeArea>();
+            var orbit = PrototypeTestMenu.Rect("Camera Drag", safe, Vector2.zero, Vector2.zero);
+            orbit.anchorMax = Vector2.one;
+            orbit.gameObject.AddComponent<Image>().color = Color.clear;
+            orbit.gameObject.AddComponent<PrototypeOrbitDrag>().Configure(follow);
+            dragSurface = orbit.gameObject;
+            dragSurface.SetActive(false);
+            var panel = PrototypeTestMenu.Rect("Room panel", safe, new Vector2(.5f,.92f), new Vector2(1120,153));
+            panel.gameObject.AddComponent<Image>().color = new Color(.025f,.054f,.091f,.93f);
+            CreateInput(panel);
+            create = AddButton(panel,"Create Room",new Vector2(.19f,.64f),() => _ = room.CreateAsync());
+            join = AddButton(panel,"Join Room",new Vector2(.83f,.64f),() => _ = room.JoinAsync(code.text));
+            copy = AddButton(panel,"Copy Code",new Vector2(.56f,.64f),() =>
+            {
+                if (string.IsNullOrEmpty(room.JoinCode)) return;
+                GUIUtility.systemCopyBuffer = room.JoinCode;
+                invite.text = $"Room Code: {room.JoinCode} (Copied)";
+            });
+            leave = AddButton(panel,"Leave Room",new Vector2(.83f,.64f),() =>
+            {
+                if (room.CanCancel) room.Cancel();
+                else _ = room.LeaveAsync();
+            });
+            leaveText = leave.GetComponentInChildren<Text>();
+            invite = PrototypeTestMenu.TextAt(panel,"",new Vector2(.245f,.65f),new Vector2(435,54),29);
+            status = PrototypeTestMenu.TextAt(panel,"",new Vector2(.40f,.16f),new Vector2(740,39),23);
+            count = PrototypeTestMenu.TextAt(panel,"",new Vector2(.85f,.16f),new Vector2(250,39),23);
+            hint = PrototypeTestMenu.TextAt(safe,"",new Vector2(.5f,.18f),new Vector2(950,100),26);
+            BuildTouchControls(safe);
+        }
+
+        private void BuildTouchControls(Transform safe)
+        {
+            var root = PrototypeTestMenu.Rect("Touch gameplay",safe,Vector2.zero,Vector2.zero);
+            root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            touchControls = root.gameObject;
+            var baseRect = PrototypeTestMenu.Rect("Stick base",root,Vector2.zero,new Vector2(196,196));
+            baseRect.anchoredPosition = new Vector2(140, 135);
+            var backdrop = baseRect.gameObject.AddComponent<Image>();
+            backdrop.color = new Color(.04f,.10f,.17f,.62f);
+            backdrop.raycastTarget = false;
+            var handle = PrototypeTestMenu.Rect("Stick",baseRect,new Vector2(.5f,.5f),new Vector2(110,110));
+            handle.gameObject.AddComponent<Image>().color = new Color(.29f,.62f,.79f,.88f);
+            var stick = handle.gameObject.AddComponent<OnScreenStick>();
+            stick.controlPath = "<Gamepad>/leftStick";
+            stick.movementRange = 73f;
+            touchInteract = TouchAction(root,"Interact",new Vector2(-92, 258),"<Gamepad>/buttonSouth");
+            TouchAction(root,"Jump",new Vector2(-245, 106),"<Gamepad>/buttonWest");
+            touchDown = TouchAction(root,"Down",new Vector2(-92, 106),"<Gamepad>/buttonNorth");
+            touchDown.transform.parent.gameObject.SetActive(false);
+            touchControls.SetActive(false);
+        }
+
+        private static Text TouchAction(Transform root,string label,Vector2 offset,string controlPath)
+        {
+            var rect=PrototypeTestMenu.Rect(label,root,new Vector2(1, 0),new Vector2(130,130));
+            rect.anchoredPosition = offset;
+            rect.gameObject.AddComponent<Image>().color=new Color(.06f,.16f,.27f,.85f);
+            rect.gameObject.AddComponent<OnScreenButton>().controlPath=controlPath;
+            return PrototypeTestMenu.TextAt(rect,label,new Vector2(.5f,.5f),new Vector2(126,80),25);
+        }
+
+        private void CreateInput(Transform panel)
+        {
+            var inputRect = PrototypeTestMenu.Rect("Join Code",panel,new Vector2(.51f,.65f),new Vector2(320,64));
+            inputRect.gameObject.AddComponent<Image>().color = new Color(.11f,.18f,.26f,1f);
+            code = inputRect.gameObject.AddComponent<InputField>();
+            code.textComponent = PrototypeTestMenu.TextAt(inputRect,"",new Vector2(.5f,.5f),new Vector2(296,60),28);
+            code.placeholder = PrototypeTestMenu.TextAt(inputRect,"Join Code",new Vector2(.5f,.5f),new Vector2(296,60),26);
+            code.keyboardType = TouchScreenKeyboardType.ASCIICapable;
+            code.lineType = InputField.LineType.SingleLine;
+        }
+
+        private static Button AddButton(Transform panel, string label, Vector2 anchor, UnityEngine.Events.UnityAction action)
+        {
+            PrototypeTestMenu.ButtonAt(panel,label,anchor,() =>
+            {
+                EventSystem.current?.SetSelectedGameObject(null);
+                action();
+            },new Vector2(229,65));
+            return panel.GetChild(panel.childCount - 1).GetComponent<Button>();
+        }
+
+        private void Refresh()
+        {
+            if (page == null) return;
+            bool connected = room.IsConnected;
+            create.gameObject.SetActive(!connected && !room.CanCancel);
+            join.gameObject.SetActive(!connected && !room.CanCancel);
+            code.gameObject.SetActive(!connected && !room.CanCancel);
+            copy.gameObject.SetActive(connected && !string.IsNullOrEmpty(room.JoinCode));
+            leave.gameObject.SetActive(connected || room.CanCancel);
+            leaveText.text = room.CanCancel ? "Cancel" : "Leave Room";
+            create.interactable = join.interactable = room.CanOpen;
+            invite.text = connected && !string.IsNullOrEmpty(room.JoinCode) ? $"Room Code: {room.JoinCode}" : "";
+            status.text = $"Status: {room.Status}";
+            count.text = $"Players: {session.PlayerCount}/2";
+        }
+    }
+}
