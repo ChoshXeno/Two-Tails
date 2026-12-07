@@ -118,10 +118,11 @@ namespace TwoTails.Level1
             crateData.ApplyModifiedPropertiesWithoutUndo();
             foreach (string field in new[] { "bridgeHinge", "seesawPivot", "wheelRotor", "wheelCarrier" })
                 moving.Add((Transform)crateData.FindProperty(field).objectReferenceValue);
-            var bodies = objects.Select(t => t.GetComponent<Rigidbody>()).Where(r => r != null && !r.isKinematic).ToArray();
+            var bodies = objects.Select(t => t.GetComponent<Rigidbody>())
+                .Where(r => r != null && (!r.isKinematic || r.GetComponent<SeesawWeightController>() != null)).ToArray();
             foreach (var body in bodies) moving.Add(body.transform);
             var simulation = objects.SelectMany(t => t.GetComponents<Behaviour>()).Where(b =>
-                b is Level1Traversal or Level1CrateLoop or Level1Seesaw or Level1FallRule).ToArray();
+                b is Level1Traversal or Level1CrateLoop or Level1Seesaw or SeesawWeightController or Level1FallRule).ToArray();
 
             var root = new GameObject("Night Forest Online State", typeof(NetworkObject), typeof(Level1OnlinePlay));
             var bridge = new SerializedObject(root.GetComponent<Level1OnlinePlay>());

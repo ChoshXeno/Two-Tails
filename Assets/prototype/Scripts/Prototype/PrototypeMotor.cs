@@ -433,6 +433,17 @@ namespace TwoTails.Prototype
             verticalSpeed = 0f;
         }
 
+        internal Vector3 WorldMoveIntent
+        {
+            get
+            {
+                var forward = movementCamera == null ? Vector3.forward :
+                    Vector3.ProjectOnPlane(movementCamera.forward, Vector3.up).normalized;
+                if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
+                return forward * moveInput.y + Vector3.Cross(Vector3.up, forward) * moveInput.x;
+            }
+        }
+
         private void Update()
         {
             if (mantling && climbing != null) { MoveMantle(Time.deltaTime); return; }

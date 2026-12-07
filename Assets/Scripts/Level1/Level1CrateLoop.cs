@@ -10,6 +10,7 @@ namespace TwoTails.Level1
         [SerializeField] private Rigidbody[] crates;
         [SerializeField] private BoxCollider[] bridgePlates;
         [SerializeField] private Transform bridgeHinge, seesawPivot;
+        [SerializeField] private SeesawWeightController controlledSeesaw;
         [SerializeField] private BoxCollider counterweight, wheelIntake;
         [SerializeField] private Transform wheelExit, wheelRotor;
         [SerializeField] private PrototypeMotor[] players;
@@ -36,6 +37,9 @@ namespace TwoTails.Level1
         private bool transferring;
         private PhysicsMaterial crateContactMaterial;
         private Level1Seesaw seesaw;
+        private Rigidbody[] heldCrates;
+        private PrototypeLocalInput[] playerInputs;
+        private Collider[] crateShapes;
         public int ActivePlates { get; private set; }
         public int CratesOnTail { get; private set; }
 
@@ -45,6 +49,11 @@ namespace TwoTails.Level1
             rotations = new Quaternion[crates.Length];
             riderSupports = new Transform[players.Length];
             riderOffsets = new Vector3[players.Length];
+            heldCrates = new Rigidbody[players.Length];
+            playerInputs = new PrototypeLocalInput[players.Length];
+            for (int i = 0; i < players.Length; i++)
+                playerInputs[i] = players[i].GetComponent<PrototypeLocalInput>();
+            crateShapes = new Collider[crates.Length];
             crateContactMaterial = new PhysicsMaterial("Level 1 Crate Contact")
             {
                 dynamicFriction = crateDynamicFriction,
@@ -56,7 +65,10 @@ namespace TwoTails.Level1
                 start[i] = crates[i].position;
                 rotations[i] = crates[i].rotation;
                 if (crates[i].TryGetComponent<Collider>(out var contact))
+                {
+                    crateShapes[i] = contact;
                     contact.sharedMaterial = crateContactMaterial;
+                }
             }
             bridgeRest = bridgeHinge.localRotation;
             if (seesawPivot != null) seesaw = seesawPivot.GetComponent<Level1Seesaw>();
@@ -87,11 +99,13 @@ namespace TwoTails.Level1
             if (!HasAuthority()) return;
             var body = hit.collider.attachedRigidbody;
             if (body == null || body.isKinematic || Array.IndexOf(crates, body) < 0) return;
+            if (controlledSeesaw != null && Array.IndexOf(heldCrates, body) >= 0) return;
             Vector3 direction = Vector3.ProjectOnPlane(hit.moveDirection, Vector3.up);
             if (direction.sqrMagnitude < .25f) return;
             var velocity = body.linearVelocity;
             var horizontal = Vector3.ProjectOnPlane(velocity, Vector3.up);
             var target = direction.normalized * cratePushSpeed;
+            if (controlledSeesaw != null && controlledSeesaw.QueueCratePush(body, target, cratePushResponse)) return;
             if (seesaw != null && seesaw.TryDriveUphill(hit.collider, target, out var uphill))
             {
                 body.linearVelocity = uphill;
@@ -117,6 +131,7 @@ namespace TwoTails.Level1
         private void FixedUpdate()
         {
             if (!HasAuthority()) return;
+            if (controlledSeesaw != null) DriveHeldCrates();
             ActivePlates = 0;
             foreach (var plate in bridgePlates)
                 if (Occupied(plate)) ActivePlates++;
@@ -175,6 +190,52 @@ namespace TwoTails.Level1
                     Vector3.Distance(crates[i].position, start[i]) > 140f))
                     ResetCrate(i);
         }
+
+        private void DriveHeldCrates()
+        {
+            for (int i = 0; i < players.Length; i++)
+            {
+                var player = players[i];
+                if (!player.CanLoadMovingSupport || playerInputs[i]?.IsInteractHeld != true)
+                {
+                    heldCrates[i] = null;
+                    continue;
+                }
+                var hand = player.transform.position + Vector3.up * .75f;
+                var held = heldCrates[i];
+                if (held != null)
+                {
+                    var shape = crateShapes[Array.IndexOf(crates, held)];
+                    if (held.isKinematic || !controlledSeesaw.IsNearDeck(held) ||
+                        (shape.ClosestPoint(hand) - hand).sqrMagnitude > 1.35f * 1.35f)
+                        heldCrates[i] = held = null;
+                }
+                if (held == null)
+                {
+                    float nearest = .85f * .85f;
+                    for (int j = 0; j < crates.Length; j++)
+                    {
+                        if (crates[j].isKinematic || crateShapes[j] == null || !controlledSeesaw.IsNearDeck(crates[j])) continue;
+                        var delta = crateShapes[j].ClosestPoint(hand) - hand;
+                        if (delta.sqrMagnitude >= nearest || Vector3.Dot(player.Facing.forward, delta.normalized) < .5f ||
+                            Physics.Linecast(hand, hand + delta * .95f, ~(1 << player.gameObject.layer),
+                                QueryTriggerInteraction.Ignore)) continue;
+                        nearest = delta.sqrMagnitude;
+                        held = crates[j];
+                    }
+                    heldCrates[i] = held;
+                }
+                if (held == null || Array.IndexOf(heldCrates, held) != i) continue;
+                var desired = player.WorldMoveIntent * cratePushSpeed;
+                if (desired.sqrMagnitude < .01f) continue;
+                if (!controlledSeesaw.QueueCratePush(held, desired, cratePushResponse))
+                {
+                    var velocity = held.linearVelocity;
+                    var planar = Vector3.ProjectOnPlane(velocity, Vector3.up);
+                    held.AddForce(Vector3.ClampMagnitude(desired - planar, cratePushResponse), ForceMode.VelocityChange);
+                }
+            }
+        }
         private void StepBridge(float dt)
         {
             var goal = ActivePlates >= 2 ? 0f : 70f;
@@ -216,7 +277,8 @@ namespace TwoTails.Level1
             bridgeAngle = 70f;
             bridgeVelocity = 0f;
             ApplyBridgeAngle();
-            if (seesaw != null) seesaw.ResetBoard();
+            if (controlledSeesaw != null) controlledSeesaw.ResetBoard();
+            else if (seesaw != null && seesaw.isActiveAndEnabled) seesaw.ResetBoard();
         }
     }
 }

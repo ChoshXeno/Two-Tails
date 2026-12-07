@@ -1,5 +1,75 @@
 # Two Tails project status
 
+## E04 crate transition investigation
+
+Controlled Level1_Final Play Mode probes sent continuous input through Monkey's existing scene input adapter. The first probe stalled at frame 2. With temporary background ticking, the right approach probe slid laterally before reaching the deck, with zero angular velocity and no deck support. After the change, the right probe again failed to reach the deck, and the left approach advanced only about 0.21 m over the sampling window, remaining Terrain-supported and flat. These are failed entry probes, not passes. Compilation succeeded and current Console reported zero errors.
+
+Expanded the E04 grip acquisition zone to include the full ramp approach, blended flat and slope acceleration over about 0.125 s, and added bounded tangential resting assistance only with full deck support and no drive request. No pose writes or changes to the accepted puzzle rules. The exact contact responsible for the reported jerk, ten successful repeated entries, and full gameplay acceptance are still unresolved.
+
+## E04 crate alignment support gate — 2026-12-08
+
+Crate pitch previously began as soon as the center support ray switched to the ramp, while part of the box could still be on Terrain. Deck tilt now requires front and rear footprint support for 0.12 s, tolerates brief contact loss, and blends back on exit. Push steering, ramp geometry and puzzle rules are unchanged. The reported jerk has not been reproduced or verified fixed in a continuous Play Mode push.
+
+## E04 flush crate guide — 2026-12-08
+
+Made the 1.35 m invisible ramp top coplanar with the plank and separated the crate's contact-driven tilt from the forward probe used for push steering. The prior extra toe drop made the ramp steeper than the deck, adding a normal change at the join. Player-driven entry remains to be verified.
+
+## E04 smooth ramp handoff — 2026-12-08
+
+Removed the abrupt movement-normal and support-velocity change when the crate's center first reaches the deck. Crate alignment now uses bounded Rigidbody torque instead of overwriting angular velocity. The invisible ramp geometry, push permissions and seesaw rules remain intact. Player-driven ramp entry is pending Play Mode verification.
+
+## E04 invisible crate ramps — 2026-12-08
+
+The user reported the short 0.55 m bevel still blocked entry. Extended the invisible convex approach to 1.35 m at both plank tips and lowered the toe by 0.16 m in deck-local normal space. Each ramp follows Woodplank and retains the existing drive and friction. Continuous player-driven entry and raised-tip reach remain unverified.
+
+## E04 crate entrance bevel — 2026-12-08
+
+The square imported deck collider has a roughly 0.41 m thick end face even though its underside intersects Terrain at the lowered endpoint. Added 0.55 m collision-only convex tip bevels under Woodplank, using its existing Rigidbody, layer and deck friction. No force, gameplay rule, scene asset or model changes. Continuous player-driven crate entry and subsequent puzzle regression require Play Mode acceptance.
+
+## E04 gameplay polish — 2026-12-08
+
+The user confirmed current E04 puzzle logic as the accepted regression baseline. Applied scene-only response tuning and extended the existing supported slope drive across the Terrain-to-deck transition. Left tilt remains +27.2° because live collider raycasts showed +3° would deepen Terrain penetration to roughly 0.6 m. Right tilt remains -27°. See the [handoff](Level1_Seesaw_Balance.md) for tuning and clearance evidence. Normal-input playthrough, crate seam, platform-follow and bypass regression still require acceptance.
+
+## E04 equal-load envelope — 2026-12-08
+
+Reproduced the old solved tilt in live Level1_Final with both actors counted at Weight 2 and residual normalized torque +0.262. Equal opposing loads now target a continuous small tilt capped at 4°, or horizontal inside tolerance. Single-sided and unequal-load torque, empty memory, crate and rider motion remain on the established paths. See [E04 handoff](Level1_Seesaw_Balance.md) for the observed load samples and platform clearance estimate.
+
+Unity 6000.6.8f1 loaded the revised controller. A controlled Play Mode probe with real CharacterControllers began at -27°, placed Monkey on the deck and observed +27.2°, then placed Fox on the other side. Both actors were counted and the board settled to 0° at frame 1792, remaining at 0° at frame 3193 after a ten-second observation interval. This positioning probe does not satisfy the mandatory normal-input puzzle playthrough. Crate movement, physical endpoint contact, actual upper landing, alternate bypasses, reset/respawn and independent client play remain open.
+
+## E04 dual-load balance regression — 2026-12-08
+
+Separated two-sided balance tolerance from the tiny torque dead zone and gave leveling priority over retained endpoints. Added runtime state, side counts and retention diagnostics. Crate motion and scene geometry were preserved. Actual crate-free traversal still needs acceptance on the current Woodplank.
+
+## E04 torque integration and crate spin — 2026-12-08
+
+Signed moments from world contacts now drive angular acceleration rather than scaling an intermediate target angle. The end stops, prior endpoint latch and empty memory remain. A leveling spring is used for balanced opposing loads, or to complete the retained endpoint when unloaded. Supported E04 crates retain their entry heading projected onto the smoothed support plane and correct full angular velocity with a 5 rad/s cap. Existing center-of-mass tangent forces and slope assistance remain.
+
+A numerical reproduction of the fixed-step integrator with one Medium load at 20% and 80% of the arm reached +27.2° in 7.14 s and 1.84 s respectively. This is a model test rather than a gameplay run.
+
+## E04 grounded endpoint and slope drive — 2026-12-08
+
+The distance-weighted target previously followed the falling torque immediately as a rider approached the pivot. The reached endpoint now stays latched for loads on the grounded side or inside the pivot band. A lone crossing load releases the latch at 0.46 m past the pivot (0.38 m dead zone plus 0.08 m hysteresis); simultaneous loads outside the dead zone on both sides release it immediately. Empty-state memory and spring motion remain in use.
+
+The existing crate controller already projected direction and did not freeze Y position. On the deck, the 0.24 m/s per-step correction competed with gravity, maximum-combine deck friction and Rigidbody damping. The scoped deck drive now uses a bounded 28 m/s² tangent acceleration, compensates tangential gravity and damping during a drive command, and restores normal contact-only behaviour on release. The approach and flat-ground paths retain the prior control budget. See [E04 balance handoff](Level1_Seesaw_Balance.md).
+
+Unity 6000.6.8f1 compiled with zero current Console errors. An isolated preview-scene probe invoked the actual retention method and observed hold for -7, -0.10 and +0.40 m, release at +0.65 m, and release for simultaneous -7/+7 m loads. The open Level1_Final had unsaved edits, so the full gameplay checklist was not run.
+
+## E04 lever-arm and crate refinement — 2026-12-08
+
+E04 defaults to continuous distance-weighted torque, with Side Weight available. The 9.492 m arm comes from the authored centered 0.020000005-unit box scaled by 949.2. Full Tilt Torque starts at 1.5 with existing Medium Weight 2. The spring uses 40 strength, 12 damping, 30 degrees/s and 160 degrees/s² caps. The existing -27 / +27.2 end stops, empty-state memory and explicit Reset are retained. E04 crate drive uses a fixed-step velocity change relative to the support plane, with bounded alignment torque and the existing high-friction deck. Holding Interact close to a facing crate allows movement in either direction near E04. The existing online authoring tool includes the board and crate transforms and server-controlled behaviour.
+
+Numerical probes confirmed symmetric loads balance, crossing the pivot is continuous, two equivalent loads at +8 m versus one at -8 m reach +27.2°, and the default spring settles at that limit with zero angular velocity. These are modeled checks. Physical contact, crate traversal and release, endpoint fit, target-platform access, local split-screen and independent Host/Client gameplay remain Not Tested.
+
+Unity compilation reported no errors after correcting the custom Inspector base type. In a controlled Level1_Final Play Mode probe, the starting tilt was -27°, and placing Monkey by the left endpoint produced one registered load, net torque 1.633, and a settled +27.2° with zero angular velocity. This confirms the board reaches the endpoint with a lone far-left Medium load when the opposite side is empty. Whether an actual traversal can bypass the intended cooperation remains untested.
+
+## E04 controlled seesaw — 2026-12-08
+
+Wired the saved Woodplank to the controlled side-weight component and both E04 crates. The authored horizontal rotation is the runtime reference, with initial/right tilt -27 degrees and left tilt +27.2 degrees. Empty retains the last loaded side and the existing explicit puzzle reset clears the memory. Runtime motion is kinematic and server-authoritative. The deck has a dedicated high-friction contact material and the E04 crate push projects onto the approaching deck surface. Terrain and platform geometry were kept as authored. Physical endpoint alignment, continuous traversal, crate retention and online play require gameplay verification.
+
+## E04 authored seesaw weight — 2026-12-08
+
+Implemented `SeesawWeightController` using the existing animal weight values and CharacterController moving-support path. The live Level1_Final session contained an active dynamic Woodplank with a ConfigurableJoint (X limited, Y/Z locked), while the serialized legacy Level1Seesaw was under inactive SeesawCoded. The live Editor was in Play Mode and the authored Woodplank was absent from the on-disk scene when checked. Scene wiring and physical/online acceptance remain pending until the authored board is available in Edit Mode. In the existing Level1OnlinePlay snapshot, register the board Transform, Rigidbody and weight controller in Shared Transforms, Server Bodies and Server Simulation respectively.
+
 ## Holotna/JapaneseStylized URP shader recovery — 2026-12-07
 
 The working tree currently contains user-reported deletions for `Assets/Imported/Holotna` (176 paths); the retained moved asset set is `Assets/Imported/JapaneseStylized`. Its 14 environment materials resolved to `Hidden/InternalErrorShader` because their serialized shader GUIDs no longer existed in the project. The existing vendor `Mountain/_URP/URP.unitypackage` contains the factory URP Shader Graphs, so those four graphs were restored under the retained JapaneseStylized asset root and the 14 existing material assets were rebound without replacing their material files or GUIDs. Bridge uses PropMultiColor, rocks use DetailWorldSpace, grass/trunks use VegetationSingleColor, and leaf/bush/flower materials use VegetationMultiColor. Base/Albedo references and alpha clipping remain present. Unity ShaderUtil returned no messages for the four shaders; all 15 current prefabs (including their LODGroups) had zero null/error-shader materials, and the open Level1_Final scene had 493 renderers with zero error-shader materials. The original Holotna deletions, GraphicsSettings change and URPDefaultResources additions were preserved. Rendered screenshots, wind-motion playtest and mobile performance remain user acceptance items.
