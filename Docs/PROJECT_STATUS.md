@@ -1,5 +1,11 @@
 # Two Tails project status
 
+## Level 1 night material readability — 2026-12-08
+
+Live Level1_Final used stock URP Terrain/Lit with five layers, outside the mesh-only night conversion. Added a scene-assigned Terrain Lit variant using the existing per-camera reveal, native URP splat/add/basemap paths and an albedo-based fill. The night controller exposes Ordinary Material Fill (0.34), Fox Material Fill (0.31), and Night River Brightness (0.52). The Spline River multiplier affects RGB after visibility grading and preserves opacity, waves and foam placement. TerrainData, imported textures and global URP settings remain intact.
+
+Actual split-screen Game View captures showed readable terrain with Fox on, a near-field mask with Fox off, and readable ground near Monkey with all four point/spot lights temporarily disabled. The first mesh shader revision triggered an FXC compiler disconnect and rendered pink. Restoring the original mesh shader source and routing fill through the existing per-camera brightness parameter removed the pink rendering. All five checked shaders reported no errors after the correction and the current Console count was zero. Captures are in the ignored Builds/Level1NightReadability directory. Mobile and separate online-instance rendering remain unverified.
+
 ## E04 crate transition investigation
 
 Controlled Level1_Final Play Mode probes sent continuous input through Monkey's existing scene input adapter. The first probe stalled at frame 2. With temporary background ticking, the right approach probe slid laterally before reaching the deck, with zero angular velocity and no deck support. After the change, the right probe again failed to reach the deck, and the left approach advanced only about 0.21 m over the sampling window, remaining Terrain-supported and flat. These are failed entry probes, not passes. Compilation succeeded and current Console reported zero errors.

@@ -42,6 +42,12 @@ namespace TwoTails.Prototype
   [SerializeField] private Material guideBulbMaterial;
   [SerializeField] private bool useFoxSkybox;
   private GameObject ui;
+  [SerializeField, Tooltip("Optional visibility-aware URP Terrain Lit variant for terrains in this scene.")] private Shader nightTerrainShader;
+  [SerializeField, Range(0,1), Tooltip("Albedo-based material detail fill inside ordinary animal visibility.")] private float ordinaryMaterialFill;
+  [SerializeField, Range(0,1), Tooltip("Albedo-based material detail fill for Fox night vision.")] private float foxMaterialFill;
+  [SerializeField, Range(0,1), Tooltip("Night river and foam color multiplier. Opacity and waves are unchanged.")] private float nightRiverBrightness=1f;
+  private readonly Dictionary<Terrain,Material> originalTerrainMaterials=new();
+  private readonly List<Material> terrainMaterials=new();
 
   public bool UsesNightVisionAt(Vector3 feet)
   {
@@ -66,6 +72,16 @@ namespace TwoTails.Prototype
   private void OnEnable(){RenderPipelineManager.beginCameraRendering+=BeforeCamera;RenderPipelineManager.endCameraRendering+=AfterCamera;}
   private void Start()
   {
+   if(nightTerrainShader!=null)
+    foreach(var terrain in Terrain.activeTerrains)
+    {
+     if(terrain.gameObject.scene!=gameObject.scene || terrain.materialTemplate==null)continue;
+     var source=terrain.materialTemplate;
+     var material=new Material(source){shader=nightTerrainShader,name=source.name+" (Night Terrain)"};
+     originalTerrainMaterials.Add(terrain,source);
+     terrainMaterials.Add(material);
+     terrain.materialTemplate=material;
+    }
    foreach(var light in FindObjectsByType<Light>())
     if((light.type==LightType.Point||light.type==LightType.Spot)&&light.GetComponent<PrototypeGuideLight>()==null)
      light.gameObject.AddComponent<PrototypeGuideLight>().Configure(guideBulbMaterial);
@@ -185,12 +201,14 @@ namespace TwoTails.Prototype
    bool fox=actor!=null&&actor.Species==PrototypeSpecies.Fox;
    var cmd=CommandBufferPool.Get("Animal view constants");
    Vector3 position=actor!=null?actor.transform.position:Vector3.zero;
-   cmd.SetGlobalVector("_AnimalVision",new Vector4(visibleRadius,fadeWidth,nightBrightness,DeveloperLights||(fox&&FoxNightVision)?1:0));
+   float materialFill=fox&&FoxNightVision?foxMaterialFill:ordinaryMaterialFill;
+   cmd.SetGlobalVector("_AnimalVision",new Vector4(visibleRadius,fadeWidth,nightBrightness+(DeveloperLights?0:materialFill),DeveloperLights||(fox&&FoxNightVision)?1:0));
    cmd.SetGlobalFloat("_AnimalLightFadeWidth",localLightFadeWidth);
    cmd.SetGlobalVector("_AnimalPosition",position);
    cmd.SetGlobalColor("_AnimalNightTint",nightTint);
    cmd.SetGlobalVector("_AnimalFox",new Vector4(fox&&FoxNightVision&&!DeveloperLights?1:0,foxBrightness,foxGamma,DeveloperLights?1:0));
    cmd.SetGlobalFloat("_AnimalVisionEnabled",1);
+   cmd.SetGlobalVector("_AnimalMaterialTuning",new Vector4(ordinaryMaterialFill,foxMaterialFill,nightRiverBrightness,0));
    int count=0;
    if (!DeveloperLights && !(fox && FoxNightVision))
    {
@@ -212,6 +230,12 @@ namespace TwoTails.Prototype
   }
   private void AfterCamera(ScriptableRenderContext context,Camera camera){var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
   private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;Shader.SetGlobalFloat("_AnimalVisionEnabled",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}
-  private void OnDestroy(){foreach(var m in copies.Values)Destroy(m);if(ui!=null)Destroy(ui);}
+  private void OnDestroy()
+  {
+   foreach(var pair in originalTerrainMaterials)if(pair.Key!=null)pair.Key.materialTemplate=pair.Value;
+   foreach(var material in terrainMaterials)Destroy(material);
+   foreach(var m in copies.Values)Destroy(m);
+   if(ui!=null)Destroy(ui);
+  }
  }
 }

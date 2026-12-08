@@ -45,6 +45,7 @@ Shader "Two Tails/Stylized Spline River"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "../../prototype/Shaders/PrototypeVisibility.hlsl"
+            float4 _AnimalMaterialTuning;
             CBUFFER_START(UnityPerMaterial)
             half4 _WaterColor, _FoamColor, _DeepColor;
             float4 _RiverTiling;
@@ -114,7 +115,9 @@ Shader "Two Tails/Stylized Spline River"
                 half foam = saturate(max(contact, edge) * _FoamIntensity);
                 color = lerp(color, _FoamColor.rgb, foam);
                 float visibility = AnimalVisibility(input.positionWS);
-                return half4(AnimalFinish(color, visibility, 0), lerp(_Opacity, 1, foam) * visibility);
+                color = AnimalFinish(color, visibility, 0);
+                if (_AnimalVisionEnabled > .5 && _AnimalFox.w < .5) color *= _AnimalMaterialTuning.z;
+                return half4(color, lerp(_Opacity, 1, foam) * visibility);
             }
             ENDHLSL
         }

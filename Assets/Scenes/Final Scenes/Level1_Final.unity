@@ -62480,6 +62480,10 @@ MonoBehaviour:
   fadeWidth: 3
   localLightFadeWidth: 0.2
   nightBrightness: 0.28
+  nightTerrainShader: {fileID: 4800000, guid: 195a28c87003460dbef28e73b6709e04, type: 3}
+  ordinaryMaterialFill: 0.34
+  foxMaterialFill: 0.31
+  nightRiverBrightness: 0.52
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
   foxBrightness: 1.4
   foxGamma: 1
