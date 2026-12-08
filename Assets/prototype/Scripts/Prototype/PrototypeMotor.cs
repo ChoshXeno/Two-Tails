@@ -33,7 +33,7 @@ namespace TwoTails.Prototype
 
         public void ApplySpecies(PrototypeSpecies species)
         {
-            if (species != PrototypeSpecies.Monkey) { ClearRope(); climbing = null; }
+            if (species != PrototypeSpecies.Monkey) { ClearRope(); climbing = null; climbingGeometry = null; mantling = false; }
             bool next = species == PrototypeSpecies.Rabbit;
             if (next == rabbit) return;
             rabbit = next;
@@ -56,7 +56,10 @@ namespace TwoTails.Prototype
         }
         private PrototypeClimbSurface climbing;
         private float climbReattachAt;
-        public bool IsClimbing => climbing!=null;
+        private ClimbableGeometry climbingGeometry;
+        private Vector3 geometryFace, geometryNormal;
+        private float cylinderDirection = 1f, cylinderAngle;
+        public bool IsClimbing => climbing != null || climbingGeometry != null;
         internal PrototypeClimbSurface ClimbSurface => climbing;
         internal const float MantleSeconds = .84f;
         private float mantleElapsed;
@@ -206,13 +209,13 @@ namespace TwoTails.Prototype
             if (hit.collider.TryGetComponent<ElephantFreePushBlock>(out var freeBlock)) freeBlock.TryPush(this, hit.moveDirection);
             CollisionContact?.Invoke(hit);
         }
-        public void Warp(Vector3 position){RecoveryRevision++;HoldingPuzzleLever=false;ClearRope();GetComponent<PrototypeSwimmer>()?.ResetState();ClearPendingInput();climbing=null;climbReattachAt=0;verticalSpeed=0;jumpsUsed=0;controller.enabled=false;transform.position=position;controller.enabled=true;}
+        public void Warp(Vector3 position){RecoveryRevision++;HoldingPuzzleLever=false;ClearRope();GetComponent<PrototypeSwimmer>()?.ResetState();ClearPendingInput();climbing=null;climbingGeometry=null;mantling=false;climbReattachAt=0;verticalSpeed=0;jumpsUsed=0;controller.enabled=false;transform.position=position;controller.enabled=true;}
         public void Ride(Vector3 delta){if(enabled&&controller.enabled&&!IsClimbing&&verticalSpeed<=0)controller.Move(delta);}
         public void ResetToSpawn()
         {
             RecoveryRevision++;
             HoldingPuzzleLever = false;
-            ClearRope(); ClearPendingInput(); GetComponent<PrototypeSwimmer>()?.ResetState(); climbing=null; climbReattachAt=0; verticalSpeed=0; jumpsUsed=0;
+            ClearRope(); ClearPendingInput(); GetComponent<PrototypeSwimmer>()?.ResetState(); climbing=null; climbingGeometry=null; mantling=false; climbReattachAt=0; verticalSpeed=0; jumpsUsed=0;
             controller.enabled=false; transform.position=ShowcaseCheckpoint ?? spawnPosition; controller.enabled=true;
         }
 
@@ -317,7 +320,7 @@ namespace TwoTails.Prototype
         }
         private bool Climb(Vector3 direction,float dt)
         {
-            if(climbing==null && Time.time>=climbReattachAt && TryGetComponent<PrototypeAnimal>(out var animal) && animal.Species==PrototypeSpecies.Monkey && direction.sqrMagnitude>0.1f)
+            if (!IsClimbing && Time.time>=climbReattachAt && TryGetComponent<PrototypeAnimal>(out var animal) && animal.Species==PrototypeSpecies.Monkey && direction.sqrMagnitude>0.1f)
             {
                 var origin=transform.position+Vector3.up;
                 if(Physics.Raycast(origin,direction.normalized,out var hit,controller.radius+climbDistance,~(1<<gameObject.layer),QueryTriggerInteraction.Ignore))
@@ -325,8 +328,21 @@ namespace TwoTails.Prototype
                     var surface=hit.collider.GetComponent<PrototypeClimbSurface>();
                     if(surface!=null && surface.HasLanding && Vector3.Dot(hit.normal,surface.Normal)>0.9f && Vector3.Angle(Facing.forward,-surface.Normal)<=climbAngle && Vector3.Angle(direction,-surface.Normal)<=climbAngle)
                         climbing=surface;
+                    var geometry = hit.collider.GetComponentInParent<ClimbableGeometry>();
+                    if (climbing == null && geometry != null &&
+                        Vector3.Angle(direction, -hit.normal) <= climbAngle &&
+                        geometry.TryAttach(hit, out geometryFace))
+                    {
+                        climbingGeometry = geometry;
+                        geometryNormal = hit.normal;
+                        Vector3 local = geometry.transform.InverseTransformPoint(hit.point);
+                        cylinderAngle = Mathf.Atan2(local.z, local.x);
+                        Vector3 entryTangent = geometry.transform.TransformVector(new Vector3(-local.z, 0, local.x));
+                        cylinderDirection = Vector3.Dot(entryTangent, ClimbCameraRight) < 0 ? -1f : 1f;
+                    }
                 }
             }
+            if (climbingGeometry != null) return MoveOnGeometry(dt);
             if(climbing==null)return false;
             if(jumpPending)
             {
@@ -373,9 +389,74 @@ namespace TwoTails.Prototype
             return true;
         }
 
+        private Vector3 ClimbCameraRight => movementCamera != null ? movementCamera.right : Vector3.right;
+
+        private bool MoveOnGeometry(float dt)
+        {
+            if (!climbingGeometry.isActiveAndEnabled || !climbingGeometry.Solid.enabled ||
+                GetComponent<PrototypeAnimal>()?.Species != PrototypeSpecies.Monkey)
+            {
+                climbingGeometry = null;
+                return false;
+            }
+            if (jumpPending)
+            {
+                climbingGeometry = null;
+                climbReattachAt = Time.time + .3f;
+                jumpPending = false;
+                verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                controller.Move((geometryNormal * speed * .5f + Vector3.up * verticalSpeed) * dt);
+                return true;
+            }
+            verticalSpeed = 0f;
+            Vector3 feet = transform.position;
+            float nextAngle = cylinderAngle;
+            Vector3 goal = climbingGeometry.Step(feet, geometryFace, Vector2.ClampMagnitude(moveInput, 1f),
+                climbSpeed * dt, controller.radius + controller.skinWidth, ClimbCameraRight, cylinderDirection,
+                ref nextAngle, out Vector3 nextNormal, out Vector3 edge, out bool atTop);
+            controller.Move(Vector3.ClampMagnitude(goal - feet, Mathf.Max(.025f, climbSpeed * dt * 2f)));
+            if ((transform.position - goal).sqrMagnitude < .01f)
+            {
+                cylinderAngle = nextAngle;
+                geometryNormal = nextNormal;
+            }
+            Vector3 facing = Vector3.ProjectOnPlane(-geometryNormal, Vector3.up);
+            if (facing.sqrMagnitude > .001f) Facing.rotation = Quaternion.LookRotation(facing);
+            if ((transform.position - goal).sqrMagnitude > .09f || !atTop) return true;
+
+            // Step onto the cap beside the current grip, preserving the wall lane or cylinder azimuth.
+            if (facing.sqrMagnitude < .001f) return true;
+            Vector3 inward = facing.normalized;
+            float fullInset = controller.radius + controller.skinWidth;
+            // A scaled or thin cap may end before the preferred inset.
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                float inset = fullInset * (1f - attempt * .2f);
+                Vector3 nearEdge = edge + inward * inset;
+                var landingRay = new Ray(nearEdge + Vector3.up * .4f, Vector3.down);
+                if (!climbingGeometry.Solid.Raycast(landingRay, out var hit, .8f) ||
+                    Vector3.Angle(hit.normal, Vector3.up) > controller.slopeLimit) continue;
+                Vector3 landing = hit.point + Vector3.up * .015f;
+                Vector3 lift = new Vector3(transform.position.x, landing.y + .10f, transform.position.z);
+                if (!ClearAt(lift) || !ClearAt(landing)) continue;
+                BeginGeometryMantle(edge, landing);
+                break;
+            }
+            return true;
+        }
+
+        private void BeginGeometryMantle(Vector3 edge, Vector3 landing)
+        {
+            MantleEdge = edge;
+            mantleStart = transform.position;
+            mantleLanding = landing;
+            mantleElapsed = 0;
+            mantling = true;
+        }
+
         private void MoveMantle(float dt)
         {
-            if (climbing == null) { mantling = false; return; }
+            if (!IsClimbing) { mantling = false; return; }
             jumpPending = false;
             mantleElapsed += dt;
             float phase = Mathf.Clamp01(MantleProgress);
@@ -390,6 +471,7 @@ namespace TwoTails.Prototype
             if (phase < 1f && (desired-transform.position).sqrMagnitude < .04f) return;
             mantling = false;
             climbing = null;
+            climbingGeometry = null;
             climbReattachAt = Time.time+.30f;
         }
 
@@ -429,7 +511,7 @@ namespace TwoTails.Prototype
 
         private void OnDisable()
         {
-            ClearRope(); ClearPendingInput(); climbing=null;
+            ClearRope(); ClearPendingInput(); climbing=null; climbingGeometry=null; mantling=false;
             verticalSpeed = 0f;
         }
 
@@ -446,7 +528,7 @@ namespace TwoTails.Prototype
 
         private void Update()
         {
-            if (mantling && climbing != null) { MoveMantle(Time.deltaTime); return; }
+            if (mantling && IsClimbing) { MoveMantle(Time.deltaTime); return; }
             mantling = false;
             if(GetComponent<AnimalMechanicsActor>()?.Locked==true){ClearRope();ClearPendingInput();return;}
             if (transform.position.y < resetHeight)
@@ -483,7 +565,7 @@ namespace TwoTails.Prototype
             }
 
             float deltaTime = Time.deltaTime;
-            if(GetComponent<PrototypeSwimmer>()?.Move(direction,deltaTime,controller)==true){jumpPending=false;climbing=null;verticalSpeed=0;if(visual!=null&&direction.sqrMagnitude>.0001f)visual.rotation=Quaternion.RotateTowards(visual.rotation,Quaternion.LookRotation(direction),turnSpeed*deltaTime);return;}
+            if(GetComponent<PrototypeSwimmer>()?.Move(direction,deltaTime,controller)==true){jumpPending=false;climbing=null;climbingGeometry=null;mantling=false;verticalSpeed=0;if(visual!=null&&direction.sqrMagnitude>.0001f)visual.rotation=Quaternion.RotateTowards(visual.rotation,Quaternion.LookRotation(direction),turnSpeed*deltaTime);return;}
             if (MoveOnRope(direction, deltaTime)) return;
             if(Climb(direction,deltaTime))return;
             bool jump=jumpPending && (rabbit ? jumpsUsed < 2 : controller.isGrounded); jumpPending=false;

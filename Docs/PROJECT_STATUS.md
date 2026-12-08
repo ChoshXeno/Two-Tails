@@ -1,5 +1,17 @@
 # Two Tails project status
 
+## Level 1 traversal startup
+
+The reported Play Mode stack failed in `Level1Traversal.Initialize` when reading a missing motion mover Transform. Motion setup now identifies unconfigured entries in a warning, and runtime traversal skips those entries while other configured motions continue. The saved Level1_Final mover and destination file IDs resolve on disk. The exact missing reference in the reported Editor session remains unidentified.
+
+## Climbable Geometry Toolkit — 2026-12-08
+
+Mantle landing probes the cap from the current climb edge. If the preferred inset misses a thin cap or lacks clearance, it tries progressively shorter insets along the same lane. Each candidate requires valid support, slope and clearance. Live Monkey mantle acceptance remains pending.
+
+Added **Tools > Two Tails > Climbable Geometry** with **Create Climbable Wall** and **Create Climbable Cylinder**. The selected object appears at the Scene View pivot. Its primitive mesh, solid collider and top landing share the same dimensions. The wall defaults to Front only (local −Z). The cylinder uses a continuous angle and an inverse-transpose normal under nonuniform scale. Horizontal input keeps the orbit direction established on attach so holding it can complete a full circle. The existing Monkey motor handles movement, jump release and mantle clearance. Blockout markers remain design annotations.
+
+Unity compilation completed with zero errors. A temporary Editor calculation for a cylinder rotated 37 degrees and scaled (2, 1, 0.65) advanced 1.72 revolutions without a seam jump. Maximum world-space sample movement was 0.039 m for the sampled 0.02 m input increments. This checked the geometry calculation. Menu Undo/Redo, actual Monkey contact and mantle, and Host/Client presentation still require Play Mode verification. Use upright or yaw-rotated geometry for standard routes. The existing upright CharacterController and slope limit still govern landing on a heavily tilted cap.
+
 ## Stylized Rock prefab colliders — 2026-12-08
 
 Added one static `MeshCollider` to each of the 11 prefabs in `Assets/Imported/Rock/Rocks Stylized/Prefabs/`, using the corresponding `MeshFilter.sharedMesh` on the same object (`Convex=false`, `Is Trigger=false`). Unity Prefab API verification passed for all 11 assets: exactly one mesh filter/collider per prefab, no duplicate colliders, no LOD groups, no missing mesh references, and matching source GUIDs. Mesh complexity ranges from 36 to 1,438 triangles, so the visual meshes were used directly without a separate simplified collision mesh. Pre-existing user-edited root scales of `(5,5,5)` were preserved.

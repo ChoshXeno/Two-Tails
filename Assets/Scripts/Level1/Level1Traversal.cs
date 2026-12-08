@@ -19,6 +19,7 @@ namespace TwoTails.Level1
             internal bool active;
             [System.NonSerialized] internal float releaseTime;
             [System.NonSerialized] internal Vector3 velocity;
+            internal bool IsConfigured => mover != null && destination != null;
         }
 
         [SerializeField] private PrototypeMotor[] players;
@@ -52,19 +53,24 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
-            foreach (var stone in stones) Initialize(stone);
-            foreach (var log in symbolLogs) Initialize(log);
-            Initialize(riverLift);
-            Initialize(canopyCar);
-            Initialize(ferry);
+            for (int i = 0; i < stones.Length; i++) Initialize(stones[i], $"Stones [{i}]");
+            for (int i = 0; i < symbolLogs.Length; i++) Initialize(symbolLogs[i], $"Symbol Logs [{i}]");
+            Initialize(riverLift, "River Lift");
+            Initialize(canopyCar, "Canopy Car");
+            Initialize(ferry, "Ferry");
             otterStart = trappedOtter.transform.position;
             otterAnimator = trappedOtter.GetComponentInChildren<Animator>();
             foxInput = players[0].GetComponent<PrototypeLocalInput>();
             monkeyInput = players[1].GetComponent<PrototypeLocalInput>();
             holdRecoveryRevision = players[1].RecoveryRevision;
         }
-        private static void Initialize(Motion motion)
+        private void Initialize(Motion motion, string label)
         {
+            if (motion == null || !motion.IsConfigured)
+            {
+                Debug.LogWarning($"Level 1 Traversal: {label} needs a Mover and Destination. This motion was skipped.", this);
+                return;
+            }
             motion.rest = motion.mover.position;
             motion.active = motion.activeAtStart;
         }
@@ -85,7 +91,8 @@ namespace TwoTails.Level1
         {
             if (Near(players[0], foxLever))
             {
-                foreach (var stone in stones) stone.active = !stone.active;
+                foreach (var stone in stones)
+                    if (stone != null && stone.IsConfigured) stone.active = !stone.active;
                 return;
             }
             InteractWithBeaver(players[0]);
@@ -114,11 +121,12 @@ namespace TwoTails.Level1
             {
                 if (InHoldRange(monkey, riverReturnLever)) { heldLever = riverReturnLever; heldPlatform = riverLift; }
                 else if (InHoldRange(monkey, canopyLever)) { heldLever = canopyLever; heldPlatform = canopyCar; }
-                if (heldPlatform != null)
+                if (heldPlatform != null && heldPlatform.IsConfigured)
                 {
                     heldPlatform.active = true;
                     monkey.HoldingPuzzleLever = true;
                 }
+                else CancelHold();
             }
             previouslyHeld = pressed;
         }
@@ -154,12 +162,13 @@ namespace TwoTails.Level1
         {
             SampleHold();
             for (int i = 0; i < players.Length; i++)
-                players[i].ContextHint = !rescued && Inside(rescueArea, players[i])
+                players[i].ContextHint = ferry != null && ferry.IsConfigured && !rescued && Inside(rescueArea, players[i])
                     ? (i == 0 ? "Both players: hold Interact to free Otter. (E)" : "Both players: hold Interact to free Otter. (0)")
                     : i == 1 && (InHoldRange(players[i], riverReturnLever) || InHoldRange(players[i], canopyLever))
                         ? "Hold 0 to operate the lever." : null;
             foreach (var stone in stones)
             {
+                if (stone == null || !stone.IsConfigured) continue;
                 Step(stone);
                 float low = Mathf.Min(stone.rest.y, stone.destination.position.y);
                 if (stone.mover.TryGetComponent<Collider>(out var collider))
@@ -167,11 +176,12 @@ namespace TwoTails.Level1
             }
             Step(riverLift);
             Step(canopyCar);
-            StepRescue();
+            if (ferry != null && ferry.IsConfigured) StepRescue();
             if (dialogue != null && Time.time > dialogueEnd) dialogue.text = "";
             for (int i = 0; i < symbolLogs.Length; i++)
             {
                 var log = symbolLogs[i];
+                if (log == null || !log.IsConfigured) continue;
                 bool pressed = Pressed(symbolPlates[log.symbol]) || Pressed(symbolPlates[log.symbol + 3]);
                 if (pressed) log.releaseTime = Time.time + log.releaseDelay;
                 log.active = pressed || Time.time < log.releaseTime;
@@ -247,6 +257,7 @@ namespace TwoTails.Level1
         }
         private void Step(Motion motion)
         {
+            if (motion == null || !motion.IsConfigured) return;
             Vector3 from = motion.mover.position;
             Vector3 target = motion.active ? motion.destination.position : motion.rest;
             float dt = Time.fixedDeltaTime;
