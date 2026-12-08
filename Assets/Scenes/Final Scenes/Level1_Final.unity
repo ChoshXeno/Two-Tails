@@ -62478,12 +62478,8 @@ MonoBehaviour:
   nightShader: {fileID: 4800000, guid: efaaa64083b04b7498d22093c844c974, type: 3}
   visibleRadius: 2
   fadeWidth: 3
-  localLightFadeWidth: 0.2
+  localLightFadeWidth: 0.431
   nightBrightness: 0.28
-  nightTerrainShader: {fileID: 4800000, guid: 195a28c87003460dbef28e73b6709e04, type: 3}
-  ordinaryMaterialFill: 0.34
-  foxMaterialFill: 0.31
-  nightRiverBrightness: 0.52
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
   foxBrightness: 1.4
   foxGamma: 1
@@ -62493,7 +62489,7 @@ MonoBehaviour:
   moonlight: {fileID: 1091348833}
   moonDirection: {x: 65, y: -35, z: 0}
   moonColor: {r: 0.34, g: 0.46, b: 0.7, a: 1}
-  moonIntensity: 0.075
+  moonIntensity: 0.38
   moonShadows: 2
   suppressRealtimeShadowsAtNight: 1
   suppressScreenSpaceAmbientOcclusionAtNight: 1
@@ -62502,6 +62498,10 @@ MonoBehaviour:
   keyboardOnlyDiagnostics: 1
   guideBulbMaterial: {fileID: 2100000, guid: cab55fa0b6e97d942badfd8945fcb925, type: 2}
   useFoxSkybox: 1
+  nightTerrainShader: {fileID: 4800000, guid: 195a28c87003460dbef28e73b6709e04, type: 3}
+  ordinaryMaterialFill: 0.34
+  foxMaterialFill: 0.31
+  nightRiverBrightness: 0.52
 --- !u!1 &1811501549
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,11 @@
 # Two Tails project status
 
+## Level1_Final moonlight check — 2026-12-08
+
+The moonlight effect is still present and applicable; no duplicate light was added. In the active Level1_Final Play Mode, runtime inspection confirmed `Subtle Moonlight` enabled at intensity `0.075`, blue `(0.34, 0.46, 0.70)`, Soft shadows, while the daylight source was null and the scene's separate `Directional Light` inactive. The night controller assigns the moon as the only active directional light, retains its shadow mode, and turns it off only while Developer Lights is enabled. Terrain Lit/PBR and the river shader consume URP main-light lighting; the per-camera visibility finish still masks moonlit surfaces outside ordinary animals' reveal range, while Fox night vision remains camera-local.
+
+Captured the current split-screen Game View at `Builds/MoonlightCheck/current.png`. A temporary runtime comparison at the previously documented `0.12` intensity produced a small average sampled RGB change of `0.70/255`; the test value was restored to `0.075` without saving Play Mode state. The saved Level1_Final override (`0.075`) is dimmer than the controller/code and earlier handoff default (`0.12`), but the light is functioning rather than missing. No scene, light, script or shader was modified. Other pre-existing user change to the moonless skybox material was preserved. See [current moonlight capture](../Builds/MoonlightCheck/current.png) and [0.12 comparison](../Builds/MoonlightCheck/previous-documented-012.png).
+
 ## Level 1 night material readability — 2026-12-08
 
 Live Level1_Final used stock URP Terrain/Lit with five layers, outside the mesh-only night conversion. Added a scene-assigned Terrain Lit variant using the existing per-camera reveal, native URP splat/add/basemap paths and an albedo-based fill. The night controller exposes Ordinary Material Fill (0.34), Fox Material Fill (0.31), and Night River Brightness (0.52). The Spline River multiplier affects RGB after visibility grading and preserves opacity, waves and foam placement. TerrainData, imported textures and global URP settings remain intact.
