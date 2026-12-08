@@ -156,7 +156,7 @@ Material:
     - _ZWriteControl: 0
     m_Colors:
     - _Bend_Direction: {r: 4, g: 4, b: 0, a: 0}
-    - _Color: {r: 0.18431373, g: 0.42745098, b: 0.08627451, a: 1}
+    - _Color: {r: 0.21202566, g: 0.3660378, b: 0.25451526, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,5 +1,11 @@
 # Two Tails project status
 
+## Stylized Rock prefab colliders — 2026-12-08
+
+Added one static `MeshCollider` to each of the 11 prefabs in `Assets/Imported/Rock/Rocks Stylized/Prefabs/`, using the corresponding `MeshFilter.sharedMesh` on the same object (`Convex=false`, `Is Trigger=false`). Unity Prefab API verification passed for all 11 assets: exactly one mesh filter/collider per prefab, no duplicate colliders, no LOD groups, no missing mesh references, and matching source GUIDs. Mesh complexity ranges from 36 to 1,438 triangles, so the visual meshes were used directly without a separate simplified collision mesh. Pre-existing user-edited root scales of `(5,5,5)` were preserved.
+
+In the live `Level1_Final` Play Mode scene, 34 existing `SM_Rocks_*` instances were observed with enabled colliders referencing the same meshes and no triggers. Raycasts hit their actual irregular top surfaces. Manual Fox/Monkey walking, jumping, and invisible-barrier gameplay acceptance was not performed; visual contact and standability still need user Play Mode confirmation. No gameplay systems changed.
+
 ## Level1_Final moonlight check — 2026-12-08
 
 The moonlight effect is still present and applicable; no duplicate light was added. In the active Level1_Final Play Mode, runtime inspection confirmed `Subtle Moonlight` enabled at intensity `0.075`, blue `(0.34, 0.46, 0.70)`, Soft shadows, while the daylight source was null and the scene's separate `Directional Light` inactive. The night controller assigns the moon as the only active directional light, retains its shadow mode, and turns it off only while Developer Lights is enabled. Terrain Lit/PBR and the river shader consume URP main-light lighting; the per-camera visibility finish still masks moonlit surfaces outside ordinary animals' reveal range, while Fox night vision remains camera-local.
