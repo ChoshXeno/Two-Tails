@@ -47,6 +47,7 @@ namespace TwoTails.Level1
         private Motion heldPlatform;
         private Transform heldLever;
         private bool previouslyHeld;
+        private Transform foxLeverHandle, riverLeverHandle, canopyLeverHandle;
         private int holdRecoveryRevision;
         public bool BeaverInteractionComplete => complete;
         internal string OnlineDialogue => dialogue != null && Time.time <= dialogueEnd ? dialogue.text : "";
@@ -63,6 +64,19 @@ namespace TwoTails.Level1
             foxInput = players[0].GetComponent<PrototypeLocalInput>();
             monkeyInput = players[1].GetComponent<PrototypeLocalInput>();
             holdRecoveryRevision = players[1].RecoveryRevision;
+            foxLeverHandle = FindHandle(foxLever);
+            riverLeverHandle = FindHandle(riverReturnLever);
+            canopyLeverHandle = FindHandle(canopyLever);
+        }
+
+        private static Transform FindHandle(Transform lever) =>
+            lever != null ? lever.Find("Articulated Lever/Handle Pivot") : null;
+
+        private static void AnimateHandle(Transform handle, bool engaged)
+        {
+            if (handle == null) return;
+            var target = Quaternion.Euler(0f, 0f, engaged ? 40f : -40f);
+            handle.localRotation = Quaternion.RotateTowards(handle.localRotation, target, 240f * Time.fixedDeltaTime);
         }
         private void Initialize(Motion motion, string label)
         {
@@ -161,6 +175,12 @@ namespace TwoTails.Level1
         private void FixedUpdate()
         {
             SampleHold();
+            bool stonesEngaged = false;
+            foreach (var stone in stones)
+                if (stone != null && stone.IsConfigured && stone.active) { stonesEngaged = true; break; }
+            AnimateHandle(foxLeverHandle, stonesEngaged);
+            AnimateHandle(riverLeverHandle, heldLever != null && heldLever == riverReturnLever);
+            AnimateHandle(canopyLeverHandle, heldLever != null && heldLever == canopyLever);
             for (int i = 0; i < players.Length; i++)
                 players[i].ContextHint = ferry != null && ferry.IsConfigured && !rescued && Inside(rescueArea, players[i])
                     ? (i == 0 ? "Both players: hold Interact to free Otter. (E)" : "Both players: hold Interact to free Otter. (0)")

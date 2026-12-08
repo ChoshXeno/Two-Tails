@@ -14,6 +14,7 @@ namespace TwoTails.Prototype
         [SerializeField, Range(5f, 75f)] private float maxAngle = 58f;
         [SerializeField, Min(.1f)] private float climbSpeed = 2f;
         [SerializeField] private Transform visual;
+        [SerializeField] private Transform[] authoredLinks;
 
         private readonly NetworkVariable<Vector4> replicated = new();
         private readonly NetworkVariable<PrototypeRopeChainState> replicatedLinks = new();
@@ -33,6 +34,12 @@ namespace TwoTails.Prototype
         private void Awake()
         {
             InitializeChain();
+            if (authoredLinks != null && authoredLinks.Length == Links)
+            {
+                for (int i = 0; i < Links; i++) segments[i] = authoredLinks[i];
+                UpdateVisual();
+                return;
+            }
             if (visual == null) return;
             for (int i = 0; i < Links; i++)
             {

@@ -1,5 +1,31 @@
 # Two Tails project status
 
+## Level1_Final spiral ramps
+
+Finished the original Fox ramp prefab with downward-facing timber undersides and removed nine rail pieces whose bounds intersected the upper landing. The change updates the saved deck and rail meshes. Visual inspection from below and from the landing remains pending.
+
+Verified the original Fox tree route Spiral Ramp prefab is active again in the open scene. Its widened deck measures 2.34–2.35 m and all 23 internal joins accepted a floor raycast. Both exit edges overlap the existing platform. Blended the last 1.8 m into the platform height and saved the mesh assets, reducing the measured center step from 3.8 cm to zero. Character traversal remains unverified.
+
+Widened the Fox pine ramp to 2.80 m and rotated the ground entry toward the hillside opening. The inner deck may meet the trunk, with railing on the exposed edge. Updated the existing prefab meshes in place. Unity observed a 3.5 cm entry rise, a flush upper landing, and 369 successful deck raycasts after refreshing the collider. Character traversal remains unverified.
+
+Refitted the pictured Fox tree route around measured GiantPine mesh cross sections. The new prefab rises from sampled terrain height to the existing PlankPlatform, with a 1.90 m deck and a level connector. Unity measured 1.899–1.901 m across the deck, hit all 122 internal seams, and found zero height difference at the platform overlap. The open scene still needs saving and a character traversal check.
+
+Created two reusable ramp prefabs for Fox tree route and Canopy Approach. Each uses a continuous plank deck, wooden supports and posts, and sagging rope rails. Both prefab instances replace 24 disabled placeholders each in the open Level1_Final scene. Unity raycasts hit all 23 internal floor joins on each replacement. The scene already had unsaved changes, so the scene replacement is left open for saving. Character traversal remains unverified.
+
+## River elevator raft
+
+Saved the raft as the visual deck of the existing Level1_Final river elevator. Four visual cube slings meet at a raft-mounted junction. The hoist line spans from that junction to the crane's pulley marker and updates with elevator travel. The original mover and platform collider continue to carry riders. Play Mode rider and visual checks remain pending.
+
+## Level1_Final articulated levers
+
+Adjusted the shared handle pivot to travel along the long axis of the base, with matching prefab and runtime rest poses and symmetric 20-degree throws. Visual acceptance in Play Mode remains pending.
+
+Created a reusable Articulated Lever prefab with independent base and handle meshes split from the imported Lever. Applied instances to Switch River Stones, Call River Elevator and Call Cable Trolley in the open Level1_Final scene. Level1Traversal drives the handle pivot from the stones toggle and the active hold lever. The scene changes are Undoable and remain unsaved in the open Editor alongside existing authoring edits. Play Mode animation acceptance remains pending.
+
+## Level1_Final rope visuals
+
+Replaced nine cube rope visuals in the open Level1_Final Editor scene with 72 fitted low poly links using the mesh and materials from the rope replacement prefab. The eight links per rope use the existing swing chain positions at runtime. The scene already had unsaved authoring edits, so the Undoable replacement was left in the open scene for the user to save. Swing appearance in Play Mode remains unverified.
+
 ## Level 1 traversal startup
 
 The reported Play Mode stack failed in `Level1Traversal.Initialize` when reading a missing motion mover Transform. Motion setup now identifies unconfigured entries in a warning, and runtime traversal skips those entries while other configured motions continue. The saved Level1_Final mover and destination file IDs resolve on disk. The exact missing reference in the reported Editor session remains unidentified.
