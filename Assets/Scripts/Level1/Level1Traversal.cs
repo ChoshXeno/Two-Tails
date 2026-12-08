@@ -41,6 +41,9 @@ namespace TwoTails.Level1
         private Animator otterAnimator;
         private bool otterPushing;
         private Vector3 otterStart;
+        private Renderer ferryDeckVisual;
+        [SerializeField, Min(0f)] private float otterPushGap = .65f;
+        [SerializeField, Min(0f)] private float otterBelowDeckTop = .7f;
         private UnityEngine.UI.Text dialogue;
         private float dialogueEnd;
         private PrototypeLocalInput foxInput, monkeyInput;
@@ -59,6 +62,8 @@ namespace TwoTails.Level1
             Initialize(riverLift, "River Lift");
             Initialize(canopyCar, "Canopy Car");
             Initialize(ferry, "Ferry");
+            if (ferry != null && ferry.IsConfigured)
+                ferryDeckVisual = ferry.mover.Find("WoodenRaft")?.GetComponentInChildren<Renderer>();
             otterStart = trappedOtter.transform.position;
             otterAnimator = trappedOtter.GetComponentInChildren<Animator>();
             foxInput = players[0].GetComponent<PrototypeLocalInput>();
@@ -220,7 +225,7 @@ namespace TwoTails.Level1
                 rescued = true;
                 var release = Vector3.ProjectOnPlane(ferry.destination.position - ferry.rest, Vector3.up).normalized;
                 ferry.rest += release * rescueReleaseDistance;
-                Say("Thank you for saving me!\nMy friend Beaver is somewhere up ahead.\nHop onto the log. I'll take you across.", 6f);
+                Say("Thank you for saving me!\nMy friend Beaver is somewhere up ahead.\nHop onto the raft. I'll take you across.", 6f);
             }
             bool bothAboard = Inside(ferryBoarding, players[0]) && Inside(ferryBoarding, players[1]) &&
                 IsOn(players[0], ferry.mover) && IsOn(players[1], ferry.mover);
@@ -252,8 +257,17 @@ namespace TwoTails.Level1
             Vector3 heading = Vector3.ProjectOnPlane(ferry.destination.position - ferry.rest, Vector3.up).normalized;
             if (heading.sqrMagnitude > .01f)
                 trappedOtter.transform.rotation = Quaternion.LookRotation(heading);
+            Vector3 position = ferry.mover.position - heading * 1.8f;
+            if (ferryDeckVisual != null)
+            {
+                Bounds deck = ferryDeckVisual.bounds;
+                float sternDistance = Vector3.Dot(deck.extents,
+                    new Vector3(Mathf.Abs(heading.x), 0f, Mathf.Abs(heading.z)));
+                position = deck.center - heading * (sternDistance + otterPushGap);
+                position.y = deck.max.y - otterBelowDeckTop;
+            }
             trappedOtter.transform.position = ferryDeparted
-                ? ferry.mover.position - heading * 1.8f
+                ? position
                 : Vector3.MoveTowards(trappedOtter.transform.position, otterStart, Time.fixedDeltaTime * 2);
         }
         private void SetOtterPushing(bool pushing)

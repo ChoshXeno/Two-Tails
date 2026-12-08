@@ -13,6 +13,12 @@ namespace TwoTails.Level1
         private void OnTriggerEnter(Collider other)
         {
             if (!Level1CrateLoop.HasAuthority()) return;
+            if (other.attachedRigidbody is { } body)
+            {
+                foreach (var loop in FindObjectsByType<Level1CrateLoop>())
+                    if (loop.gameObject.scene == gameObject.scene && loop.TryRespawnCrate(body))
+                        return;
+            }
             if (other is not CharacterController || !other.TryGetComponent<PrototypeMotor>(out var motor) ||
                 !other.TryGetComponent<PrototypeAnimal>(out var animal)) return;
 

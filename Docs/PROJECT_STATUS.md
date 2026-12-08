@@ -1,5 +1,83 @@
 # Two Tails project status
 
+## Otter ferry docking and push placement
+
+The pushing Otter now follows the actual WoodenRaft stern with a tunable gap and vertical offset. Set the existing unload marker to the Figure 3 raft pose in the open scene. Also guarded the cargo rope seat array against out-of-range access reported in the Editor log. Scene edits are open for saving. Full ferry crossing remains unverified.
+
+## Water drift startup fix
+
+Level1WaterDrift now skips missing streak transforms and safely handles an unassigned array. Unity compiled with zero errors. An Editor probe exercised initialization and update with an unassigned array and a mixed array, and confirmed that the assigned streak still moved. Full scene Play Mode was not rerun.
+
+## E07 stepping log symbols
+
+Rounded the seven visuals to 2.70 m tall and wide, retaining their original deck height and centering each symbol on the exposed end. Scene edits remain open for saving.
+
+Hid the six text labels on the symbol plates and fitted the saved Log prefab to all seven existing moving step roots. Each exposed end carries a high-contrast badge matching its serialized puzzle symbol. Motion and collision remain on the original steps. Scene changes are open for saving and Play Mode visuals remain unverified.
+
+## Level1_Final symbol pressure plate art
+
+Applied beveled meshes to all six E07 Start and Finish symbol plate visuals. The meshes reuse Light Pressure Plate Wood and add a brass rim and cream triangle, circle, or square inlay over a dark outline. Unity confirmed all six corresponding mesh and material assignments. Scene edits are open for saving, and in-game visibility remains unverified.
+
+## Otter Rescue WoodenRaft
+
+Replaced the four flotation log visuals with a WoodenRaft prefab instance under Rescue Float. Unity measured matching 3.70 × 0.50 × 2.80 m art and deck bounds. Existing ferry movement and boarding references remain on the original float. Scene changes are open for saving. Play Mode ferry travel remains unverified.
+
+## Level1_Final crate trail shelter
+
+Built a timber shelter from primitive geometry over the existing crate clearing, matching the reference arch footprint of about 10.77 by 8.88 m and its 5.29 m height. The reusable prefab has an open passage, plank roof, and solid posts. The scene placement is open for saving alongside existing edits. Character and crate traversal remain unverified.
+
+## Bridge pressure plate movement
+
+The three Level 1 bridge plate visuals ease down 4.5 cm while their occupancy triggers are active and return on release. The existing bridge rule consumes the same occupancy sample. Level 1 online snapshots carry the individual plate states for client presentation. Play Mode acceptance remains pending.
+
+## Vine wall approach collision diagnosis
+
+Identified the oversized SphereCollider on Rock_01 (4)/Collider near the E07 climb approach. The sphere has a world radius of 7.40 m while the corresponding rock art is about 1.42 m thick vertically. A sampled approach point at (9.00, 20.90, -183.43) lies inside the sphere. Scene collision was inspected without editing it.
+
+## Level1_Final drawbridge hoist ropes
+
+Connected both bridge tips to the log tip on the same side using thin cube ropes and the elevator span calculation. Unity compiled cleanly and the measured span drops from 16.44 m to 5.24 m at the raised hinge pose. Scene bindings are open alongside unsaved authoring edits. Play Mode animation remains unverified.
+
+## Level1_Final bridge wood finish
+
+Applied a lighter textured wood material to bridge plates P1 and P3 and fitted PlankPlatform instances to the drawbridge and both bank transition ramps. The existing bridge hinge, slope transforms and gameplay colliders remain in use. Unity verified all three fitted render bounds. Scene changes remain open for saving alongside existing edits.
+
+## Level 1 crate death zones
+
+Death-zone triggers now reset recognized Level 1 crates to their individual startup poses using the existing authoritative crate reset. The reset clears grip, cargo attachment and Rigidbody velocity. Live fall and respawn remain unverified.
+
+## Waterwheel crate pull feedback
+
+Added a temporary visibility-aware rope between the animal and its gripped cargo crate. The contextual HUD suggests holding Interact only when the same reach, facing, and line-of-sight rules permit a grab. Level 1 online HUD snapshots carry the host's active cargo grip for both seats. Live render and Host/Client acceptance remain pending.
+
+## Waterwheel crate pull grip
+
+Cargo pulling now captures a horizontal grab offset on hold. Rigidbody velocity tracks that offset through turns and pauses, and the existing CharacterController rider move limits separation when the crate is blocked. Releasing Interact, leaving reach, or resetting drops the grip. In-game pull feel remains unverified.
+
+## Level1_Final hillside tunnel
+
+Shaped the upper silhouette of the active E07-area tunnel block and added cliff-rock and moss materials with projected UVs. Preserved the authored tunnel vertices and applied the shaped mesh to its collider. The mesh is saved and scene changes are open for saving. Character traversal remains unverified.
+
+## Waterwheel cargo carousel
+
+Reused the four cargo rafts at quarter-turn mounts in the open Level1_Final scene. The wheel moves each mount and the crate loop keeps each deck level. Nearby cargo can latch to an empty raft. A grounded player holding Interact and moving away can release and pull the crate, with a short reacquisition delay. The legacy linear carrier remains the fallback for scenes without carousel mounts. Scene bindings are pending save. Full loading, unloading and online presentation remain unverified.
+
+## Waterwheel cargo raft
+
+Mounted the raft prefab to the existing cargo carrier in the open Level1_Final scene and assigned its deck collider as the load surface. The crate loop now checks the crate bottom against the docked raft before lifting. The raft rises with the crate, holds at unload height, and returns after delivery. Scene bindings are pending save alongside existing authoring edits. Full crate delivery remains unverified in Play Mode.
+
+## Level1_Final waterwheel replacement
+
+Fitted the Waterwheel prefab under the existing Waterwheel Visual rotor in the open scene. Unity measured a 7.052 m fitted diameter, coincident hub centers, and matching axle directions. Hidden legacy renderers are retained alongside the existing crate-loop references. The scene had unsaved edits and remains open for saving. Play Mode rotation was not observed.
+
+## Terrain Tools Console flood
+
+Traced the RenderTexture lifetime error to Terrain Tools 5.3.4 RTUtils.AgeCheck. The live Editor had one stale update callback while its registration flag was false and both handle counters and the tracking dictionary were empty. Removed the stale callback from the current session. No terrain asset or package changes were needed. The original trigger has not been reproduced.
+
+## Local disk usage audit — 2026-12-08
+
+Verified with a recursive file-size scan on Windows. The full FYP folder measured 21.66 GiB, including 21.46 GiB in `Project/Two Tails`. The project's largest directories were `Library` (15.03 GiB, including 8.44 GiB in `Bee` and 4.14 GiB in `DataStore`), `Assets` (3.07 GiB), `.git` (2.74 GiB, including 2.71 GiB in Git LFS objects), and `Logs` (0.61 GiB, including 0.56 GiB in `Editor-prev.log`). The separate `C:/Program Files/Unity` directory measured 19.52 GiB for Editor `6000.6.8f1`, including 8.52 GiB in Android support, 2.65 GiB in iOS support and 0.94 GiB in Windows support. Measurements sum file lengths and do not measure allocated disk blocks. No files were removed. If space recovery is requested, review the previous-session log and rebuildable project cache first.
+
 ## Level1_Final spiral ramps
 
 Finished the original Fox ramp prefab with downward-facing timber undersides and removed nine rail pieces whose bounds intersected the upper landing. The change updates the saved deck and rail meshes. Visual inspection from below and from the landing remains pending.

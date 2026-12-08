@@ -72,7 +72,9 @@ namespace TwoTails.Prototype
         public bool IsRecovering => Time.time < deathUntil;
         public int RecoveryRevision { get; private set; }
         internal bool HoldingPuzzleLever { get; set; }
-        internal string ContextHint { get; set; }
+        private string contextHint;
+        internal string CargoPullHint { get; set; }
+        internal string ContextHint { get => contextHint ?? CargoPullHint; set => contextHint = value; }
         private PrototypeMotion MonkeyMotion
         {
             get

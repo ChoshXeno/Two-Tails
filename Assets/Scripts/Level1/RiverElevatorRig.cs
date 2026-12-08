@@ -20,12 +20,12 @@ namespace TwoTails.Level1
 
             for (int i = 0; i < corners.Length; i++)
                 if (corners[i] != null && slings[i] != null)
-                    Span(slings[i], corners[i].position, junction.position);
+                    Span(slings[i], corners[i].position, junction.position, ropeWidth);
 
-            Span(hoist, junction.position, pulley.position);
+            Span(hoist, junction.position, pulley.position, ropeWidth);
         }
 
-        private void Span(Transform rope, Vector3 start, Vector3 end)
+        internal static void Span(Transform rope, Vector3 start, Vector3 end, float ropeWidth)
         {
             Vector3 delta = end - start;
             float length = delta.magnitude;
