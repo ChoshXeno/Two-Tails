@@ -50,8 +50,6 @@ namespace TwoTails.Prototype
   [SerializeField, Range(0,1), Tooltip("Night river and foam color multiplier. Opacity and waves are unchanged.")] private float nightRiverBrightness=1f;
   private readonly Dictionary<Terrain,Material> originalTerrainMaterials=new();
   private readonly List<Material> terrainMaterials=new();
-  private readonly Dictionary<Terrain,bool> terrainFoliageBeforeView=new();
-  private Camera foliageOverrideCamera;
 
   public bool UsesNightVisionAt(Vector3 feet)
   {
@@ -221,17 +219,8 @@ namespace TwoTails.Prototype
    var actor=follow!=null&&follow.Target!=null?follow.Target.GetComponent<PrototypeAnimal>():null;
    if (restrictVisionToZones && (actor == null || !UsesNightVisionAt(actor.transform.position))) return;
    bool fox=actor!=null&&actor.Species==PrototypeSpecies.Fox;
-   if(actor!=null&&!DeveloperLights&&!(fox&&FoxNightVision))
-   {
-    foliageOverrideCamera=camera;
-    foreach(var terrain in Terrain.activeTerrains)
-    {
-     if(terrain.gameObject.scene!=gameObject.scene)continue;
-     terrainFoliageBeforeView.Add(terrain,terrain.drawTreesAndFoliage);
-     terrain.drawTreesAndFoliage=false;
-    }
-   }
    var cmd=CommandBufferPool.Get("Animal view constants");
+   cmd.SetGlobalFloat("_PaintedFoliageSilhouette",actor!=null&&!DeveloperLights&&!(fox&&FoxNightVision)?1f:0f);
    Vector3 position=actor!=null?actor.transform.position:Vector3.zero;
    float materialFill=fox&&FoxNightVision?foxMaterialFill:ordinaryMaterialFill;
    cmd.SetGlobalVector("_AnimalVision",new Vector4(visibleRadius,fadeWidth,nightBrightness+(DeveloperLights?0:materialFill),DeveloperLights||(fox&&FoxNightVision)?1:0));
@@ -261,15 +250,8 @@ namespace TwoTails.Prototype
    camera.clearFlags=useFoxSkybox&&!DeveloperLights&&showSky?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;
    camera.backgroundColor=DeveloperLights?new Color(0.25f,0.35f,0.5f):Color.black;
   }
-  private void RestoreTerrainFoliage()
-  {
-   foreach(var pair in terrainFoliageBeforeView)
-    if(pair.Key!=null)pair.Key.drawTreesAndFoliage=pair.Value;
-   terrainFoliageBeforeView.Clear();
-   foliageOverrideCamera=null;
-  }
-  private void AfterCamera(ScriptableRenderContext context,Camera camera){if(camera==foliageOverrideCamera)RestoreTerrainFoliage();var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
-  private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;RestoreTerrainFoliage();Shader.SetGlobalFloat("_AnimalVisionEnabled",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}
+  private void AfterCamera(ScriptableRenderContext context,Camera camera){var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);cmd.SetGlobalFloat("_PaintedFoliageSilhouette",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
+  private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;Shader.SetGlobalFloat("_AnimalVisionEnabled",0);Shader.SetGlobalFloat("_PaintedFoliageSilhouette",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}
   private void OnDestroy()
   {
    foreach(var pair in originalTerrainMaterials)if(pair.Key!=null)pair.Key.materialTemplate=pair.Value;

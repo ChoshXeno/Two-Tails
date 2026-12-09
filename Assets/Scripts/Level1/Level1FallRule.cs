@@ -7,7 +7,6 @@ namespace TwoTails.Level1
     public sealed class Level1FallRule : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float lethalDistance = 5f;
-        [SerializeField] private BoxCollider[] puzzleZones = System.Array.Empty<BoxCollider>();
         private PrototypeMotor motor;
         private CharacterController controller;
         private float peak;
@@ -20,7 +19,7 @@ namespace TwoTails.Level1
             controller = GetComponent<CharacterController>();
         }
 
-        public bool IsLethal(float distance) => distance > lethalDistance;
+        public bool IsLethal(float distance) => distance >= lethalDistance;
 
         private void LateUpdate()
         {
@@ -46,22 +45,9 @@ namespace TwoTails.Level1
                 return;
             }
 
-            if (airborne && IsLethal(peak - height) && IsPuzzleLanding(transform.position)) motor.FallDeath();
+            if (airborne && IsLethal(peak - height)) motor.FallDeath();
             airborne = false;
             peak = transform.position.y;
-        }
-
-        public bool IsPuzzleLanding(Vector3 point)
-        {
-            foreach (var zone in puzzleZones)
-            {
-                if (zone == null || !zone.enabled || !zone.gameObject.activeInHierarchy) continue;
-                var local = zone.transform.InverseTransformPoint(point) - zone.center;
-                var half = zone.size * .5f;
-                if (Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z)
-                    return true;
-            }
-            return false;
         }
 
         private void OnEnable()

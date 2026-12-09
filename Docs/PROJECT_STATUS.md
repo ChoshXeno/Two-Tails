@@ -1,10 +1,22 @@
 # Two Tails project status
 
+## Level1_Final fall deaths and painted foliage silhouettes
+
+Painted trees and grass now use Monkey's shared world-space reveal calculation, including its fade and blockers. The shader restores their original material response inside the reveal and retains dark silhouettes outside it. Unity synchronously imported both vegetation graphs and reported no shader errors. The screenshot location has not been visually rechecked.
+
+Level1FallRule now applies to uncontrolled landings anywhere in the level, including drops of exactly five metres. Both scene actors have the rule enabled. Temporary Play Mode platforms outside puzzle zones verified that a four-metre fall survived and a six-metre fall reset the player. Terrain-painted trees and grass retain their original draw ranges and use dark silhouettes with color and highlights suppressed in ordinary vision. Unity reported no errors for either vegetation Shader Graph. The split-screen silhouette appearance still needs a visual check.
+
+## DeathZone 29–34 scene triggers
+
+Created six runtime triggers under Authored Death Zone Triggers using the existing Level1DeathZone setup, with the same checkpoint/spawn fallback and crate reset behavior. Unity verified all eight corners matched each marker and all six trigger setups were active. The scene was already dirty and remains open for saving. Player and crate entry have not been tested in Play Mode.
+
 ## Monkey sky visibility
 
 Monkey's camera now draws the scene skybox while keeping ordinary world visibility and foliage rules. Unity compiled with zero errors, and Level1_Final Play Mode confirmed both player cameras used the moonless skybox.
 
 ## Level1_Final foliage, imported materials, and lantern markers
+
+Replaced the ordinary-camera terrain foliage shutdown with a draw-distance cap based on the reveal radius, fade width, and camera offset. Play Mode confirmed both terrains kept foliage enabled with an approximately 10.6 m range for Monkey at spawn and their original tree and detail distances for Fox. The exact screenshot location has not been visually checked.
 
 Corrected the runtime bridge and bush colors by matching the JapaneseStylized shader graphs: each RGB texture channel weights its corresponding authored palette color. Unity compiled with zero errors or warnings. Play Mode confirmed that both material instances use the palette and that all three colors match the source materials, with no shader errors. The screenshot locations have not been visually rechecked.
 

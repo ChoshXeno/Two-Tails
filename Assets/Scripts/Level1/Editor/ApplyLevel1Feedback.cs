@@ -89,19 +89,9 @@ namespace TwoTails.Level1
             n.FindProperty("moonIntensity").floatValue=.075f;
             n.ApplyModifiedPropertiesWithoutUndo();
 
-            var zones=markers.Where(m=>m.markerType==MarkerType.PuzzleZone).Select(m =>
-            {
-                var box=Marker("Local fall limit "+m.sequenceNumber,m.transform.position,root).gameObject.AddComponent<BoxCollider>();
-                box.transform.rotation=m.transform.rotation;
-                box.isTrigger=true;
-                box.size=Vector3.Scale(m.size,Abs(m.transform.lossyScale));
-                return box;
-            }).ToArray();
-            foreach(var player in scene.GetRootGameObjects().SelectMany(go=>go.GetComponentsInChildren<Level1FallRule>(true)))
-                Refs(player,"puzzleZones",zones);
             EditorSceneManager.MarkSceneDirty(scene);
             if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Could not save Level 1 feedback wiring");
-            return $"Saved marker-based changes and {zones.Length} local fall zones";
+            return "Saved marker-based changes";
         }
         private static void WireLever(Level1Traversal traversal,string field,int id,string name)
         {
