@@ -49,6 +49,23 @@ namespace TwoTails.Level1
         private double nextSubmit, nextState;
         private bool wasConnected;
         private bool pressedJump, pressedInteract;
+        private FoxSignal signal;
+        private int signalPlayerCount;
+        private bool wasRope;
+
+        private struct SignalState : INetworkSerializable, IEquatable<SignalState>
+        {
+            public FixedString64Bytes Target;
+            public double End;
+            public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+            {
+                serializer.SerializeValue(ref Target);
+                serializer.SerializeValue(ref End);
+            }
+            public bool Equals(SignalState other) => Target.Equals(other.Target) && End == other.End;
+        }
+
+        private readonly NetworkVariable<SignalState> signalState = new();
 
         private void Awake()
         {
@@ -78,6 +95,13 @@ namespace TwoTails.Level1
 
         private void Start()
         {
+            signal = FoxSignal.For(gameObject.scene);
+            if (signal != null)
+            {
+                signal.ConfigureOnline(() => NetworkManager.ServerTime.Time,
+                    id => RequestSignalRpc(new FixedString64Bytes(id)));
+                if (!IsServer) ApplySignal(default, signalState.Value);
+            }
             if (!IsSpawned)
                 SetAvailableActors(0);
             if (EventSystem.current != null)
@@ -90,6 +114,7 @@ namespace TwoTails.Level1
 
         public override void OnNetworkSpawn()
         {
+            signalState.OnValueChanged += ApplySignal;
             adventure?.EnterGameplay(scenePlayers: true);
             cargoLoop = Array.Find(serverSimulation, item => item is Level1CrateLoop) as Level1CrateLoop;
             traversalSimulation = Array.Find(serverSimulation, item => item is Level1Traversal) as Level1Traversal;
@@ -107,6 +132,9 @@ namespace TwoTails.Level1
 
         public override void OnNetworkDespawn()
         {
+            signalState.OnValueChanged -= ApplySignal;
+            signal?.ResetSignal();
+            if (IsServer) signalState.Value = default;
             story?.ResetRun();
             acknowledgedCameraRevision = -1;
             sentStoryRevision = sentStoryReady = sentStoryPlayerCount = -1;
@@ -163,6 +191,11 @@ namespace TwoTails.Level1
         private void AssignSeat(int seat)
         {
             if (seat == localSeat) return;
+            if (localSeat >= 0)
+            {
+                signal?.ResetSignal();
+                if (IsServer && IsSpawned) signalState.Value = default;
+            }
             localSeat = seat;
             pressedJump = pressedInteract = false;
             if (seat < 0)
@@ -194,18 +227,30 @@ namespace TwoTails.Level1
             }
             if (localSeat >= 0)
             {
+                var actor = actors[localSeat];
+                bool rope = actor.GetComponent<PrototypeAnimal>().Motion is
+                    PrototypeMotion.Rope or PrototypeMotion.Vine_Climb;
+                bool fox = signal != null && FoxSignal.CanUse(actor) && !rope;
                 if (hint != null && IsServer) hint.text = OnlineHint(actors[localSeat].ContextHint);
                 if (touchControls.activeSelf)
                 {
-                    bool rope = actors[localSeat].GetComponent<PrototypeAnimal>().Motion is
-                        PrototypeMotion.Rope or PrototypeMotion.Vine_Climb;
                     touchInteract.text = rope ? "Up" : "Interact";
-                    touchDown.transform.parent.gameObject.SetActive(rope);
+                    touchDown.text = rope ? "Down" : "Signal";
+                    touchDown.transform.parent.gameObject.SetActive(rope || fox);
                 }
+                if (fox && !wasRope && Application.isFocused && !code.isFocused &&
+                    auxiliary?.WasPressedThisFrame() == true) signal.Toggle(actor);
+                wasRope = rope;
                 ReadLocalInput();
             }
             if (IsSpawned && IsServer)
             {
+                if (signal != null && signalState.Value.End > 0 &&
+                    (signal.InvalidAuthority || signalPlayerCount != session.PlayerCount))
+                {
+                    signal.ResetSignal();
+                    signalState.Value = default;
+                }
                 SetAvailableActors(session.PlayerCount);
                 int guestActor = ActorForSeat(1);
                 if (Time.unscaledTimeAsDouble - inputReceived[1] > .30)
@@ -216,6 +261,21 @@ namespace TwoTails.Level1
                     SendState();
                 }
             }
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        private void RequestSignalRpc(FixedString64Bytes id, RpcParams rpc = default)
+        {
+            int seat = session.SlotFor(rpc.Receive.SenderClientId);
+            if (signal == null || seat >= session.PlayerCount || seat >= actors.Length) return;
+            if (!signal.TryConfirm(actors[ActorForSeat(seat)], id.ToString())) return;
+            signalPlayerCount = session.PlayerCount;
+            signalState.Value = new SignalState { Target = id, End = signal.EndsAt };
+        }
+
+        private void ApplySignal(SignalState previous, SignalState current)
+        {
+            if (!IsServer) signal?.Apply(current.Target.ToString(), current.End);
         }
 
         private void ReadLocalInput()
@@ -362,7 +422,10 @@ namespace TwoTails.Level1
             var orbit = PrototypeTestMenu.Rect("Camera Drag", safe, Vector2.zero, Vector2.zero);
             orbit.anchorMax = Vector2.one;
             orbit.gameObject.AddComponent<Image>().color = Color.clear;
-            orbit.gameObject.AddComponent<PrototypeOrbitDrag>().Configure(follow);
+            orbit.gameObject.AddComponent<PrototypeOrbitDrag>().Configure(follow, point =>
+            {
+                if (localSeat >= 0 && FoxSignal.CanUse(actors[localSeat])) signal?.Pick(follow, point);
+            });
             dragSurface = orbit.gameObject;
             dragSurface.SetActive(false);
             var panel = PrototypeTestMenu.Rect("Room panel", safe, new Vector2(.5f,.92f), new Vector2(1120,153));

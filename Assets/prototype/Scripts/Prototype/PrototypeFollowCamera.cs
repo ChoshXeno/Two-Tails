@@ -431,8 +431,15 @@ namespace TwoTails.Prototype
             return mesh != null && mesh.isReadable;
         }
 
-        private static bool HitsVisibleMesh(Mesh mesh, Vector3 origin, Vector3 segment)
+        private static bool HitsVisibleMesh(Mesh mesh, Vector3 origin, Vector3 segment) =>
+            HitMesh(mesh, origin, segment, false, out _);
+
+        internal static bool TryHitMesh(Mesh mesh, Vector3 origin, Vector3 segment, out float fraction) =>
+            HitMesh(mesh, origin, segment, true, out fraction);
+
+        private static bool HitMesh(Mesh mesh, Vector3 origin, Vector3 segment, bool findNearest, out float fraction)
         {
+            fraction = 1f;
             if (!meshGeometry.TryGetValue(mesh, out var geometry))
             {
                 geometry = (mesh.vertices, mesh.triangles);
@@ -456,10 +463,12 @@ namespace TwoTails.Prototype
                 var normalCross = Vector3.Cross(offset, edge1);
                 float v = Vector3.Dot(segment, normalCross) / determinant;
                 if (v < 0f || u + v > 1f) continue;
-                float fraction = Vector3.Dot(edge2, normalCross) / determinant;
-                if (fraction > 0f && fraction < 1f) return true;
+                float hit = Vector3.Dot(edge2, normalCross) / determinant;
+                if (hit <= 0f || hit >= fraction) continue;
+                fraction = hit;
+                if (!findNearest) return true;
             }
-            return false;
+            return fraction < 1f;
         }
 
         private static bool HasCutout(MeshRenderer renderer)

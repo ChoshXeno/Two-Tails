@@ -10,6 +10,9 @@ namespace TwoTails.Prototype
         private Text buildHint;
         private string buildKey;
         private Button buildButton;
+        private Text actionLabel;
+        private System.Func<bool> canSignal;
+        private System.Action signal;
 
         public static Text CreateLabel(RectTransform viewport)
         {
@@ -26,26 +29,36 @@ namespace TwoTails.Prototype
             if (label.text != content) label.text = content;
         }
 
-        public void Configure(RectTransform viewport, AnimalMechanicsActor player, string key)
+        public void Configure(RectTransform viewport, AnimalMechanicsActor player, string key,
+            System.Func<bool> signalAvailable = null, System.Action signalAction = null)
         {
             actor = player;
             buildKey = key;
+            canSignal = signalAvailable;
+            signal = signalAction;
             inventory = CreateLabel(viewport);
             buildHint = PrototypeTestMenu.TextAt(viewport, "", new Vector2(.5f, .77f), new Vector2(640, 45), 24);
-            PrototypeTestMenu.ButtonAt(viewport, "Build", new Vector2(.8f, .16f), PressBuild, new Vector2(180, 90));
+            PrototypeTestMenu.ButtonAt(viewport, "Build", new Vector2(.8f, .16f), PressAction, new Vector2(180, 90));
             buildButton = viewport.Find("Build").GetComponent<Button>();
+            actionLabel = buildButton.GetComponentInChildren<Text>();
             buildButton.gameObject.SetActive(false);
         }
 
-        private void PressBuild() => actor?.RequestBuild();
+        private void PressAction()
+        {
+            if (canSignal?.Invoke() == true) signal?.Invoke();
+            else actor?.RequestBuild();
+        }
 
         private void Update()
         {
             Refresh(inventory, actor);
             string reason = null;
             bool visible = actor != null && actor.GetBuildStatus(out reason);
-            buildButton.gameObject.SetActive(visible);
-            buildButton.interactable = visible && reason == null;
+            bool signaling = canSignal?.Invoke() == true;
+            buildButton.gameObject.SetActive(visible || signaling);
+            buildButton.interactable = signaling || (visible && reason == null);
+            actionLabel.text = signaling ? "Signal" : "Build";
             buildHint.text = visible ? reason ?? $"{buildKey}: Build" : "";
         }
     }

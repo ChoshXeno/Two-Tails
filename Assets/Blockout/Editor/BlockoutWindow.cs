@@ -215,6 +215,10 @@ namespace TwoTails.Blockout
         public void OnProcessScene(Scene scene, BuildReport report)
         {
             if (report == null) return;
+            if (scene.name == "Level1_Final")
+                foreach (var root in scene.GetRootGameObjects())
+                    if (root.TryGetComponent<TwoTails.Level1.FoxSignal>(out var signal))
+                        signal.LoadAuthoredMarkers();
             foreach (var marker in BlockoutWindow.Markers(scene))
                 UnityEngine.Object.DestroyImmediate(marker);
             foreach (var root in scene.GetRootGameObjects())
