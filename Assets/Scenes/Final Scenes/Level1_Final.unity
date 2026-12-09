@@ -2065,6 +2065,80 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.020002358, y: 0.017307084, z: 0.0047311615}
   m_Center: {x: -0.00000018207356, y: -0.000025000894, z: -0.00001925126}
+--- !u!1 &36993605
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 36993606}
+  - component: {fileID: 36993607}
+  m_Layer: 0
+  m_Name: EventTrigger 13
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &36993606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36993605}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.019721273, z: -0, w: 0.9998055}
+  m_LocalPosition: {x: -25.22, y: 5.82, z: -56.65}
+  m_LocalScale: {x: 4.8263283, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 2.26, z: 0}
+--- !u!114 &36993607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36993605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: ad84bc8b243840a1a676078375a3b9b4
+  sceneId: Level1
+  sequenceNumber: 13
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &37097413 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6746069374164437266, guid: 21440718d3f07344e841a649af5745d8, type: 3}
@@ -3323,6 +3397,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 66600904}
   m_Mesh: {fileID: 5461320835613783329, guid: 9cd688e79e6c0334c8af9f7bc24661f8, type: 3}
+--- !u!1 &66775688
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 66775689}
+  - component: {fileID: 66775690}
+  m_Layer: 0
+  m_Name: EventTrigger 12
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &66775689
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66775688}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.17017911, z: -0, w: 0.98541313}
+  m_LocalPosition: {x: -26.36, y: 5.59, z: -47.18}
+  m_LocalScale: {x: 5.907426, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 19.596, z: 0}
+--- !u!114 &66775690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66775688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: a3051adc7df749f3925c20ae574ab8e8
+  sceneId: Level1
+  sequenceNumber: 12
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &68686179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5278,6 +5426,80 @@ Transform:
   - {fileID: 1729587594}
   m_Father: {fileID: 1680275817}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &97072916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 97072917}
+  - component: {fileID: 97072918}
+  m_Layer: 0
+  m_Name: EventTrigger 18
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &97072917
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97072916}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.60909784, z: -0, w: 0.7930951}
+  m_LocalPosition: {x: -6.82, y: 13.66, z: -177.36}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 4.999604}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -75.049, z: 0}
+--- !u!114 &97072918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97072916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 9663a66a5ec346c9aa1c7e638024fffb
+  sceneId: Level1
+  sequenceNumber: 18
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &102117361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7564,6 +7786,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 141391697}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &141693498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 141693499}
+  - component: {fileID: 141693500}
+  m_Layer: 0
+  m_Name: EventTrigger 22
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &141693499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141693498}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.06802841, z: -0, w: 0.99768347}
+  m_LocalPosition: {x: 12.76, y: 16.79, z: -160.02}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 2.2702703}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 7.802, z: 0}
+--- !u!114 &141693500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141693498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 34aa58c18aa84f21b1925671e0c10c73
+  sceneId: Level1
+  sequenceNumber: 22
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &144786780
 GameObject:
   m_ObjectHideFlags: 0
@@ -18291,6 +18587,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 378061808}
   m_Mesh: {fileID: 5461320835613783329, guid: 9cd688e79e6c0334c8af9f7bc24661f8, type: 3}
+--- !u!1 &378083538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 378083539}
+  - component: {fileID: 378083540}
+  m_Layer: 0
+  m_Name: EventTrigger 10
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &378083539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378083538}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.16, y: 23.69, z: -8.8}
+  m_LocalScale: {x: 3.0046246, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &378083540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378083538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 9260b085cada49648cba65253f4d4184
+  sceneId: Level1
+  sequenceNumber: 10
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &378881860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20861,6 +21231,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 453977451212438917, guid: 742c22f566010df4aa62e6e16f99a3dd, type: 3}
   m_PrefabInstance: {fileID: 450315338}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &451806446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 451806447}
+  - component: {fileID: 451806448}
+  m_Layer: 0
+  m_Name: EventTrigger 27
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &451806447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451806446}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0038161012, z: -0, w: 0.9999927}
+  m_LocalPosition: {x: 45.1, y: 42.42, z: -199.29}
+  m_LocalScale: {x: 2.217008, y: 1, z: 0.96917844}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.437, z: 0}
+--- !u!114 &451806448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451806446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: ec38f07d411140d7a71a27726656e71b
+  sceneId: Level1
+  sequenceNumber: 27
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &452530966 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8657447740490801915, guid: 69c17559d0209684385528cf8d85c327, type: 3}
@@ -20995,6 +21439,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1458940168546055097, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
   m_PrefabInstance: {fileID: 353232398}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &455267544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 455267545}
+  - component: {fileID: 455267546}
+  m_Layer: 0
+  m_Name: EventTrigger 14
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &455267545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455267544}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.019721273, z: -0, w: 0.9998055}
+  m_LocalPosition: {x: -34.14, y: 17.37, z: -56.07}
+  m_LocalScale: {x: 0.2922879, y: 1, z: 0.28918555}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 2.26, z: 0}
+--- !u!114 &455267546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455267544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 27c1db5911764ea2b941d8fc9e31b932
+  sceneId: Level1
+  sequenceNumber: 14
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &457515862
 GameObject:
   m_ObjectHideFlags: 0
@@ -21563,6 +22081,80 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -9037851627997230718, guid: 58846a2aed699b345b5d37edcc829235, type: 3}
+--- !u!1 &465668951
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 465668952}
+  - component: {fileID: 465668953}
+  m_Layer: 0
+  m_Name: EventTrigger 24
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &465668952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465668951}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0038161012, z: -0, w: 0.9999927}
+  m_LocalPosition: {x: 37.33, y: 27.1, z: -136.35}
+  m_LocalScale: {x: 2.1064315, y: 1, z: 2.2702703}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.437, z: 0}
+--- !u!114 &465668953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465668951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 7e6bc2f9d2ee4a309bf2780b5db5d447
+  sceneId: Level1
+  sequenceNumber: 24
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &467991959
 GameObject:
   m_ObjectHideFlags: 0
@@ -22565,6 +23157,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 488911368}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &489817418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 489817419}
+  - component: {fileID: 489817420}
+  m_Layer: 0
+  m_Name: EventTrigger 19
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &489817419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489817418}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.60909784, z: -0, w: 0.7930951}
+  m_LocalPosition: {x: -5.8, y: 13.66, z: -196.5}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 4.999604}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -75.049, z: 0}
+--- !u!114 &489817420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489817418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 1a66feda8a6b4e1399b529c137867e7f
+  sceneId: Level1
+  sequenceNumber: 19
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &490209642
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25989,7 +26655,7 @@ Transform:
   m_GameObject: {fileID: 524104083}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.79, y: 1.42, z: -11.67}
+  m_LocalPosition: {x: -0.72, y: 1.42, z: 4.57}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28624,6 +29290,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 582129578}
   m_Mesh: {fileID: 4300000, guid: 1aeed58985aa80949b3618998683cf7a, type: 2}
+--- !u!1 &586686268
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 586686269}
+  - component: {fileID: 586686270}
+  m_Layer: 0
+  m_Name: EventTrigger 25
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &586686269
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586686268}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0038161012, z: -0, w: 0.9999927}
+  m_LocalPosition: {x: 47.33, y: 41.54, z: -152.9}
+  m_LocalScale: {x: 0.9079773, y: 1, z: 0.96917844}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.437, z: 0}
+--- !u!114 &586686270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586686268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: fd810ff8931041418679373b9a248c8b
+  sceneId: Level1
+  sequenceNumber: 25
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &587229076
 GameObject:
   m_ObjectHideFlags: 0
@@ -37404,6 +38144,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 761007726}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &764572225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 764572226}
+  - component: {fileID: 764572227}
+  m_Layer: 0
+  m_Name: EventTrigger 15
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &764572226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764572225}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.019721273, z: -0, w: 0.9998055}
+  m_LocalPosition: {x: -26.8, y: 6.5, z: -99.4}
+  m_LocalScale: {x: 4.8263283, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 2.26, z: 0}
+--- !u!114 &764572227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764572225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: c8264b5c4c3a464c863a04ba1199756d
+  sceneId: Level1
+  sequenceNumber: 15
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &765398294
 GameObject:
   m_ObjectHideFlags: 0
@@ -38250,6 +39064,80 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.3, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &791337059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 791337060}
+  - component: {fileID: 791337061}
+  m_Layer: 0
+  m_Name: EventTrigger 26
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &791337060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791337059}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.0038161012, z: -0, w: 0.9999927}
+  m_LocalPosition: {x: 46.89, y: 42.42, z: -186.56}
+  m_LocalScale: {x: 2.217008, y: 1, z: 0.96917844}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.437, z: 0}
+--- !u!114 &791337061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791337059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: fb7d632ecbc9405daaffb1455c4bc532
+  sceneId: Level1
+  sequenceNumber: 26
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &791960267
 GameObject:
   m_ObjectHideFlags: 0
@@ -46155,6 +47043,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 27484231899158783, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
   m_PrefabInstance: {fileID: 934586403}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &936291860
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 936291861}
+  - component: {fileID: 936291862}
+  m_Layer: 0
+  m_Name: EventTrigger 9
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &936291861
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936291860}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.18, y: 23.69, z: 1.45}
+  m_LocalScale: {x: 3.0046246, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &936291862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936291860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: e105ec1c68864af7bc2946efeaa86d2a
+  sceneId: Level1
+  sequenceNumber: 9
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &936355835
 GameObject:
   m_ObjectHideFlags: 0
@@ -50368,6 +51330,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1458940168546055097, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
   m_PrefabInstance: {fileID: 1015943990}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1020225738
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1020225739}
+  - component: {fileID: 1020225740}
+  m_Layer: 0
+  m_Name: EventTrigger 11
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1020225739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020225738}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.24944939, z: -0, w: 0.96838784}
+  m_LocalPosition: {x: -22.38, y: 5.82, z: -42.12}
+  m_LocalScale: {x: 4.8263283, y: 1, z: 1.2868}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 28.89, z: 0}
+--- !u!114 &1020225740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020225738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d61d71d647eb4e02a9a82ea06eefa85e
+  sceneId: Level1
+  sequenceNumber: 11
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1021165351
 GameObject:
   m_ObjectHideFlags: 0
@@ -72250,7 +73286,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutProfileBinding
   profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
   sceneId: Level1
-  highWater: 1801000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000000800000000000000i
+  highWater: 1801000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000001b00000000000000i
 --- !u!4 &1435799328
 Transform:
   m_ObjectHideFlags: 0
@@ -79078,6 +80114,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615728022}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1616026655
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1616026656}
+  - component: {fileID: 1616026657}
+  m_Layer: 0
+  m_Name: EventTrigger 17
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1616026656
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616026655}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.60909784, z: -0, w: 0.7930951}
+  m_LocalPosition: {x: -5.27, y: 13.66, z: -154.87}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 4.999604}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -75.049, z: 0}
+--- !u!114 &1616026657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616026655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 3d4144110df648cbab7431fb24834662
+  sceneId: Level1
+  sequenceNumber: 17
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1618457399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80602,6 +81712,56 @@ Transform:
   m_Children:
   - {fileID: 874735629}
   m_Father: {fileID: 1382959923}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1664400591
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1664400592}
+  m_Layer: 0
+  m_Name: Events
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1664400592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664400591}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -15.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 936291861}
+  - {fileID: 378083539}
+  - {fileID: 1020225739}
+  - {fileID: 66775689}
+  - {fileID: 36993606}
+  - {fileID: 455267545}
+  - {fileID: 764572226}
+  - {fileID: 2006883077}
+  - {fileID: 1616026656}
+  - {fileID: 97072917}
+  - {fileID: 489817419}
+  - {fileID: 2107459794}
+  - {fileID: 1779564024}
+  - {fileID: 141693499}
+  - {fileID: 1902261686}
+  - {fileID: 465668952}
+  - {fileID: 586686269}
+  - {fileID: 791337060}
+  - {fileID: 451806447}
+  m_Father: {fileID: 1790273806}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1665364511
 GameObject:
@@ -86775,6 +87935,80 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aa2b5049e972e294a91935361f75ee53, type: 3}
+--- !u!1 &1779564023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1779564024}
+  - component: {fileID: 1779564025}
+  m_Layer: 0
+  m_Name: EventTrigger 21
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1779564024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779564023}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.06802841, z: -0, w: 0.99768347}
+  m_LocalPosition: {x: 7.35, y: 16.79, z: -150.02}
+  m_LocalScale: {x: 0.9607512, y: 1, z: 2.2702703}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 7.802, z: 0}
+--- !u!114 &1779564025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779564023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 9c0d2cf604ab42b885aea50dc787126f
+  sceneId: Level1
+  sequenceNumber: 21
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1779898778
 GameObject:
   m_ObjectHideFlags: 0
@@ -87147,6 +88381,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 768407779}
+  - {fileID: 1664400592}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1790438364
@@ -93163,6 +94398,80 @@ Transform:
   - {fileID: 2070261857}
   m_Father: {fileID: 1004056056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1902261685
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1902261686}
+  - component: {fileID: 1902261687}
+  m_Layer: 0
+  m_Name: EventTrigger 23
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1902261686
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902261685}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.06802841, z: -0, w: 0.99768347}
+  m_LocalPosition: {x: 30.48, y: 16.79, z: -166.48}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 2.2702703}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: 7.802, z: 0}
+--- !u!114 &1902261687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902261685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: af4452970e554ae1b915f9a013adabfb
+  sceneId: Level1
+  sequenceNumber: 23
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1903445968
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98705,6 +100014,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005980147}
   m_Mesh: {fileID: 4300000, guid: 141de8c51ce6bf346b4d8cbce4ce1e6c, type: 2}
+--- !u!1 &2006883076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2006883077}
+  - component: {fileID: 2006883078}
+  m_Layer: 0
+  m_Name: EventTrigger 16
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2006883077
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006883076}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.60909784, z: -0, w: 0.7930951}
+  m_LocalPosition: {x: -4.88, y: 9.51, z: -130.99}
+  m_LocalScale: {x: 4.8263283, y: 1, z: 4.999604}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -75.049, z: 0}
+--- !u!114 &2006883078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006883076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 6b1c752d5fa544efa704e8af0eef121c
+  sceneId: Level1
+  sequenceNumber: 16
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &2009789888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103494,6 +104877,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107288064}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2107459793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2107459794}
+  - component: {fileID: 2107459795}
+  m_Layer: 0
+  m_Name: EventTrigger 20
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2107459794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107459793}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.60909784, z: -0, w: 0.7930951}
+  m_LocalPosition: {x: -5.37, y: 13.66, z: -220.37}
+  m_LocalScale: {x: 1.5215483, y: 1, z: 4.999604}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1664400592}
+  m_LocalEulerAnglesHint: {x: 0, y: -75.049, z: 0}
+--- !u!114 &2107459795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107459793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 1f38b51350244b6da3eb2737d1c8af75
+  sceneId: Level1
+  sequenceNumber: 20
+  numberedType: 16
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 16
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.35, b: 0.7, a: 1}
+  opacity: 0.25
+  shape: 0
+  size: {x: 4, y: 2, z: 4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &2108519911
 GameObject:
   m_ObjectHideFlags: 0
