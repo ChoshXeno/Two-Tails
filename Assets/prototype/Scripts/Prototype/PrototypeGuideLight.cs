@@ -23,7 +23,13 @@ namespace TwoTails.Prototype
             bulb=GameObject.CreatePrimitive(PrimitiveType.Sphere);
             bulb.name="Guide Light Bulb";
             bulb.transform.SetParent(transform,false);
-            bulb.transform.localScale=Vector3.one*.18f;
+            const float bulbDiameter = .18f;
+            Vector3 parentScale = transform.lossyScale;
+            // Imported light fixtures can carry model-unit conversion on their parent.
+            bulb.transform.localScale = new Vector3(
+                Mathf.Approximately(parentScale.x, 0f) ? 0f : bulbDiameter / Mathf.Abs(parentScale.x),
+                Mathf.Approximately(parentScale.y, 0f) ? 0f : bulbDiameter / Mathf.Abs(parentScale.y),
+                Mathf.Approximately(parentScale.z, 0f) ? 0f : bulbDiameter / Mathf.Abs(parentScale.z));
             Destroy(bulb.GetComponent<Collider>());
             material=bulbMaterial != null ? new Material(bulbMaterial) : new Material(shader);
             bulb.GetComponent<Renderer>().sharedMaterial=material;

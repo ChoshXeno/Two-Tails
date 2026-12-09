@@ -23,6 +23,8 @@ namespace TwoTails.Level1
         [SerializeField] private Behaviour[] serverSimulation;
         private Level1CrateLoop cargoLoop;
         private int remoteBridgePlateMask;
+        private int remoteSymbolPlateMask;
+        private Level1Traversal traversalSimulation;
         [SerializeField] private Rigidbody[] serverBodies;
         private readonly Transform[] headings = new Transform[2];
         private readonly double[] inputReceived = new double[2];
@@ -76,6 +78,7 @@ namespace TwoTails.Level1
         public override void OnNetworkSpawn()
         {
             cargoLoop = Array.Find(serverSimulation, item => item is Level1CrateLoop) as Level1CrateLoop;
+            traversalSimulation = Array.Find(serverSimulation, item => item is Level1Traversal) as Level1Traversal;
             foreach (var behaviour in serverSimulation) behaviour.enabled = IsServer;
             if (!IsServer)
                 foreach (var body in serverBodies) body.isKinematic = true;
@@ -92,6 +95,8 @@ namespace TwoTails.Level1
         {
             if (cargoLoop != null) cargoLoop.HideCargoRopes();
             remoteBridgePlateMask = 0;
+            remoteSymbolPlateMask = 0;
+            if (traversalSimulation != null) traversalSimulation.UpdateSymbolPlateVisuals(0, 1f);
             if (cargoLoop != null) cargoLoop.UpdateBridgePlateVisuals(0, 1f);
             AssignSeat(-1);
             for (int i = 0; i < actors.Length; i++)
@@ -154,6 +159,8 @@ namespace TwoTails.Level1
         {
             if (IsSpawned && !IsServer && cargoLoop != null)
                 cargoLoop.UpdateBridgePlateVisuals(remoteBridgePlateMask, Time.deltaTime);
+            if (IsSpawned && !IsServer && traversalSimulation != null)
+                traversalSimulation.UpdateSymbolPlateVisuals(remoteSymbolPlateMask, Time.deltaTime);
             bool connected = room.IsConnected || session.LocalConnected;
             if (connected != wasConnected)
             {
@@ -238,7 +245,8 @@ namespace TwoTails.Level1
                 new FixedString128Bytes(OnlineHint(actors[1].ContextHint)), new FixedString512Bytes(TraversalMessage()),
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(0) : -1,
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(1) : -1,
-                cargoLoop != null ? cargoLoop.BridgePlateMask : 0);
+                cargoLoop != null ? cargoLoop.BridgePlateMask : 0,
+                traversalSimulation != null ? traversalSimulation.SymbolPlateMask : 0);
         }
 
         private string TraversalMessage()
@@ -262,12 +270,13 @@ namespace TwoTails.Level1
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
         private void ActorHudRpc(byte fox, byte monkey, FixedString128Bytes prompt, FixedString512Bytes message,
-            int foxCargo, int monkeyCargo, int bridgePlateMask)
+            int foxCargo, int monkeyCargo, int bridgePlateMask, int symbolPlateMask)
         {
             actors[0].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)fox);
             actors[1].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)monkey);
             if (hint != null) hint.text = message.Length == 0 ? prompt.ToString() : message.ToString();
             remoteBridgePlateMask = bridgePlateMask;
+            remoteSymbolPlateMask = symbolPlateMask;
             if (cargoLoop != null)
             {
                 cargoLoop.ShowCargoRope(0, foxCargo);

@@ -1,5 +1,61 @@
 # Two Tails project status
 
+## Monkey sky visibility
+
+Monkey's camera now draws the scene skybox while keeping ordinary world visibility and foliage rules. Unity compiled with zero errors, and Level1_Final Play Mode confirmed both player cameras used the moonless skybox.
+
+## Level1_Final foliage, imported materials, and lantern markers
+
+Corrected the runtime bridge and bush colors by matching the JapaneseStylized shader graphs: each RGB texture channel weights its corresponding authored palette color. Unity compiled with zero errors or warnings. Play Mode confirmed that both material instances use the palette and that all three colors match the source materials, with no shader errors. The screenshot locations have not been visually rechecked.
+
+Ordinary player cameras suppress terrain-painted foliage for their render and restore the authored setting afterward. The night-material conversion now retains the JapaneseStylized albedo maps and bush cutout. Prototype guide bulbs default to hidden while light components continue to operate. Unity compiled successfully. A Level1_Final Play Mode probe observed foliage enabled for Fox and disabled for Monkey at camera render start, verified Bridge01_ALB and Bush01_ALB on the runtime materials with no shader errors, and found zero spawned guide bulbs. The reported camera angles have not been visually rechecked.
+
+## Player steep slope movement
+
+The shared PrototypeMotor removes uphill input and applies downhill slide on ground steeper than Character Controller Slope Limit. Both player prefabs use 45 degrees. Steep Slope Slide Speed defaults to 3 m/s on Prototype Motor. Unity compiled with zero errors. Temporary Play Mode ramps verified uphill movement at 30 degrees and downhill movement at 60 degrees while holding uphill input. The authored Level1_Final slopes and traversal routes still need a gameplay pass.
+
+## Logging Overlook and climb landing railings
+
+Saved Timber Rope Railing as a reusable two-metre section in the saved prefab folder and placed 22 instances on the two decks. A Unity Editor bounds check confirmed railing colliders clear the stairs and symbol log approach, the symbol plates, the climb exit, and Bridge Plate P1. The scene was already dirty and remains open for saving. Player traversal has not been tested in Play Mode.
+
+## E03 river landing railings
+
+Added timber posts and rope rails to the exposed sides of the two PlankPlatform landings, using the existing spiral ramp materials. A Unity Editor bounds check confirmed that railing colliders clear both bridge mouths, the spiral ramp exit, and the elevator approach. The scene was already dirty and remains open for saving. Player traversal has not been tested in Play Mode.
+
+## Level1_Final lantern guide bulb
+
+Play Mode identified an 18 m guide bulb on the lantern due to inherited import scale. PrototypeGuideLight now compensates for that scale when sizing the visual. Unity compiled with zero errors and a fresh Play Mode run measured all four guide bulbs at 0.18 m on each axis. The split-screen appearance still needs a visual check at the lantern.
+
+## Otter rescue staging
+
+Saved the trapped Otter and log setup in Level1_Final. Otter starts tilted with its run loop playing as a struggle cue. The existing two-player hold displays percentage feedback, then the log rolls toward the authored release pose and bobs. Otter returns upright at its starting location before ferry boarding. The full sequence remains unverified in Play Mode.
+
+## Canopy cable car raft and rig
+
+Reparented the visible CableCar under Geometry (19) after it had been separated from the lever-driven mover. The original deck collider carries riders and the overlapping raft collider is disabled. A Unity Editor probe moved the driver 1 m and confirmed that the raft followed. The open scene still needs saving and a Play Mode lever check.
+
+Restored the same raft and six rope bindings after an accidental undo and saved Level1_Final. The restored boarding marker is at (43.944, 40.540, -155.026).
+
+Fitted the raft to the existing cable car mover and set its boarding stop from the supplied reference. The rig joins both canopy crane tips, connects the traveling mast to the main cable, and links all four raft corners to the mast. Scene changes are open for saving. Full travel and boarding remain unverified in Play Mode.
+
+## Canopy Approach ramp endpoints
+
+Closed the underside of the Canopy Approach Spiral Ramp deck mesh with 144 downward-facing triangles, aligned 18 cm beneath the walking surface to meet the existing fascia. Unity raycasts hit all 144 new faces from below. Saved the mesh asset. The in-scene appearance from ground level still needs a visual pass.
+
+Adjusted the saved Canopy Approach deck and collision meshes to meet the main terrain at the entrance and the upper deck at the exit. Unity measured a 2 cm entrance lip and zero height difference at both landing corners. Removed 14 rail pieces around the entrance and landing. Character traversal remains unverified.
+
+## E07 symbol plate movement
+
+The six Start and Finish plate visuals ease down 3.5 cm using their existing occupancy sensors, then rise on release. The authority sends the occupancy mask through Level 1's existing HUD snapshot. The Unity Editor probe resolved all six plates in symbol order. Full gameplay and online animation remain unverified.
+
+## E07 Monkey mantle onto WoodDeck
+
+Unity raycasts found the Geometry (13) walking deck at Y 23.321, about 0.30 m above the nearby climb wall cap. The toolkit mantle now probes the actual walkable surface above the cap while keeping its lane and clearance checks. Full character mantle remains unverified.
+
+## Level1_Final WoodDeck platforms
+
+Fitted the saved WoodDeck prefab to surfaces 43, 44, 45, 48 and 49. Unity measured matching top heights at all five locations. Existing platform colliders and references are still used. Scene changes remain open for saving alongside existing edits.
+
 ## Otter ferry docking and push placement
 
 The pushing Otter now follows the actual WoodenRaft stern with a tunable gap and vertical offset. Set the existing unload marker to the Figure 3 raft pose in the open scene. Also guarded the cargo rope seat array against out-of-range access reported in the Editor log. Scene edits are open for saving. Full ferry crossing remains unverified.

@@ -32,7 +32,16 @@ namespace TwoTails.Level1
         [SerializeField] private Transform beaver;
         [SerializeField, Min(.1f)] private float rescueHoldSeconds = 1.4f;
         [SerializeField, Min(0f)] private float rescueReleaseDistance = .6f;
+        [SerializeField] private Transform rescueLog, releasedLogPose;
+        [SerializeField] private float trappedOtterTilt = 53.9f;
+        private Vector3 rescueLogStart;
+        private Quaternion rescueLogRotation, otterRestRotation;
+        private float rescueReleasedAt;
         [SerializeField] private BoxCollider[] symbolPlates;
+        [SerializeField, Min(0f)] private float symbolPlatePressDepth = .035f;
+        private Transform[] symbolPlateVisuals;
+        private Vector3[] symbolPlateRest;
+        internal int SymbolPlateMask { get; private set; }
         [SerializeField] private Motion[] symbolLogs;
         private bool rescued;
         private bool complete;
@@ -57,6 +66,7 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
+            CacheSymbolPlateVisuals();
             for (int i = 0; i < stones.Length; i++) Initialize(stones[i], $"Stones [{i}]");
             for (int i = 0; i < symbolLogs.Length; i++) Initialize(symbolLogs[i], $"Symbol Logs [{i}]");
             Initialize(riverLift, "River Lift");
@@ -65,13 +75,61 @@ namespace TwoTails.Level1
             if (ferry != null && ferry.IsConfigured)
                 ferryDeckVisual = ferry.mover.Find("WoodenRaft")?.GetComponentInChildren<Renderer>();
             otterStart = trappedOtter.transform.position;
+            otterRestRotation = trappedOtter.transform.rotation;
             otterAnimator = trappedOtter.GetComponentInChildren<Animator>();
+            if (rescueLog != null && releasedLogPose != null)
+            {
+                rescueLogStart = rescueLog.position;
+                rescueLogRotation = rescueLog.rotation;
+                trappedOtter.transform.rotation = otterRestRotation * Quaternion.Euler(0f, 0f, trappedOtterTilt);
+                if (otterAnimator != null) otterAnimator.Play("Otter_Run");
+            }
             foxInput = players[0].GetComponent<PrototypeLocalInput>();
             monkeyInput = players[1].GetComponent<PrototypeLocalInput>();
             holdRecoveryRevision = players[1].RecoveryRevision;
             foxLeverHandle = FindHandle(foxLever);
             riverLeverHandle = FindHandle(riverReturnLever);
             canopyLeverHandle = FindHandle(canopyLever);
+        }
+
+        private void CacheSymbolPlateVisuals()
+        {
+            symbolPlateVisuals = new Transform[symbolPlates.Length];
+            symbolPlateRest = new Vector3[symbolPlates.Length];
+            for (int i = 0; i < symbolPlates.Length; i++)
+            {
+                var sensor = symbolPlates[i];
+                if (sensor == null || sensor.transform.parent == null) continue;
+                float nearest = float.PositiveInfinity;
+                foreach (Transform plate in sensor.transform.parent)
+                {
+                    if (!plate.name.StartsWith("Start ") && !plate.name.StartsWith("Finish ")) continue;
+                    var visual = plate.Find("Surface • " + plate.name);
+                    if (visual == null) continue;
+                    float distance = (visual.position - sensor.bounds.center).sqrMagnitude;
+                    if (distance >= nearest) continue;
+                    nearest = distance;
+                    symbolPlateVisuals[i] = visual;
+                    symbolPlateRest[i] = visual.localPosition;
+                }
+            }
+        }
+
+        private void LateUpdate() => UpdateSymbolPlateVisuals(SymbolPlateMask, Time.deltaTime);
+
+        internal void UpdateSymbolPlateVisuals(int mask, float deltaTime)
+        {
+            if (symbolPlateVisuals == null) return;
+            float blend = 1f - Mathf.Exp(-24f * deltaTime);
+            for (int i = 0; i < symbolPlateVisuals.Length; i++)
+            {
+                var visual = symbolPlateVisuals[i];
+                if (visual == null) continue;
+                Vector3 target = symbolPlateRest[i];
+                if ((mask & (1 << i)) != 0)
+                    target += visual.parent.InverseTransformVector(Vector3.down * symbolPlatePressDepth);
+                visual.localPosition = Vector3.Lerp(visual.localPosition, target, blend);
+            }
         }
 
         private static Transform FindHandle(Transform lever) =>
@@ -188,7 +246,12 @@ namespace TwoTails.Level1
             AnimateHandle(canopyLeverHandle, heldLever != null && heldLever == canopyLever);
             for (int i = 0; i < players.Length; i++)
                 players[i].ContextHint = ferry != null && ferry.IsConfigured && !rescued && Inside(rescueArea, players[i])
-                    ? (i == 0 ? "Both players: hold Interact to free Otter. (E)" : "Both players: hold Interact to free Otter. (0)")
+                    ? (rescueHold > 0f
+                        ? $"Freeing Otter… {Mathf.FloorToInt(100f * rescueHold / rescueHoldSeconds)}%"
+                        : i == 0 ? "Both players: hold Interact to free Otter. (E)" : "Both players: hold Interact to free Otter. (0)")
+                    : rescued && rescueLog != null && releasedLogPose != null &&
+                      Time.time - rescueReleasedAt < .85f && Inside(rescueArea, players[i])
+                        ? "Freeing Otter… 100%"
                     : i == 1 && (InHoldRange(players[i], riverReturnLever) || InHoldRange(players[i], canopyLever))
                         ? "Hold 0 to operate the lever." : null;
             foreach (var stone in stones)
@@ -203,11 +266,14 @@ namespace TwoTails.Level1
             Step(canopyCar);
             if (ferry != null && ferry.IsConfigured) StepRescue();
             if (dialogue != null && Time.time > dialogueEnd) dialogue.text = "";
+            SymbolPlateMask = 0;
+            for (int i = 0; i < symbolPlates.Length; i++)
+                if (symbolPlates[i] != null && Pressed(symbolPlates[i])) SymbolPlateMask |= 1 << i;
             for (int i = 0; i < symbolLogs.Length; i++)
             {
                 var log = symbolLogs[i];
                 if (log == null || !log.IsConfigured) continue;
-                bool pressed = Pressed(symbolPlates[log.symbol]) || Pressed(symbolPlates[log.symbol + 3]);
+                bool pressed = (SymbolPlateMask & ((1 << log.symbol) | (1 << (log.symbol + 3)))) != 0;
                 if (pressed) log.releaseTime = Time.time + log.releaseDelay;
                 log.active = pressed || Time.time < log.releaseTime;
                 Step(log);
@@ -223,9 +289,22 @@ namespace TwoTails.Level1
                 rescueHold = together ? rescueHold + Time.fixedDeltaTime : 0f;
                 if (rescueHold < rescueHoldSeconds) return;
                 rescued = true;
+                rescueReleasedAt = Time.time;
+                trappedOtter.transform.SetPositionAndRotation(otterStart, otterRestRotation);
+                if (otterAnimator != null) otterAnimator.CrossFadeInFixedTime("Otter_Idle", .15f);
                 var release = Vector3.ProjectOnPlane(ferry.destination.position - ferry.rest, Vector3.up).normalized;
                 ferry.rest += release * rescueReleaseDistance;
                 Say("Thank you for saving me!\nMy friend Beaver is somewhere up ahead.\nHop onto the raft. I'll take you across.", 6f);
+            }
+            if (rescueLog != null && releasedLogPose != null)
+            {
+                float elapsed = Time.time - rescueReleasedAt;
+                float blend = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / .85f));
+                float bob = Mathf.Sin(Mathf.Max(0f, elapsed - .85f) * 2.4f) * .055f;
+                rescueLog.SetPositionAndRotation(
+                    Vector3.Lerp(rescueLogStart, releasedLogPose.position, blend) + Vector3.up * bob,
+                    Quaternion.Slerp(rescueLogRotation, releasedLogPose.rotation, blend));
+                if (elapsed < .85f) return;
             }
             bool bothAboard = Inside(ferryBoarding, players[0]) && Inside(ferryBoarding, players[1]) &&
                 IsOn(players[0], ferry.mover) && IsOn(players[1], ferry.mover);

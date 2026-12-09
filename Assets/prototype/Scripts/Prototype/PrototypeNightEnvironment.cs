@@ -39,6 +39,8 @@ namespace TwoTails.Prototype
   [SerializeField] private BoxCollider[] darkZones = System.Array.Empty<BoxCollider>();
   [SerializeField] private bool restrictVisionToZones;
   [SerializeField] private bool keyboardOnlyDiagnostics;
+  [SerializeField, Tooltip("Show the prototype light markers for lighting diagnostics.")]
+  private bool showGuideBulbs;
   [SerializeField] private Material guideBulbMaterial;
   [SerializeField] private bool useFoxSkybox;
   private GameObject ui;
@@ -48,6 +50,8 @@ namespace TwoTails.Prototype
   [SerializeField, Range(0,1), Tooltip("Night river and foam color multiplier. Opacity and waves are unchanged.")] private float nightRiverBrightness=1f;
   private readonly Dictionary<Terrain,Material> originalTerrainMaterials=new();
   private readonly List<Material> terrainMaterials=new();
+  private readonly Dictionary<Terrain,bool> terrainFoliageBeforeView=new();
+  private Camera foliageOverrideCamera;
 
   public bool UsesNightVisionAt(Vector3 feet)
   {
@@ -82,9 +86,10 @@ namespace TwoTails.Prototype
      terrainMaterials.Add(material);
      terrain.materialTemplate=material;
     }
-   foreach(var light in FindObjectsByType<Light>())
-    if((light.type==LightType.Point||light.type==LightType.Spot)&&light.GetComponent<PrototypeGuideLight>()==null)
-     light.gameObject.AddComponent<PrototypeGuideLight>().Configure(guideBulbMaterial);
+   if(showGuideBulbs)
+    foreach(var light in FindObjectsByType<Light>())
+     if((light.type==LightType.Point||light.type==LightType.Spot)&&light.GetComponent<PrototypeGuideLight>()==null)
+      light.gameObject.AddComponent<PrototypeGuideLight>().Configure(guideBulbMaterial);
    foreach(var renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Include))
     if(renderer is MeshRenderer || renderer is SkinnedMeshRenderer)Prepare(renderer);
    if((Application.isEditor||Debug.isDebugBuild)&&!keyboardOnlyDiagnostics)
@@ -115,11 +120,28 @@ namespace TwoTails.Prototype
      bool transparent=text||(source.HasProperty("_Surface")&&source.GetFloat("_Surface")>0);
      clone=new Material(transparent&&transparentShader!=null?transparentShader:nightShader){name=source.name+" (Level 1 runtime)"};
      if(source.HasProperty("_BaseColor"))clone.SetColor("_BaseColor",source.GetColor("_BaseColor"));
-     if(source.HasProperty("_BaseMap"))
+     else if(source.HasProperty("_Color"))clone.SetColor("_BaseColor",source.GetColor("_Color"));
+     foreach(string property in new[]{"_Albedo","_BaseMap","_MainTex"})
      {
-      clone.SetTexture("_BaseMap",source.GetTexture("_BaseMap"));
-      clone.SetTextureScale("_BaseMap",source.GetTextureScale("_BaseMap"));
-      clone.SetTextureOffset("_BaseMap",source.GetTextureOffset("_BaseMap"));
+      if(!source.HasProperty(property)||source.GetTexture(property)==null)continue;
+      clone.SetTexture("_BaseMap",source.GetTexture(property));
+      clone.SetTextureScale("_BaseMap",source.GetTextureScale(property));
+      clone.SetTextureOffset("_BaseMap",source.GetTextureOffset(property));
+      if(property=="_Albedo"&&clone.HasProperty("_UsePalette")&&
+         source.HasProperty("_Primary_Color")&&source.HasProperty("_Secondary_Color")&&source.HasProperty("_Tertiary_Color"))
+      {
+       clone.SetFloat("_UsePalette",1);
+       clone.SetColor("_Primary_Color",source.GetColor("_Primary_Color"));
+       clone.SetColor("_Secondary_Color",source.GetColor("_Secondary_Color"));
+       clone.SetColor("_Tertiary_Color",source.GetColor("_Tertiary_Color"));
+      }
+      break;
+     }
+     if(clone.HasProperty("_AlphaClip")&&source.HasProperty("_AlphaClip")&&source.GetFloat("_AlphaClip")>.5f)
+     {
+      clone.SetFloat("_AlphaClip",1);
+      clone.EnableKeyword("_ALPHATEST_ON");
+      if(source.HasProperty("_Cutoff"))clone.SetFloat("_Cutoff",source.GetFloat("_Cutoff"));
      }
      if(source.HasProperty("_Cull"))clone.SetFloat("_Cull",source.GetFloat("_Cull"));
      if(text){clone.SetFloat("_IsText",1);clone.SetColor("_BaseColor",Color.white);clone.mainTexture=source.mainTexture;}
@@ -199,6 +221,16 @@ namespace TwoTails.Prototype
    var actor=follow!=null&&follow.Target!=null?follow.Target.GetComponent<PrototypeAnimal>():null;
    if (restrictVisionToZones && (actor == null || !UsesNightVisionAt(actor.transform.position))) return;
    bool fox=actor!=null&&actor.Species==PrototypeSpecies.Fox;
+   if(actor!=null&&!DeveloperLights&&!(fox&&FoxNightVision))
+   {
+    foliageOverrideCamera=camera;
+    foreach(var terrain in Terrain.activeTerrains)
+    {
+     if(terrain.gameObject.scene!=gameObject.scene)continue;
+     terrainFoliageBeforeView.Add(terrain,terrain.drawTreesAndFoliage);
+     terrain.drawTreesAndFoliage=false;
+    }
+   }
    var cmd=CommandBufferPool.Get("Animal view constants");
    Vector3 position=actor!=null?actor.transform.position:Vector3.zero;
    float materialFill=fox&&FoxNightVision?foxMaterialFill:ordinaryMaterialFill;
@@ -225,11 +257,19 @@ namespace TwoTails.Prototype
    }
    cmd.SetGlobalInt("_AnimalBlockerCount",count);cmd.SetGlobalMatrixArray("_AnimalBlockers",blockerMatrices);
    context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);
-   camera.clearFlags=useFoxSkybox&&!DeveloperLights&&(actor==null||fox&&FoxNightVision)?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;
+   bool showSky=actor==null||(fox&&FoxNightVision)||actor.Species==PrototypeSpecies.Monkey;
+   camera.clearFlags=useFoxSkybox&&!DeveloperLights&&showSky?CameraClearFlags.Skybox:CameraClearFlags.SolidColor;
    camera.backgroundColor=DeveloperLights?new Color(0.25f,0.35f,0.5f):Color.black;
   }
-  private void AfterCamera(ScriptableRenderContext context,Camera camera){var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
-  private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;Shader.SetGlobalFloat("_AnimalVisionEnabled",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}
+  private void RestoreTerrainFoliage()
+  {
+   foreach(var pair in terrainFoliageBeforeView)
+    if(pair.Key!=null)pair.Key.drawTreesAndFoliage=pair.Value;
+   terrainFoliageBeforeView.Clear();
+   foliageOverrideCamera=null;
+  }
+  private void AfterCamera(ScriptableRenderContext context,Camera camera){if(camera==foliageOverrideCamera)RestoreTerrainFoliage();var cmd=CommandBufferPool.Get("End animal view");cmd.SetGlobalFloat("_AnimalVisionEnabled",0);context.ExecuteCommandBuffer(cmd);CommandBufferPool.Release(cmd);}
+  private void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeforeCamera;RenderPipelineManager.endCameraRendering-=AfterCamera;RestoreTerrainFoliage();Shader.SetGlobalFloat("_AnimalVisionEnabled",0);DeveloperLights=false;FoxNightVision=true;if(daylight!=null)daylight.enabled=false;if(moonlight!=null)moonlight.enabled=false;foreach(var pair in originalShadowModes)if(pair.Key!=null)pair.Key.shadows=pair.Value;ApplyNightFeaturePolicy(true);}
   private void OnDestroy()
   {
    foreach(var pair in originalTerrainMaterials)if(pair.Key!=null)pair.Key.materialTemplate=pair.Value;

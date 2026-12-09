@@ -10,6 +10,8 @@ namespace TwoTails.Prototype
         [SerializeField, Min(0f), Tooltip("Full-input movement speed in metres per second.")] private float speed = 4f;
         [SerializeField, Min(0f), Tooltip("Visual turning speed in degrees per second.")] private float turnSpeed = 720f;
         [SerializeField, Min(0f), Tooltip("Downward acceleration in metres per second squared.")] private float gravity = 24f;
+        [SerializeField, Min(0.1f), Tooltip("Downhill speed in metres per second on surfaces steeper than the Character Controller Slope Limit.")]
+        private float steepSlopeSlideSpeed = 3f;
         internal float FallingGravityScale { get; set; } = 1f;
         internal Vector3? ShowcaseCheckpoint { get; set; }
         [SerializeField, Tooltip("World Y below which the controller returns to its spawn.")] private float resetHeight = -5f;
@@ -435,8 +437,10 @@ namespace TwoTails.Prototype
             {
                 float inset = fullInset * (1f - attempt * .2f);
                 Vector3 nearEdge = edge + inward * inset;
-                var landingRay = new Ray(nearEdge + Vector3.up * .4f, Vector3.down);
-                if (!climbingGeometry.Solid.Raycast(landingRay, out var hit, .8f) ||
+                // The walkable deck can sit above the climb collider's cap.
+                var landingRay = new Ray(nearEdge + Vector3.up * .75f, Vector3.down);
+                if (!Physics.Raycast(landingRay, out var hit, .95f, ~(1 << gameObject.layer),
+                        QueryTriggerInteraction.Ignore) ||
                     Vector3.Angle(hit.normal, Vector3.up) > controller.slopeLimit) continue;
                 Vector3 landing = hit.point + Vector3.up * .015f;
                 Vector3 lift = new Vector3(transform.position.x, landing.y + .10f, transform.position.z);
@@ -528,6 +532,29 @@ namespace TwoTails.Prototype
             }
         }
 
+        private bool TryGetSteepGround(out Vector3 normal)
+        {
+            normal = Vector3.up;
+            if (verticalSpeed > 0f) return false;
+
+            float radius = controller.radius;
+            Vector3 lowerSphere = transform.TransformPoint(controller.center)
+                - Vector3.up * Mathf.Max(0f, controller.height * .5f - radius);
+            const float lift = .12f;
+            int mask = ~(1 << gameObject.layer);
+            float reach = lift + (controller.isGrounded ? controller.skinWidth + .14f : .12f);
+            if (!Physics.SphereCast(lowerSphere + Vector3.up * lift, radius * .95f, Vector3.down,
+                    out var hit, reach, mask, QueryTriggerInteraction.Ignore))
+                return false;
+
+            // Sphere casts can return a blended normal at a mesh edge.
+            if (hit.collider.Raycast(new Ray(hit.point + hit.normal * .1f, -hit.normal), out var face, .2f))
+                hit = face;
+
+            normal = hit.normal;
+            return normal.y > .1f && Vector3.Angle(normal, Vector3.up) > controller.slopeLimit;
+        }
+
         private void Update()
         {
             if (mantling && IsClimbing) { MoveMantle(Time.deltaTime); return; }
@@ -570,6 +597,20 @@ namespace TwoTails.Prototype
             if(GetComponent<PrototypeSwimmer>()?.Move(direction,deltaTime,controller)==true){jumpPending=false;climbing=null;climbingGeometry=null;mantling=false;verticalSpeed=0;if(visual!=null&&direction.sqrMagnitude>.0001f)visual.rotation=Quaternion.RotateTowards(visual.rotation,Quaternion.LookRotation(direction),turnSpeed*deltaTime);return;}
             if (MoveOnRope(direction, deltaTime)) return;
             if(Climb(direction,deltaTime))return;
+            if (TryGetSteepGround(out var groundNormal))
+            {
+                jumpPending = false;
+                verticalSpeed = -2f;
+                ropeMomentum = Vector3.zero;
+                Vector3 downhill = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized;
+                Vector3 alongSlope = Vector3.ProjectOnPlane(direction * speed, groundNormal);
+                alongSlope -= downhill * Mathf.Min(0f, Vector3.Dot(alongSlope, downhill));
+                float stepOffset = controller.stepOffset;
+                controller.stepOffset = 0f;
+                controller.Move((alongSlope + downhill * steepSlopeSlideSpeed - Vector3.up) * deltaTime);
+                controller.stepOffset = stepOffset;
+                return;
+            }
             bool jump=jumpPending && (rabbit ? jumpsUsed < 2 : controller.isGrounded); jumpPending=false;
             verticalSpeed = controller.isGrounded && verticalSpeed <= 0f
                 ? -2f
