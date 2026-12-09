@@ -1,5 +1,21 @@
 # Two Tails project status
 
+## Level 1 gameplay audio
+
+Local split screen now mixes each positional gameplay cue using the nearer of the primary AudioListener and Monkey's position. Rivers, stream, and bridge can choose an emitter point near Monkey as well. A cue is mixed once to the shared speakers. The forest loop and online 3D listening keep their existing behavior. C# source compilation passed. Gameplay listening is pending a Play Mode audio pass.
+
+Wood Walk Loop is an empty, separate clip slot for the named wooden ramps, platforms, bridge, rafts, plank, pressure plates, fitted planks, Pattern Match logs, and stairs including the X-Ray 47 guides. The walking cue uses the nearest solid support and the existing thin plate sensors. Additional wooden collider roots can be assigned in Extra Wood Walking Surfaces. The regular walk loop is the fallback while the wood clip is empty. C# source compilation passed. Surface-by-surface Play Mode verification is pending.
+
+Stone Group Swap plays one sound for the river stone group when its lever triggers a swap. Its Clip is left empty. The Host publishes one event for the swap. Spatial cues expose Source Anchor and Source Offset. A Transform override supplies the sound's position, and the offset remains adjustable with or without an anchor. Forest ambience is still 2D. C# source compilation passed. Play Mode audio is pending.
+
+Every cue exposes Playback Speed and Tone Cutoff Hz. Playback Speed uses AudioSource pitch, which changes speed and pitch together. Tone Cutoff is a separate low-pass setting. The Woodplank creak plays once when its local X angle reaches or crosses the configurable −90° threshold, and rearms after the plank moves 2° away. Source compilation and threshold cases passed. Audible playback in Play Mode remains unverified.
+
+Cable Car Loop and Elevator Loop now have separate empty Clip fields under **Moving Platforms**. Each 3D source follows its platform and keeps looping while the platform is away from its initial position, including stops at the far end. It fades out within the mover's existing 1 cm rest tolerance. C# source compilation passed, and both scene mover references and the online replicated-transform list were checked. Play Mode playback remains unverified.
+
+Both formal Level 1 scenes have a **Level 1 Gameplay → Level 1 Gameplay Audio** component. All clip fields are empty for manual MP3 assignment. Each cue exposes volume and spatial range. The forest loop is shared 2D ambience routed to the existing SFX group. World emitters use the main and side rivers, Otter Stream, the waterwheel, and the suspension bridge. The animal cues use walking, Monkey climbing, and jump motion. Puzzle cues listen for seesaw and pattern log movement, crate dragging and landing, lever activation, and new plate presses.
+
+Online level state supplies crate drag and plate activity. The Host relays lever and crate impact one-shots, and clients derive movement sounds from replicated motion and transforms. Source compilation and both scenes' serialized references were checked. Audible balance and a multiplayer audio pass are pending clip assignment.
+
 ## Fox Signal
 
 Implemented in `Level1_Final` and `Level1_Final_Online`. Fox uses Q or the mobile auxiliary action to preview and select X-Ray targets. Split screen reads the authored markers. The online scene carries 53 mapped scene references keyed by the existing marker IDs. The Host validates the request and publishes the target ID and server-clock expiry through the existing Level 1 network object.

@@ -25,6 +25,25 @@ namespace TwoTails.Level1
         private Level1CrateLoop cargoLoop;
         private int remoteBridgePlateMask;
         private int remoteSymbolPlateMask;
+        private int remoteCrateDragMask;
+        private Level1GameplayAudio gameplayAudio;
+        internal bool AudioConnected => IsSpawned && localSeat >= 0;
+
+        internal bool AudioCrateDragging(Rigidbody body)
+        {
+            if (cargoLoop == null) return false;
+            int index = Array.IndexOf(cargoLoop.AudioCrates, body);
+            return index >= 0 && (remoteCrateDragMask & (1 << index)) != 0;
+        }
+
+        internal void SendGameplayAudio(Level1GameplayAudio.EventCue cue, Vector3 position)
+        {
+            if (IsSpawned && IsServer) GameplayAudioRpc(cue, position);
+        }
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+        private void GameplayAudioRpc(Level1GameplayAudio.EventCue cue, Vector3 position) =>
+            gameplayAudio?.PlayReplicated(cue, position);
         private Level1Traversal traversalSimulation;
         private Level1Story story;
         private AdventureFlow adventure;
@@ -76,7 +95,10 @@ namespace TwoTails.Level1
                 room = flow.Room;
             }
             foreach (var root in gameObject.scene.GetRootGameObjects())
-                if (root.TryGetComponent(out story)) break;
+            {
+                if (story == null) root.TryGetComponent(out story);
+                if (gameplayAudio == null) root.TryGetComponent(out gameplayAudio);
+            }
             input = Instantiate(inputActions);
             var map = input.FindActionMap("Gameplay", true);
             move = map.FindAction("Move", true);
@@ -141,6 +163,7 @@ namespace TwoTails.Level1
             if (cargoLoop != null) cargoLoop.HideCargoRopes();
             remoteBridgePlateMask = 0;
             remoteSymbolPlateMask = 0;
+            remoteCrateDragMask = 0;
             if (traversalSimulation != null) traversalSimulation.UpdateSymbolPlateVisuals(0, 1f);
             if (cargoLoop != null) cargoLoop.UpdateBridgePlateVisuals(0, 1f);
             AssignSeat(-1);
@@ -361,7 +384,8 @@ namespace TwoTails.Level1
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(0) : -1,
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(1) : -1,
                 cargoLoop != null ? cargoLoop.BridgePlateMask : 0,
-                traversalSimulation != null ? traversalSimulation.SymbolPlateMask : 0);
+                traversalSimulation != null ? traversalSimulation.SymbolPlateMask : 0,
+                cargoLoop != null ? cargoLoop.AudioDragMask() : 0);
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
@@ -391,13 +415,14 @@ namespace TwoTails.Level1
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
         private void ActorHudRpc(byte fox, byte monkey, FixedString128Bytes prompt, FixedString512Bytes message,
-            int foxCargo, int monkeyCargo, int bridgePlateMask, int symbolPlateMask)
+            int foxCargo, int monkeyCargo, int bridgePlateMask, int symbolPlateMask, int crateDragMask)
         {
             actors[0].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)fox);
             actors[1].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)monkey);
             if (hint != null) hint.text = message.Length == 0 ? OnlineHint(prompt.ToString()) : message.ToString();
             remoteBridgePlateMask = bridgePlateMask;
             remoteSymbolPlateMask = symbolPlateMask;
+            remoteCrateDragMask = crateDragMask;
             if (cargoLoop != null)
             {
                 cargoLoop.ShowCargoRope(0, foxCargo);

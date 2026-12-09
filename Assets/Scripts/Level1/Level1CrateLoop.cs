@@ -14,6 +14,27 @@ namespace TwoTails.Level1
         private Vector3[] bridgePlateRest;
         private Vector3[] bridgePlatePressed;
         internal int BridgePlateMask { get; private set; }
+        internal Rigidbody[] AudioCrates => crates;
+        internal BoxCollider[] AudioBridgePlates => bridgePlates;
+        internal Transform AudioWheel => wheelRotor;
+        internal Transform AudioSeesaw => controlledSeesaw != null ? controlledSeesaw.transform : seesawPivot;
+        private Level1GameplayAudio gameplayAudio;
+        private float[] lastAudioPush;
+
+        internal bool IsAudioDragging(Rigidbody body)
+        {
+            int index = Array.IndexOf(crates, body);
+            return index >= 0 && (cargoPullers?[index] != null || (heldCrates != null && Array.IndexOf(heldCrates, body) >= 0) ||
+                lastAudioPush != null && Time.time < lastAudioPush[index]);
+        }
+
+        internal int AudioDragMask()
+        {
+            int mask = 0;
+            for (int i = 0; i < crates.Length; i++)
+                if (IsAudioDragging(crates[i])) mask |= 1 << i;
+            return mask;
+        }
         [SerializeField] private Transform bridgeHinge, seesawPivot;
         [SerializeField] private SeesawWeightController controlledSeesaw;
         [SerializeField] private BoxCollider counterweight, wheelIntake;
@@ -63,6 +84,7 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
+            gameplayAudio = GetComponentInParent<Level1GameplayAudio>();
             bridgePlateVisuals = new Transform[bridgePlates.Length];
             bridgePlateRest = new Vector3[bridgePlates.Length];
             bridgePlatePressed = new Vector3[bridgePlates.Length];
@@ -157,6 +179,8 @@ namespace TwoTails.Level1
             if (controlledSeesaw != null && Array.IndexOf(heldCrates, body) >= 0) return;
             Vector3 direction = Vector3.ProjectOnPlane(hit.moveDirection, Vector3.up);
             if (direction.sqrMagnitude < .25f) return;
+            lastAudioPush ??= new float[crates.Length];
+            lastAudioPush[Array.IndexOf(crates, body)] = Time.time + .15f;
             var velocity = body.linearVelocity;
             var horizontal = Vector3.ProjectOnPlane(velocity, Vector3.up);
             var target = direction.normalized * cratePushSpeed;
@@ -346,6 +370,7 @@ namespace TwoTails.Level1
 
         internal void UpdateBridgePlateVisuals(int mask, float deltaTime)
         {
+            gameplayAudio?.PlateMask(bridgePlates, mask, false);
             if (bridgePlateVisuals == null) return;
             float blend = 1f - Mathf.Exp(-24f * deltaTime);
             for (int i = 0; i < bridgePlateVisuals.Length; i++)

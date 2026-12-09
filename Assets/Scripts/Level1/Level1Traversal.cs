@@ -5,6 +5,8 @@ namespace TwoTails.Level1
 {
     public sealed class Level1Traversal : MonoBehaviour
     {
+        private const float MotionRestToleranceSquared = .0001f;
+
         [System.Serializable]
         public sealed class Motion
         {
@@ -20,6 +22,8 @@ namespace TwoTails.Level1
             [System.NonSerialized] internal float releaseTime;
             [System.NonSerialized] internal Vector3 velocity;
             internal bool IsConfigured => mover != null && destination != null;
+            internal bool IsAwayFromRest => IsConfigured &&
+                (mover.position - rest).sqrMagnitude >= MotionRestToleranceSquared;
         }
 
         [SerializeField] private PrototypeMotor[] players;
@@ -42,6 +46,13 @@ namespace TwoTails.Level1
         private Transform[] symbolPlateVisuals;
         private Vector3[] symbolPlateRest;
         internal int SymbolPlateMask { get; private set; }
+        internal PrototypeMotor[] AudioPlayers => players;
+        internal Motion[] AudioLogs => symbolLogs;
+        internal BoxCollider[] AudioSymbolPlates => symbolPlates;
+        internal Motion AudioRescueFloat => ferry;
+        internal Motion AudioElevator => riverLift;
+        internal Motion AudioCableCar => canopyCar;
+        private Level1GameplayAudio gameplayAudio;
         [SerializeField] private Motion[] symbolLogs;
         private bool rescued;
         private bool complete;
@@ -75,6 +86,7 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
+            gameplayAudio = GetComponent<Level1GameplayAudio>();
             CacheSymbolPlateVisuals();
             for (int i = 0; i < stones.Length; i++) Initialize(stones[i], $"Stones [{i}]");
             for (int i = 0; i < symbolLogs.Length; i++) Initialize(symbolLogs[i], $"Symbol Logs [{i}]");
@@ -128,6 +140,7 @@ namespace TwoTails.Level1
 
         internal void UpdateSymbolPlateVisuals(int mask, float deltaTime)
         {
+            gameplayAudio?.PlateMask(symbolPlates, mask, true);
             if (symbolPlateVisuals == null) return;
             float blend = 1f - Mathf.Exp(-24f * deltaTime);
             for (int i = 0; i < symbolPlateVisuals.Length; i++)
@@ -177,12 +190,21 @@ namespace TwoTails.Level1
         {
             if (Near(players[0], foxLever))
             {
+                gameplayAudio?.LeverUsed(foxLever.position);
+                Vector3 swapCenter = Vector3.zero;
+                int movingStones = 0;
                 foreach (var stone in stones)
                     if (stone != null && stone.IsConfigured)
                     {
                         stone.active = !stone.active;
-                        stoneSwapRequested |= (stone.destination.position - stone.rest).sqrMagnitude > .0025f;
+                        if ((stone.destination.position - stone.rest).sqrMagnitude > .0025f)
+                        {
+                            stoneSwapRequested = true;
+                            swapCenter += stone.mover.position;
+                            movingStones++;
+                        }
                     }
+                if (movingStones > 0) gameplayAudio?.StonesSwapped(swapCenter / movingStones);
                 return;
             }
             InteractWithBeaver(players[0]);
@@ -214,6 +236,7 @@ namespace TwoTails.Level1
                 if (heldPlatform != null && heldPlatform.IsConfigured)
                 {
                     heldPlatform.active = true;
+                    gameplayAudio?.LeverUsed(heldLever.position);
                     monkey.HoldingPuzzleLever = true;
                 }
                 else CancelHold();
@@ -411,7 +434,7 @@ namespace TwoTails.Level1
             motion.velocity = Vector3.MoveTowards(motion.velocity, desired, acceleration * dt);
             Vector3 delta = motion.velocity * dt;
             Vector3 next = from + delta;
-            if (remaining.sqrMagnitude < .0001f && delta.sqrMagnitude < .0001f) return;
+            if (remaining.sqrMagnitude < MotionRestToleranceSquared && delta.sqrMagnitude < .0001f) return;
             if (Vector3.Dot(remaining, delta) > 0f && delta.sqrMagnitude >= remaining.sqrMagnitude &&
                 motion.velocity.magnitude <= acceleration * dt * 2f)
             {

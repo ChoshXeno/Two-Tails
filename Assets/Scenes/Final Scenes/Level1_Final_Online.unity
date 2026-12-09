@@ -57533,6 +57533,7 @@ GameObject:
   - component: {fileID: 1130240006}
   - component: {fileID: 1130240005}
   - component: {fileID: 875340100100}
+  - component: {fileID: 875340100200}
   m_Layer: 0
   m_Name: Level 1 Gameplay
   m_TagString: Untagged
@@ -57540,6 +57541,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &875340100200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130240004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c2ae39dd8674eb6a42c0c5716b64051, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  output: {fileID: -7196217823254446588, guid: c0ce40dfa70e15b49af230e830a14ceb, type: 2}
+  rivers:
+  - {fileID: 1116158321}
+  - {fileID: 647111308}
+  stream: {fileID: 592458354}
+  suspensionBridge: {fileID: 435222021}
 --- !u!114 &875340100100
 MonoBehaviour:
   m_ObjectHideFlags: 0
