@@ -25,6 +25,9 @@ namespace TwoTails.Level1
         private int remoteBridgePlateMask;
         private int remoteSymbolPlateMask;
         private Level1Traversal traversalSimulation;
+        private Level1Story story;
+        private int acknowledgedCameraRevision = -1;
+        private int sentStoryRevision = -1, sentStoryReady = -1, sentStoryPlayerCount = -1;
         [SerializeField] private Rigidbody[] serverBodies;
         private readonly Transform[] headings = new Transform[2];
         private readonly double[] inputReceived = new double[2];
@@ -47,6 +50,8 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+                if (root.TryGetComponent(out story)) break;
             input = Instantiate(inputActions);
             var map = input.FindActionMap("Gameplay", true);
             move = map.FindAction("Move", true);
@@ -93,6 +98,9 @@ namespace TwoTails.Level1
 
         public override void OnNetworkDespawn()
         {
+            story?.ResetRun();
+            acknowledgedCameraRevision = -1;
+            sentStoryRevision = sentStoryReady = sentStoryPlayerCount = -1;
             if (cargoLoop != null) cargoLoop.HideCargoRopes();
             remoteBridgePlateMask = 0;
             remoteSymbolPlateMask = 0;
@@ -205,29 +213,58 @@ namespace TwoTails.Level1
                 (ready && pressedInteract ? 2 : 0) | (ready && pressedJump ? 4 : 0) |
                 (ready && auxiliary != null && auxiliary.IsPressed() ? 8 : 0));
             float yaw = follow.transform.eulerAngles.y;
-            if (IsServer) GiveInput(0, axes, buttons, yaw);
-            else if (IsSpawned) InputRpc(axes, buttons, yaw);
+            int rev = story != null ? story.Revision : -1;
+            if (IsServer) GiveInput(0, axes, buttons, yaw, rev);
+            else if (IsSpawned)
+            {
+                InputRpc(axes, buttons, yaw, rev);
+                if (story != null && story.CameraAcknowledgementNeeded && story.LocalCameraReady &&
+                    acknowledgedCameraRevision != rev)
+                {
+                    acknowledgedCameraRevision = rev;
+                    CameraReadyRpc(rev);
+                }
+            }
             pressedInteract = pressedJump = false;
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-        private void InputRpc(Vector2 axes, byte buttons, float yaw, RpcParams rpc = default)
+        private void InputRpc(Vector2 axes, byte buttons, float yaw, int storyRevision, RpcParams rpc = default)
         {
             if (session.SlotFor(rpc.Receive.SenderClientId) != 1 ||
                 !float.IsFinite(axes.x) || !float.IsFinite(axes.y) || !float.IsFinite(yaw)) return;
-            GiveInput(1, axes, buttons, yaw);
+            GiveInput(1, axes, buttons, yaw, storyRevision);
         }
 
-        private void GiveInput(int seat, Vector2 axes, byte buttons, float yaw)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        private void CameraReadyRpc(int revision, RpcParams rpc = default)
+        {
+            if (session.SlotFor(rpc.Receive.SenderClientId) == 1) story?.ConfirmCamera(1, revision);
+        }
+
+        private void GiveInput(int seat, Vector2 axes, byte buttons, float yaw, int storyRevision)
         {
             headings[seat].rotation = Quaternion.Euler(0f, yaw, 0f);
             inputReceived[seat] = Time.unscaledTimeAsDouble;
             inputDrivers[seat].ApplySceneInput(Vector2.ClampMagnitude(axes, 1f),
-                (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0);
+                (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0, storyRevision);
         }
 
         private void SendState()
         {
+            if (story != null)
+            {
+                story.WriteSnapshot(out int revision, out int active, out int line, out int first,
+                    out bool full, out byte ending, out int ready);
+                int playerCount = session.PlayerCount;
+                if (revision != sentStoryRevision || ready != sentStoryReady || playerCount != sentStoryPlayerCount)
+                {
+                    sentStoryRevision = revision;
+                    sentStoryReady = ready;
+                    sentStoryPlayerCount = playerCount;
+                    StoryRpc(revision, active, line, first, full, ending, ready);
+                }
+            }
             for (int start = 0; start < sharedTransforms.Length; start += positions.Length)
             {
                 int length = Mathf.Min(positions.Length, sharedTransforms.Length - start);
@@ -247,6 +284,12 @@ namespace TwoTails.Level1
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(1) : -1,
                 cargoLoop != null ? cargoLoop.BridgePlateMask : 0,
                 traversalSimulation != null ? traversalSimulation.SymbolPlateMask : 0);
+        }
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+        private void StoryRpc(int revision, int active, int line, int first, bool full, byte ending, int ready)
+        {
+            story?.ReadSnapshot(revision, active, line, first, full, ending, ready);
         }
 
         private string TraversalMessage()

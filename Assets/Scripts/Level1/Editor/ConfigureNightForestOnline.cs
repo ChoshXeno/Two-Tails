@@ -16,13 +16,14 @@ namespace TwoTails.Level1
     public static class ConfigureNightForestOnline
     {
         private const string Prototype = "Assets/Scenes/Final Scenes/level1_prototype.unity";
+        public const string FinalOnline = "Assets/Scenes/Final Scenes/Level1_Final_Online.unity";
         private const string Donor = "Assets/prototype/Scenes/Prototype_OnlineTest.unity";
         private const string GuideBulbMaterial = "Assets/Art/Level1NightForest/Guide light bulb.mat";
 
         public static string Install()
         {
             var scene = SceneManager.GetActiveScene();
-            if (scene.path != Prototype || scene.isDirty || Application.isPlaying)
+            if ((scene.path != Prototype && scene.path != FinalOnline) || scene.isDirty || Application.isPlaying)
                 throw new InvalidOperationException("Open the saved Level 1 prototype in Edit Mode.");
             var roots = scene.GetRootGameObjects();
             if (roots.Any(r => r.name == "Night Forest Online State"))
@@ -138,9 +139,31 @@ namespace TwoTails.Level1
             AssignGuideBulbMaterial(scene);
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Unable to save the online scene");
-            if (!EditorBuildSettings.scenes.Any(s => s.path == Prototype))
+            if (scene.path == Prototype && !EditorBuildSettings.scenes.Any(s => s.path == Prototype))
                 EditorBuildSettings.scenes = EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(Prototype, true)).ToArray();
             return $"Saved online-only entry with {moving.Count} shared transforms and {bodies.Length} authoritative bodies.";
+        }
+
+        [MenuItem("Tools/Two Tails/Level 1/Create Final Online Scene")]
+        private static void CreateFinalOnlineMenu() => Debug.Log(CreateFinalOnline());
+
+        public static string CreateFinalOnline()
+        {
+            var source = SceneManager.GetActiveScene();
+            if (source.name != "Level1_Final" || source.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Open the saved Level1_Final scene in Edit Mode.");
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(FinalOnline) != null)
+                throw new InvalidOperationException("The final online scene already exists.");
+            if (!EditorSceneManager.SaveScene(source, FinalOnline, true))
+                throw new IOException("Unable to copy the final scene.");
+            var online = EditorSceneManager.OpenScene(FinalOnline, OpenSceneMode.Additive);
+            SceneManager.SetActiveScene(online);
+            try { return Install(); }
+            finally
+            {
+                SceneManager.SetActiveScene(source);
+                if (!online.isDirty) EditorSceneManager.CloseScene(online, true);
+            }
         }
 
         public static int AssignGuideBulbMaterial(Scene scene)

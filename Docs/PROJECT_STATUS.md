@@ -1,5 +1,11 @@
 # Two Tails project status
 
+## Level 1 dialogue, Beaver ending, and checkpoints
+
+Saved EventTrigger 9–27 runtime areas, 21 dialogue sequences, and 14 independently assigned spawn anchors in Level1_Final and the Level1_Final_Online variant. The original blockout markers remain in place. Both players must reach the existing Beaver summit volume, which is beyond marker 27. The ending fades back to the authored Sanctuary starting area within the current scene because the repository has no dedicated playable Sanctuary scene or completion save system.
+
+Controlled Unity Play Mode checks covered queue ordering and deduplication, marker 17's two arrival orders and simultaneous arrival, the stone and bridge outcome bindings, checkpoint activation and respawn, the ferry gate, both cinematic cameras, individual ready toggles through the local input callback, and the return fade. A loopback host booted the online variant. A two-client run, full-route and softlock acceptance, build runtime, and physical-device input remain unverified. The runtime bindings, Inspector controls, and detailed evidence are in [Level 1 story and checkpoints](Level1_Story_Checkpoints.md).
+
 ## Level1_Final fall deaths and painted foliage silhouettes
 
 Painted trees and grass now use Monkey's shared world-space reveal calculation, including its fade and blockers. The shader restores their original material response inside the reveal and retains dark silhouettes outside it. Unity synchronously imported both vegetation graphs and reported no shader errors. The screenshot location has not been visually rechecked.

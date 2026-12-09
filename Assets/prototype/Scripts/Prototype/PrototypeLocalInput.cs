@@ -24,19 +24,31 @@ namespace TwoTails.Prototype
         private bool waitForNeutral;
         private bool externalInput;
         private bool externalInteract;
+        private bool storyConsumedHold;
+        internal TwoTails.Level1.Level1Story Story { get; set; }
         private static bool EditingText => EventSystem.current?.currentSelectedGameObject?
             .GetComponent<InputField>()?.isFocused == true;
         public event System.Action InteractionPressed;
-        public bool IsInteractHeld => externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
-            interact?.IsPressed() == true;
+        public bool IsInteractHeld => !storyConsumedHold && !motor.StoryLocked &&
+            (externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
+            interact?.IsPressed() == true);
 
-        internal void ApplySceneInput(Vector2 direction, bool hold, bool press, bool jumpPressed, bool auxiliaryHeld)
+        internal void ApplySceneInput(Vector2 direction, bool hold, bool press, bool jumpPressed, bool auxiliaryHeld,
+            int storyRevision = -1)
         {
             externalInput = true;
             if (externalInteract && !hold) motor.ReleaseGrip();
             externalInteract = hold;
+            if (!hold) storyConsumedHold = false;
+            if (press && (motor.StoryLocked || !motor.IsOnRope && !motor.IsGripping) &&
+                Story?.ConsumeInteract(motor, storyRevision) == true)
+            {
+                storyConsumedHold = hold;
+                press = false;
+            }
+            if (motor.StoryLocked || motor.IsRecovering) return;
             motor.SetMoveInput(direction);
-            motor.SetRopeClimb(hold, auxiliaryHeld);
+            motor.SetRopeClimb(IsInteractHeld, auxiliaryHeld);
             if (jumpPressed) motor.RequestJump();
             if (press && !motor.IsOnRope) InteractionPressed?.Invoke();
         }
@@ -88,7 +100,7 @@ namespace TwoTails.Prototype
 
         private void Update()
         {
-            if (!hasFocus || paused)
+            if (!hasFocus || paused || motor.StoryLocked || motor.IsRecovering)
                 return;
             if (EditingText)
             {
@@ -105,31 +117,45 @@ namespace TwoTails.Prototype
             }
 
             motor.SetMoveInput(input);
-            motor.SetRopeClimb(interact.IsPressed(), surface?.IsPressed() == true);
+            motor.SetRopeClimb(IsInteractHeld, surface?.IsPressed() == true);
             GetComponent<PrototypeSwimmer>()?.SetInput(surface?.IsPressed() == true, jump?.IsPressed() == true);
         }
 
         private void OnAuxiliary(InputAction.CallbackContext context)
         {
-            if (hasFocus && !paused && !EditingText && !motor.IsOnRope)
+            if (hasFocus && !paused && !EditingText && !motor.IsOnRope && !motor.StoryLocked && !motor.IsRecovering)
                 GetComponent<AnimalMechanicsActor>()?.RequestBuild();
         }
 
-        private void OnJump(InputAction.CallbackContext context) { if(hasFocus && !paused && !EditingText) motor.RequestJump(); }
+        private void OnJump(InputAction.CallbackContext context) { if(hasFocus && !paused && !EditingText && !motor.StoryLocked && !motor.IsRecovering) motor.RequestJump(); }
 
         private void OnInteract(InputAction.CallbackContext context)
         {
-            if (!hasFocus || paused || EditingText || motor.IsOnRope)
+            if (!hasFocus || paused || EditingText || motor.IsRecovering)
                 return;
 
+            if (motor.StoryLocked)
+            {
+                Story?.ConsumeInteract(motor);
+                return;
+            }
+            if (motor.IsOnRope) return;
             if(motor.TryGrip())return;
             if(GetComponent<AnimalMechanicsActor>()?.TryRequest()==true)return;
-            if (interactor != null)
-                interactor.TryInteract();
+            if (interactor != null && interactor.TryInteract() && Story != null) return;
+            if (Story?.ConsumeInteract(motor) == true)
+            {
+                storyConsumedHold = true;
+                return;
+            }
             InteractionPressed?.Invoke();
         }
 
-        private void OnInteractReleased(InputAction.CallbackContext context) => motor.ReleaseGrip();
+        private void OnInteractReleased(InputAction.CallbackContext context)
+        {
+            storyConsumedHold = false;
+            motor.ReleaseGrip();
+        }
 
         private void OnApplicationPause(bool value)
         {

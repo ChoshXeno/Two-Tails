@@ -14,6 +14,23 @@ namespace TwoTails.Prototype
         private float steepSlopeSlideSpeed = 3f;
         internal float FallingGravityScale { get; set; } = 1f;
         internal Vector3? ShowcaseCheckpoint { get; set; }
+        internal Transform StoryCheckpoint { get; set; }
+        internal bool StoryLocked { get; private set; }
+
+        internal void SetStoryLocked(bool locked)
+        {
+            StoryLocked = locked;
+            if (!locked) return;
+            ReleaseGrip();
+            ClearRope();
+            ClearPendingInput();
+            climbing = null;
+            climbingGeometry = null;
+            mantling = false;
+            verticalSpeed = 0;
+            ropeMomentum = Vector3.zero;
+            HoldingPuzzleLever = false;
+        }
         [SerializeField, Tooltip("World Y below which the controller returns to its spawn.")] private float resetHeight = -5f;
 
         [SerializeField, Min(0), Tooltip("Jump apex height in metres.")] private float jumpHeight=1.2f;
@@ -230,9 +247,14 @@ namespace TwoTails.Prototype
 
         public void DieAndRespawn(Transform destination)
         {
-            if (IsRecovering || !isActiveAndEnabled || !controller.enabled) return;
+            if (StoryLocked || IsRecovering || !isActiveAndEnabled || !controller.enabled) return;
             deathUntil = Time.time + .65f;
-            if (destination != null && !ShowcaseCheckpoint.HasValue) Warp(destination.position);
+            if (StoryCheckpoint != null)
+            {
+                Warp(StoryCheckpoint.position);
+                Facing.rotation = StoryCheckpoint.rotation;
+            }
+            else if (destination != null && !ShowcaseCheckpoint.HasValue) Warp(destination.position);
             else ResetToSpawn();
         }
 
@@ -557,13 +579,17 @@ namespace TwoTails.Prototype
 
         private void Update()
         {
+            if (StoryLocked || IsRecovering)
+            {
+                ClearPendingInput();
+                return;
+            }
             if (mantling && IsClimbing) { MoveMantle(Time.deltaTime); return; }
             mantling = false;
             if(GetComponent<AnimalMechanicsActor>()?.Locked==true){ClearRope();ClearPendingInput();return;}
             if (transform.position.y < resetHeight)
             {
-                deathUntil = Time.time + .65f;
-                ResetToSpawn();
+                DieAndRespawn(null);
                 return;
             }
 

@@ -39,6 +39,7 @@ namespace TwoTails.Level1
         private Quaternion bridgeRest;
         private float bridgeAngle = 70f;
         private float bridgeVelocity;
+        internal bool BridgeLoweredOnce { get; private set; }
         private float wheelTime;
         private Vector3 wheelStart;
         private Vector3 carrierHome, carrierStart;
@@ -536,6 +537,7 @@ namespace TwoTails.Level1
             float next = Mathf.Clamp(bridgeAngle + bridgeVelocity * dt, 0f, 70f);
             if ((next == 0f && bridgeVelocity < 0f) || (next == 70f && bridgeVelocity > 0f)) bridgeVelocity = 0f;
             bridgeAngle = next;
+            if (goal == 0f && next == 0f) BridgeLoweredOnce = true;
         }
         internal static bool HasAuthority()
         {

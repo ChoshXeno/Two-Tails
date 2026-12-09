@@ -42,6 +42,13 @@ namespace TwoTails.Prototype
         private float obstructionVelocity;
         private Vector3 menuPosition;
         private Quaternion menuRotation;
+        private Transform cinematicAnchor, cinematicFocus;
+        private Vector3 cinematicStart, cinematicOffset;
+        private Quaternion cinematicRotation;
+        private AnimationCurve cinematicEasing;
+        private Camera view;
+        private float cinematicStarted, cinematicDuration, cinematicFov, originalFov;
+        public bool IsCinematic => cinematicAnchor != null;
 
         private float DistanceLimit => Mathf.Max(minimumDistance, maximumDistance);
 
@@ -49,6 +56,7 @@ namespace TwoTails.Prototype
         {
             menuPosition = transform.position;
             menuRotation = transform.rotation;
+            view = GetComponent<Camera>();
         }
 
         private void Start() => ResetOrbit();
@@ -80,6 +88,7 @@ namespace TwoTails.Prototype
 
         public void AddDrag(Vector2 pixelDelta, bool touch)
         {
+            if (IsCinematic) return;
             float sensitivity = touch ? touchSensitivity : mouseSensitivity;
             desiredYaw = Mathf.Repeat(desiredYaw + pixelDelta.x * sensitivity, 360f);
             float vertical = pixelDelta.y * sensitivity * (invertY ? 1f : -1f);
@@ -88,6 +97,7 @@ namespace TwoTails.Prototype
 
         public void AddOrbitDegrees(Vector2 delta)
         {
+            if (IsCinematic) return;
             desiredYaw = Mathf.Repeat(desiredYaw + delta.x, 360f);
             desiredPitch = Mathf.Clamp(desiredPitch - delta.y, minimumPitch, maximumPitch);
         }
@@ -99,11 +109,57 @@ namespace TwoTails.Prototype
 
         private void ChangeZoom(float amount)
         {
+            if (IsCinematic) return;
             desiredDistance = Mathf.Clamp(desiredDistance - amount, minimumDistance, DistanceLimit);
+        }
+
+        internal void SetCinematic(Transform anchor, Transform focus, float duration,
+            AnimationCurve easing, Vector3 offset, float optionalFov)
+        {
+            if (cinematicAnchor == anchor) return;
+            if (anchor == null)
+            {
+                cinematicAnchor = null;
+                if (view != null) view.fieldOfView = originalFov;
+                ResetOrbit();
+                return;
+            }
+            cinematicAnchor = anchor;
+            cinematicFocus = focus;
+            cinematicStart = transform.position;
+            cinematicRotation = transform.rotation;
+            cinematicStarted = Time.unscaledTime;
+            cinematicDuration = Mathf.Max(.01f, duration);
+            cinematicEasing = easing;
+            cinematicOffset = offset;
+            cinematicFov = optionalFov;
+            if (view != null) originalFov = view.fieldOfView;
+        }
+
+        private void PlaceCinematic()
+        {
+            float t = Mathf.Clamp01((Time.unscaledTime - cinematicStarted) / cinematicDuration);
+            float blend = cinematicEasing != null ? Mathf.Clamp01(cinematicEasing.Evaluate(t)) : t;
+            Vector3 focus = cinematicFocus != null ? cinematicFocus.position : cinematicAnchor.position + cinematicAnchor.forward;
+            Vector3 destination = cinematicAnchor.TransformPoint(cinematicOffset);
+            Vector3 sight = destination - focus;
+            if (Physics.SphereCast(focus, obstructionRadius, sight.normalized, out var wall, sight.magnitude,
+                    obstructionMask, QueryTriggerInteraction.Ignore))
+                destination = focus + sight.normalized * Mathf.Max(.05f, wall.distance - obstructionPadding);
+            Vector3 position = Vector3.Lerp(cinematicStart, destination, blend);
+            Vector3 travel = position - transform.position;
+            if (Physics.SphereCast(transform.position, obstructionRadius, travel.normalized, out var obstruction,
+                    travel.magnitude, obstructionMask, QueryTriggerInteraction.Ignore))
+                position = transform.position + travel.normalized * Mathf.Max(0f, obstruction.distance - obstructionPadding);
+            Vector3 look = focus - position;
+            Quaternion rotation = look.sqrMagnitude > .001f ? Quaternion.LookRotation(look) : cinematicAnchor.rotation;
+            transform.SetPositionAndRotation(position, Quaternion.Slerp(cinematicRotation, rotation, blend));
+            if (view != null && cinematicFov > 0f) view.fieldOfView = Mathf.Lerp(originalFov, cinematicFov, blend);
         }
 
         private void LateUpdate()
         {
+            if (IsCinematic) { PlaceCinematic(); return; }
             if (target == null)
                 return;
 

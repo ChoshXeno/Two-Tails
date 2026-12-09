@@ -45,6 +45,15 @@ namespace TwoTails.Level1
         [SerializeField] private Motion[] symbolLogs;
         private bool rescued;
         private bool complete;
+        private bool stoneSwapRequested;
+        internal bool FirstStoneSwapCompleted { get; private set; }
+        internal bool OtterRescued => rescued;
+        internal bool FerryCompleted { get; private set; }
+
+        internal bool WantsGameplayInteract(PrototypeMotor actor) =>
+            actor == players[0] && Near(actor, foxLever) ||
+            actor == players[1] && (InHoldRange(actor, riverReturnLever) || InHoldRange(actor, canopyLever)) ||
+            !rescued && rescueArea != null && Inside(rescueArea, actor);
         private float rescueHold, ferryAbsence;
         private bool ferryDeparted;
         private Animator otterAnimator;
@@ -169,7 +178,11 @@ namespace TwoTails.Level1
             if (Near(players[0], foxLever))
             {
                 foreach (var stone in stones)
-                    if (stone != null && stone.IsConfigured) stone.active = !stone.active;
+                    if (stone != null && stone.IsConfigured)
+                    {
+                        stone.active = !stone.active;
+                        stoneSwapRequested |= (stone.destination.position - stone.rest).sqrMagnitude > .0025f;
+                    }
                 return;
             }
             InteractWithBeaver(players[0]);
@@ -212,12 +225,14 @@ namespace TwoTails.Level1
             (actor.transform.position - lever.position).sqrMagnitude <= holdLeverRange * holdLeverRange;
         private void InteractWithBeaver(PrototypeMotor player)
         {
-            if (complete || beaver == null || !Near(player, beaver)) return;
+            if (complete || beaver == null || !Near(player, beaver) ||
+                player.GetComponent<PrototypeLocalInput>()?.Story != null) return;
             complete = true;
             Say("Otter is safe? Thank goodness!\nLet's go back to the Sanctuary together.", 5f);
         }
         private void Say(string message, float duration)
         {
+            if (foxInput != null && foxInput.Story != null) return;
             if (dialogue == null)
             {
                 var canvas = PrototypeTestMenu.CanvasRoot("Level 1 Dialogue");
@@ -261,6 +276,20 @@ namespace TwoTails.Level1
                 float low = Mathf.Min(stone.rest.y, stone.destination.position.y);
                 if (stone.mover.TryGetComponent<Collider>(out var collider))
                     collider.enabled = stone.mover.position.y > low + .2f;
+            }
+            if (stoneSwapRequested && !FirstStoneSwapCompleted)
+            {
+                bool settled = true;
+                bool changed = false;
+                foreach (var stone in stones)
+                {
+                    if (stone == null || !stone.IsConfigured) continue;
+                    changed |= stone.active != stone.activeAtStart &&
+                        (stone.destination.position - stone.rest).sqrMagnitude > .0025f;
+                    if ((stone.mover.position - (stone.active ? stone.destination.position : stone.rest)).sqrMagnitude > .0025f)
+                        settled = false;
+                }
+                FirstStoneSwapCompleted = settled && changed;
             }
             Step(riverLift);
             Step(canopyCar);
@@ -321,6 +350,7 @@ namespace TwoTails.Level1
                 return;
             }
             bool arrived = Vector3.Distance(ferry.mover.position, ferry.destination.position) < .05f;
+            if (arrived && bothAboard) FerryCompleted = true;
             if (!arrived)
             {
                 ferryAbsence = bothAboard ? 0f : ferryAbsence + Time.fixedDeltaTime;
