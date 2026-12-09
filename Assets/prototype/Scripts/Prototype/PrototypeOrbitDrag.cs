@@ -29,8 +29,7 @@ namespace TwoTails.Prototype
         private InputAction mousePress;
         private Vector2 rawMouseStart;
         private bool rawMouseDragged;
-        private static bool EditingText => EventSystem.current?.currentSelectedGameObject?
-            .GetComponent<UnityEngine.UI.InputField>()?.isFocused == true;
+        private static bool EditingText => PrototypeLocalInput.EditingText;
 
         public void Configure(PrototypeFollowCamera camera, System.Action<Vector2> onTap = null)
         {

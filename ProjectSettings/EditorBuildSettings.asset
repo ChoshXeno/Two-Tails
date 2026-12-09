@@ -5,13 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Final Scenes/MainMenu.unity
     guid: a71ba2e1657c7214888dc823952edda6
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Final Scenes/Level1_Final.unity
     guid: 9af6c22ccdbee394daf44142a302bd8e
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Final Scenes/Level1_Final_Online.unity
     guid: d052c2abfacb79b4faa098739f3fb75a
   - enabled: 0

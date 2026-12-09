@@ -1,5 +1,21 @@
 # Two Tails project status
 
+## Pause settings input fix
+
+The Editor log traced the repeated MissingReferenceException to camera and gameplay input reading a destroyed UI selection after leaving pause settings. The pause menu now clears selection before destroying a page, and both input paths share a Unity-aware focus check. C# source compilation passed. Next check is to drag Music Volume, return, and resume in Level1_Final Play Mode.
+
+## Main Menu scene routing
+
+The storybook routes Split Screen to Level1_Final and Online Play to Level1_Final_Online after Chapter One. Both destinations and MainMenu are now enabled in the global scene list. The Windows build profile starts with MainMenu and includes both destinations. Editor Play uses its open scene because no play-mode startup override was added. Scene names and list entries were checked on disk. Editor Play Mode verification is pending.
+
+## Menu audio and pause
+
+Implemented menu hover, confirmation, return, room peer join/leave, storybook image turns, final page turn, and the Chapter One loading cue using the supplied SFX. The existing Sound Settings asset routes these sounds through SFX and routes menu, intro, Level 1, and Sanctuary music through Music. The Level 2 track is assigned for future Level2_Final scenes. Splash audio is pending by request.
+
+Both formal Level 1 scenes now provide Esc/P and a mobile safe-area Pause button, with Resume, Sound Settings, and Exit confirmation. Pausing freezes scaled gameplay and gameplay audio. The Adventure host publishes the pause state to both peers, while the network clock continues on unscaled time. Confirming Exit returns to Main Menu and leaves the online room when applicable.
+
+Verified C# source compilation and all assigned audio GUIDs against their import metadata. Next step is a Unity Play Mode audio and pause pass, including both online roles and the mobile layout on a physical device.
+
 ## Level 1 gameplay audio
 
 Local split screen now mixes each positional gameplay cue using the nearer of the primary AudioListener and Monkey's position. Rivers, stream, and bridge can choose an emitter point near Monkey as well. A cue is mixed once to the shared speakers. The forest loop and online 3D listening keep their existing behavior. C# source compilation passed. Gameplay listening is pending a Play Mode audio pass.

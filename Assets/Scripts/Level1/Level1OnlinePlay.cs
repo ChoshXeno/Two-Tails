@@ -248,6 +248,11 @@ namespace TwoTails.Level1
                 wasConnected = connected;
                 Refresh();
             }
+            if (Time.timeScale == 0)
+            {
+                pressedInteract = pressedJump = false;
+                return;
+            }
             if (localSeat >= 0)
             {
                 var actor = actors[localSeat];
@@ -290,7 +295,7 @@ namespace TwoTails.Level1
         private void RequestSignalRpc(FixedString64Bytes id, RpcParams rpc = default)
         {
             int seat = session.SlotFor(rpc.Receive.SenderClientId);
-            if (signal == null || seat >= session.PlayerCount || seat >= actors.Length) return;
+            if (Time.timeScale == 0 || signal == null || seat >= session.PlayerCount || seat >= actors.Length) return;
             if (!signal.TryConfirm(actors[ActorForSeat(seat)], id.ToString())) return;
             signalPlayerCount = session.PlayerCount;
             signalState.Value = new SignalState { Target = id, End = signal.EndsAt };
@@ -331,7 +336,7 @@ namespace TwoTails.Level1
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         private void InputRpc(Vector2 axes, byte buttons, float yaw, int storyRevision, RpcParams rpc = default)
         {
-            if (session.SlotFor(rpc.Receive.SenderClientId) != 1 ||
+            if (Time.timeScale == 0 || session.SlotFor(rpc.Receive.SenderClientId) != 1 ||
                 !float.IsFinite(axes.x) || !float.IsFinite(axes.y) || !float.IsFinite(yaw)) return;
             GiveInput(1, axes, buttons, yaw, storyRevision);
         }

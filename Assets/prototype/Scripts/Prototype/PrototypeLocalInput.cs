@@ -26,8 +26,16 @@ namespace TwoTails.Prototype
         private bool externalInteract;
         private bool storyConsumedHold;
         internal TwoTails.Level1.Level1Story Story { get; set; }
-        private static bool EditingText => EventSystem.current?.currentSelectedGameObject?
-            .GetComponent<InputField>()?.isFocused == true;
+        internal static bool EditingText
+        {
+            get
+            {
+                var events = EventSystem.current;
+                if (events == null) return false;
+                var selected = events.currentSelectedGameObject;
+                return selected != null && selected.TryGetComponent<InputField>(out var field) && field.isFocused;
+            }
+        }
         public event System.Action InteractionPressed;
         public bool IsInteractHeld => !storyConsumedHold && !motor.StoryLocked &&
             (externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
@@ -100,7 +108,7 @@ namespace TwoTails.Prototype
 
         private void Update()
         {
-            if (!hasFocus || paused || motor.StoryLocked || motor.IsRecovering)
+            if (!hasFocus || paused || Time.timeScale == 0 || motor.StoryLocked || motor.IsRecovering)
                 return;
             if (EditingText)
             {
@@ -123,15 +131,15 @@ namespace TwoTails.Prototype
 
         private void OnAuxiliary(InputAction.CallbackContext context)
         {
-            if (hasFocus && !paused && !EditingText && !motor.IsOnRope && !motor.StoryLocked && !motor.IsRecovering)
+            if (hasFocus && !paused && Time.timeScale > 0 && !EditingText && !motor.IsOnRope && !motor.StoryLocked && !motor.IsRecovering)
                 GetComponent<AnimalMechanicsActor>()?.RequestBuild();
         }
 
-        private void OnJump(InputAction.CallbackContext context) { if(hasFocus && !paused && !EditingText && !motor.StoryLocked && !motor.IsRecovering) motor.RequestJump(); }
+        private void OnJump(InputAction.CallbackContext context) { if(hasFocus && !paused && Time.timeScale > 0 && !EditingText && !motor.StoryLocked && !motor.IsRecovering) motor.RequestJump(); }
 
         private void OnInteract(InputAction.CallbackContext context)
         {
-            if (!hasFocus || paused || EditingText || motor.IsRecovering)
+            if (!hasFocus || paused || Time.timeScale == 0 || EditingText || motor.IsRecovering)
                 return;
 
             if (motor.StoryLocked)

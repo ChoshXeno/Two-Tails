@@ -27,6 +27,7 @@ namespace TwoTails.Level1
         }
 
         [SerializeField] private AudioMixerGroup output;
+        [SerializeField] private TwoTails.Adventure.AdventureAudio adventureAudio;
         [Header("Ambience")]
         [SerializeField] private Cue forestLoop = new() { volume = .32f };
         [SerializeField] private Cue riverLoop = new() { volume = .48f, distance = 32f };
@@ -89,6 +90,8 @@ namespace TwoTails.Level1
 
         private void Start()
         {
+            if (adventureAudio != null)
+                gameObject.AddComponent<TwoTails.Adventure.AdventurePause>().Initialize(adventureAudio);
             traversal = GetComponent<Level1Traversal>();
             listeners = UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsInactive.Include);
             foreach (var root in gameObject.scene.GetRootGameObjects())
@@ -118,6 +121,7 @@ namespace TwoTails.Level1
 
         private void LateUpdate()
         {
+            if (Time.timeScale == 0) return;
             bool canPlay = online == null || online.AudioConnected;
             if (!canPlay)
             {

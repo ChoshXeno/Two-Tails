@@ -15,3 +15,14 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: c0ce40dfa70e15b49af230e830a14ceb, type: 2}
   music: {fileID: 5148623258671053912, guid: c0ce40dfa70e15b49af230e830a14ceb, type: 2}
   sfx: {fileID: -7196217823254446588, guid: c0ce40dfa70e15b49af230e830a14ceb, type: 2}
+  menuMusic: {fileID: 8300000, guid: 8fd015aeff58784df53e7eb3048507ba, type: 3}
+  levelOneMusic: {fileID: 8300000, guid: c54688712c7f87800af6fbcd26e31880, type: 3}
+  levelTwoMusic: {fileID: 8300000, guid: a3e8b53163d2294fa2be05cc9805477f, type: 3}
+  sanctuaryMusic: {fileID: 8300000, guid: 1dc584cacc7f068074493f744383586c, type: 3}
+  back: {fileID: 8300000, guid: 8c3430bfb592e504498651a2bb436c64, type: 3}
+  confirm: {fileID: 8300000, guid: 3339d8a437c474c4595ba8aa732b9ba4, type: 3}
+  hover: {fileID: 8300000, guid: ffe1a80aba0c4b5409bbfecbf5190194, type: 3}
+  lastPage: {fileID: 8300000, guid: 80b3dc7f4fb758e439007619fd5855ae, type: 3}
+  load: {fileID: 8300000, guid: 067115b89c3627a43b0cde7d2ad5be36, type: 3}
+  joined: {fileID: 8300000, guid: 16611fcccb1c254448bbf0a38058bd63, type: 3}
+  left: {fileID: 8300000, guid: 2bc0c026b39e146409b46d3282a36086, type: 3}

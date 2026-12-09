@@ -117,6 +117,6 @@ MonoBehaviour:
   chapterDuration: 3
   destinationScene: Level1_Final
   onlineDestinationScene: Level1_Final_Online
-  music: {fileID: 0}
-  pageTurn: {fileID: 0}
+  music: {fileID: 8300000, guid: 7d6487ef7c3aa15d877f4955ca28b84e, type: 3}
+  pageTurn: {fileID: 8300000, guid: fd4479690df0ccf42958a363621a1499, type: 3}
   chapterMusic: {fileID: 0}

@@ -27,7 +27,39 @@ namespace TwoTails.Adventure
         private double countdownAt, panelAt, nextInputAt;
         private bool loadIssued;
         private bool returnToMenu;
+        private bool intentionalExit;
         private bool usingScenePlayers;
+        private AdventureAudio audioSettings;
+        private AudioSource sceneMusic;
+        internal bool GameplayPaused { get; private set; }
+
+        internal void ConfigureAudio(AdventureAudio settings) => audioSettings = settings;
+
+        internal void RequestPause(bool paused)
+        {
+            if (CurrentStage != Stage.Gameplay) return;
+            if (Authority)
+            {
+                GameplayPaused = paused;
+                Publish();
+            }
+            else if (network.IsConnectedClient) SendInput(4, paused ? 1 : 0);
+        }
+
+        internal void ExitGameplay()
+        {
+            Progress = null;
+            if (HasOnlineSession)
+            {
+                intentionalExit = true;
+                returnToMenu = true;
+                if (Room.CanLeave) _ = Room.LeaveAsync();
+                else network.Shutdown();
+                return;
+            }
+            Destroy(gameObject);
+            SceneManager.LoadSceneAsync(menuScene);
+        }
         internal static bool ResumeOnlineMenu { get; set; }
 
         public static AdventureFlow Instance { get; private set; }
@@ -85,7 +117,7 @@ namespace TwoTails.Adventure
             if (returnToMenu && !network.IsListening && !network.ShutdownInProgress)
             {
                 returnToMenu = false;
-                ResumeOnlineMenu = true;
+                ResumeOnlineMenu = !intentionalExit;
                 Destroy(gameObject);
                 SceneManager.LoadSceneAsync(menuScene);
                 return;
@@ -137,6 +169,7 @@ namespace TwoTails.Adventure
 
         private void ResetLobby()
         {
+            GameplayPaused = false;
             CurrentStage = Stage.Lobby;
             ReadyMask = 0;
             Array.Fill(selectedAnimals, -1);
@@ -245,6 +278,22 @@ namespace TwoTails.Adventure
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            GameplayPaused = false;
+            if (sceneMusic != null) sceneMusic.Stop();
+            var track = scene.name switch
+            {
+                "Sanctuary" => audioSettings?.sanctuaryMusic,
+                "Level2_Final" or "Level2_Final_Online" => audioSettings?.levelTwoMusic,
+                _ => null
+            };
+            if (track != null)
+            {
+                if (sceneMusic == null) sceneMusic = gameObject.AddComponent<AudioSource>();
+                sceneMusic.outputAudioMixerGroup = audioSettings.Music;
+                sceneMusic.loop = true;
+                sceneMusic.clip = track;
+                sceneMusic.Play();
+            }
             if (Mode == AdventureMode.SplitScreen && CurrentStage == Stage.Loading && scene.name == DestinationScene)
                 EnterGameplay();
         }
@@ -276,13 +325,14 @@ namespace TwoTails.Adventure
             else if (kind == 1) AdvancePanel(value);
             else if (kind == 2) Publish();
             else if (kind == 3) SelectAnimalForSeat(seat, value);
+            else if (kind == 4 && value is 0 or 1) RequestPause(value == 1);
         }
 
         private void Publish()
         {
             revision++;
             if (Mode != AdventureMode.Online || !network.IsServer || messaging == null) return;
-            using var writer = new FastBufferWriter(53, Allocator.Temp);
+            using var writer = new FastBufferWriter(54, Allocator.Temp);
             writer.WriteValueSafe(revision);
             writer.WriteValueSafe((byte)CurrentStage);
             writer.WriteValueSafe(ReadyMask);
@@ -294,13 +344,14 @@ namespace TwoTails.Adventure
             writer.WriteValueSafe(countdownAt);
             writer.WriteValueSafe(selectedAnimals[0]);
             writer.WriteValueSafe(selectedAnimals[1]);
+            writer.WriteValueSafe(GameplayPaused);
             foreach (ulong id in network.ConnectedClientsIds)
                 if (id != NetworkManager.ServerClientId) messaging.SendNamedMessage(StateMessage, id, writer);
         }
 
         private void ReceiveState(ulong sender, FastBufferReader reader)
         {
-            if (network.IsServer || sender != NetworkManager.ServerClientId || !reader.TryBeginRead(53)) return;
+            if (network.IsServer || sender != NetworkManager.ServerClientId || !reader.TryBeginRead(54)) return;
             reader.ReadValueSafe(out int incoming);
             if (incoming <= revision) return;
             reader.ReadValueSafe(out byte stage);
@@ -313,6 +364,8 @@ namespace TwoTails.Adventure
             reader.ReadValueSafe(out countdownAt);
             reader.ReadValueSafe(out selectedAnimals[0]);
             reader.ReadValueSafe(out selectedAnimals[1]);
+            reader.ReadValueSafe(out bool paused);
+            GameplayPaused = paused;
             revision = incoming;
             ReadyMask = ready;
             PanelIndex = panel;

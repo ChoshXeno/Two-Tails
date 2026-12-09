@@ -8,6 +8,8 @@ namespace TwoTails.Adventure
     {
         [SerializeField] private AudioMixer mixer;
         [SerializeField] private AudioMixerGroup music, sfx;
+        public AudioClip menuMusic, levelOneMusic, levelTwoMusic, sanctuaryMusic;
+        public AudioClip back, confirm, hover, lastPage, load, joined, left;
         private static readonly string[] Parameters = { "MasterVolume", "MusicVolume", "SFXVolume" };
 
         public AudioMixerGroup Music => music;

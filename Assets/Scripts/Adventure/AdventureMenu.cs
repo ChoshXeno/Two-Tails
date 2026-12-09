@@ -46,6 +46,8 @@ namespace TwoTails.Adventure
         private AudioSource ambience;
         private int shownPanel = -1, shownDialogue = -1;
         private bool chapterShown;
+        private bool finalPagePlayed;
+        private int previousPeers = -1;
         private bool leavingRoom;
         private string roomEntryNotice;
         private string exitHint;
@@ -62,6 +64,8 @@ namespace TwoTails.Adventure
             music.loop = true;
             effects = gameObject.AddComponent<AudioSource>();
             effects.outputAudioMixerGroup = audioSettings.Sfx;
+            flow.ConfigureAudio(audioSettings);
+            PlayMenuMusic();
             inputs = Instantiate(localBindings);
             interact = new[] { inputs.FindActionMap("Gameplay", true).FindAction("Interact", true),
                 inputs.FindActionMap("DebugPlayer2", true).FindAction("Interact", true) };
@@ -108,19 +112,28 @@ namespace TwoTails.Adventure
             if (page == Page.LocalReady)
             {
                 for (int seat = 0; seat < 2; seat++)
-                    if (interact[seat].WasPressedThisFrame()) flow.ToggleReady(seat);
+                    if (interact[seat].WasPressedThisFrame()) { PlayEffect(audioSettings.confirm); flow.ToggleReady(seat); }
                 DrawReady();
             }
             if (page == Page.Room)
             {
                 if (flow.Room.IsConnected && !code.isFocused && interact[0].WasPressedThisFrame())
-                    flow.ToggleReady();
+                { PlayEffect(audioSettings.confirm); flow.ToggleReady(); }
+                int seat = flow.LocalSeat;
+                int peers = flow.Room.IsConnected && seat >= 0 ? flow.ConnectedMask & ~(1 << seat) : 0;
+                if (previousPeers >= 0 && peers != previousPeers)
+                {
+                    if ((peers & ~previousPeers) != 0) PlayEffect(audioSettings.joined);
+                    if ((previousPeers & ~peers) != 0) PlayEffect(audioSettings.left);
+                }
+                previousPeers = peers;
                 DrawRoom();
             }
         }
 
         private void Show(Page next)
         {
+            if (page == Page.Intro && next != Page.Intro) PlayMenuMusic();
             if (content != null)
             {
                 content.gameObject.SetActive(false);
@@ -250,6 +263,12 @@ namespace TwoTails.Adventure
         private void BuildSound()
         {
             Title("Sound Settings", "Adjust each audio channel");
+            BuildVolumeSliders(content, audioSettings);
+            ButtonAt(content, "Return", .10f, () => { PlayerPrefs.Save(); Show(Page.Settings); }, .55f, .10f);
+        }
+
+        internal static void BuildVolumeSliders(RectTransform content, AdventureAudio audioSettings)
+        {
             string[] labels = { "Master Volume", "Music Volume", "SFX Volume" };
             for (int i = 0; i < labels.Length; i++)
             {
@@ -281,7 +300,6 @@ namespace TwoTails.Adventure
                     value.text = $"{labels[channel]}   {v:0}%";
                 });
             }
-            ButtonAt(content, "Return", .10f, () => { PlayerPrefs.Save(); Show(Page.Settings); }, .55f, .10f);
         }
 
         private void PlayerCard(int seat, bool interactive)
@@ -308,7 +326,8 @@ namespace TwoTails.Adventure
                 var button = card.gameObject.AddComponent<Button>();
                 button.targetGraphic = background;
                 button.transition = Selectable.Transition.None;
-                button.onClick.AddListener(() => flow.SelectAnimal(seat));
+                button.onClick.AddListener(() => { PlayEffect(audioSettings.confirm); flow.SelectAnimal(seat); });
+                AddHover(button);
                 animalCards[seat] = button;
                 var outline = card.gameObject.AddComponent<Outline>();
                 outline.effectColor = Honey;
@@ -407,6 +426,7 @@ namespace TwoTails.Adventure
         {
             shownPanel = shownDialogue = -1;
             chapterShown = false;
+            finalPagePlayed = false;
             introBackdrop = Box(safe.parent, "Storybook paper", Vector2.zero, Vector2.one,
                 new Color32(249, 240, 222, 255));
             introBackdrop.SetSiblingIndex(safe.GetSiblingIndex());
@@ -486,6 +506,11 @@ namespace TwoTails.Adventure
 
             if (flow.CurrentStage != AdventureFlow.Stage.Intro)
             {
+                if (!finalPagePlayed)
+                {
+                    finalPagePlayed = true;
+                    PlayEffect(audioSettings.lastPage);
+                }
                 float fade = Mathf.Clamp01(age / data.finalFadeDuration);
                 curtain.color = new Color(0, 0, 0, fade);
                 if (fade >= 1 && !chapterShown)
@@ -493,6 +518,7 @@ namespace TwoTails.Adventure
                     chapterShown = true;
                     chapter.gameObject.SetActive(true);
                     ambience.Stop();
+                    PlayEffect(audioSettings.load);
                     if (data.chapterMusic != null) { music.clip = data.chapterMusic; music.Play(); }
                 }
                 return;
@@ -555,7 +581,18 @@ namespace TwoTails.Adventure
             if (paused) PlayerPrefs.Save();
         }
 
-        private static RectTransform Area(Transform parent, string name, Vector2 min, Vector2 max)
+        private void PlayMenuMusic()
+        {
+            music.clip = audioSettings.menuMusic;
+            if (music.clip != null) music.Play();
+        }
+
+        private void PlayEffect(AudioClip clip)
+        {
+            if (clip != null) effects.PlayOneShot(clip);
+        }
+
+        internal static RectTransform Area(Transform parent, string name, Vector2 min, Vector2 max)
         {
             var rect = PrototypeTestMenu.Rect(name, parent, min, Vector2.zero);
             rect.anchorMax = max;
@@ -584,7 +621,27 @@ namespace TwoTails.Adventure
             return label;
         }
 
-        private static Button ButtonAt(Transform parent, string title, float y, Action click,
+        private Button ButtonAt(Transform parent, string title, float y, Action click,
+            float width = .70f, float height = .13f, float x = .5f)
+        {
+            var button = StyledButton(parent, title, y, () =>
+            {
+                PlayEffect(title is "Return" or "Cancel" or "Leave Room" ? audioSettings.back : audioSettings.confirm);
+                click();
+            }, width, height, x);
+            AddHover(button);
+            return button;
+        }
+
+        private void AddHover(Button button)
+        {
+            var trigger = button.gameObject.AddComponent<EventTrigger>();
+            var hover = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+            hover.callback.AddListener(_ => { if (button.IsInteractable()) PlayEffect(audioSettings.hover); });
+            trigger.triggers.Add(hover);
+        }
+
+        internal static Button StyledButton(Transform parent, string title, float y, Action click,
             float width = .70f, float height = .13f, float x = .5f)
         {
             var rect = Box(parent, title, new Vector2(x - width * .5f, y - height * .5f),

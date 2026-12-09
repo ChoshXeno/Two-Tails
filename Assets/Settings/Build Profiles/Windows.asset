@@ -23,9 +23,6 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
-    m_path: Assets/Scenes/Final Scenes/Sanctuary.unity
-    m_guid: 0873aa5e12d908f49a7ed357eb6d2282
-  - m_enabled: 1
     m_path: Assets/Scenes/Final Scenes/MainMenu.unity
     m_guid: a71ba2e1657c7214888dc823952edda6
   - m_enabled: 1
@@ -34,6 +31,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/Final Scenes/Level1_Final.unity
     m_guid: 9af6c22ccdbee394daf44142a302bd8e
+  - m_enabled: 1
+    m_path: Assets/Scenes/Final Scenes/Sanctuary.unity
+    m_guid: 0873aa5e12d908f49a7ed357eb6d2282
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
