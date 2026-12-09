@@ -28,7 +28,8 @@ namespace TwoTails.Blockout
             .Select(root => root.GetComponent<BlockoutProfileBinding>()).Where(binding => binding != null)
             .Select(binding => binding.profile).FirstOrDefault(profile => profile != null);
 
-        internal static BlockoutMarker Create(Scene scene, MarkerType type, Vector3 position, GameObject existing = null)
+        internal static BlockoutMarker Create(Scene scene, MarkerType type, Vector3 position, GameObject existing = null,
+            Transform xrayTarget = null)
         {
             int group = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Create blockout marker");
@@ -74,13 +75,14 @@ namespace TwoTails.Blockout
                     }
                     Undo.SetTransformParent(go.transform, solids.transform, "Group geometry");
                 }
-                go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                go.transform.SetPositionAndRotation(xrayTarget != null ? xrayTarget.position : position, Quaternion.identity);
             }
 
             var profile = Profile(scene);
             var marker = Undo.AddComponent<BlockoutMarker>(go);
             Undo.RecordObject(marker, "Set blockout defaults");
             marker.markerType = type;
+            marker.xrayTarget = xrayTarget;
             marker.profile = profile;
             BlockoutVisuals.Defaults(type, out marker.color, out marker.opacity, out marker.shape, out marker.size);
             if (existing != null) marker.shape = MarkerShape.CustomMesh;
@@ -124,7 +126,12 @@ namespace TwoTails.Blockout
             if (GUILayout.Button("Create Marker"))
             {
                 Undo.IncrementCurrentGroup();
-                Selection.activeGameObject = Create(scene, type, Vector3.zero).gameObject;
+                var selected = Selection.activeTransform;
+                var xrayTarget = type == MarkerType.XRay && selected != null &&
+                    selected.gameObject.scene == scene &&
+                    selected.GetComponentsInChildren<MeshFilter>(true).Any(mesh => mesh.sharedMesh != null)
+                    ? selected : null;
+                Selection.activeGameObject = Create(scene, type, Vector3.zero, xrayTarget: xrayTarget).gameObject;
                 SceneView.RepaintAll();
             }
             if (GUILayout.Button("Register Selected Geometry"))

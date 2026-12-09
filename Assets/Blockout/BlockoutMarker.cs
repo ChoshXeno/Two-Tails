@@ -7,7 +7,8 @@ namespace TwoTails.Blockout
     {
         Geometry, RouteCheckpoint, Spawn, Respawn, PuzzleZone, PuzzlePlaceholder,
         VegetationZone, VegetationExclusion, Boundary, WaterZone, LightZone, DarkZone,
-        VfxZone, CameraClearance, ClimbableSurface, DeathZone, EventTrigger, Collectible
+        VfxZone, CameraClearance, ClimbableSurface, DeathZone, EventTrigger, Collectible,
+        [InspectorName("X-Ray")] XRay
     }
 
     public enum MarkerShape { Box, Sphere, Cylinder, Plane, Arrow, Flag, Capsule, CustomMesh }
@@ -23,7 +24,7 @@ namespace TwoTails.Blockout
         public string sceneId;
         public int sequenceNumber;
         public MarkerType numberedType;
-        public string DisplayName => $"{markerType} {sequenceNumber}";
+        public string DisplayName => $"{(markerType == MarkerType.XRay ? "X-Ray" : markerType.ToString())} {sequenceNumber}";
         public string QualifiedId => $"{sceneId}/{markerType}/{sequenceNumber}";
         public GeometryKind geometryType = GeometryKind.Custom;
         public GeometrySurface surfaceType;
@@ -38,6 +39,7 @@ namespace TwoTails.Blockout
         public string[] nextMarkerIds = System.Array.Empty<string>();
         public string assetCategory;
         public Object replacementReference;
+        public Transform xrayTarget;
         [Range(0, 1)] public float vegetationDensity = .5f;
         public string boundaryType;
         public string puzzleId;

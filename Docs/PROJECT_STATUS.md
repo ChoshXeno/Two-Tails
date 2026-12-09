@@ -1,5 +1,43 @@
 # Two Tails project status
 
+## Otter Pond and X-Ray blockout marker
+
+Water meshes using the Stylized Spline River shader preserve their authored materials during night-vision setup, including the standalone OtterPond surface. Before the fix, Play Mode showed the pond using a generic night-vision material. A fresh local Play Mode run confirmed that the pond retained its original blue material with both cameras active. The online scene shares this runtime path and was not separately replayed.
+
+The Blockout Toolkit now offers X-Ray as an editor-only, collider-free marker with an optional scene-object reference. Unity verified marker creation and target assignment in a temporary preview scene. The marker adds no gameplay rendering.
+
+## Materials after scaled prefab imports
+
+Remapped 18 affected FBX models from their untextured embedded defaults to the original textured materials stored with each model. Read/Write remains enabled for camera occlusion. Unity verified the material remaps, the affected Giant Pine, Weeping Willow and wooden barrier instances in the local scene, and zero untextured fallback assignments from those models in the online scene.
+
+## Scaled prefab camera occlusion
+
+Audited all 29 saved prefabs and rendered model instances in both Level 1 scenes with an extent of at least 8 m or a scale of at least 10×. The resulting 40 distinct model imports and all 15 generated mesh assets in `!SavedPrefab` are readable. Existing and future instances of those assets share that setting. New imported models need **Read/Write Enabled** for visual mesh checks.
+
+Readable meshes now confirm a visual triangle hit even when a rough solid collider is present, and the ray test uses a scale-relative tolerance. Unity verified all audited model imports and synthetic geometry at 1×, 10×, 100×, 2500×, and mirrored 2500× with non-uniform scaling. Rays through a gap or ending before the triangle stayed clear. No scene transforms or authored collider shapes were changed in this pass.
+
+## False Giant Tree camera fades
+
+Colliderless meshes now require a triangle intersection on the visible camera-to-animal segment before they fade. Enabled Read/Write on the shared BigTree model so the camera can test its geometry. The existing collider path and per-view fade remain in place.
+
+Unity compiled successfully. A Play Mode probe reconstructed both reported-area sightlines and rejected four overlapping BigTree bounds that missed the geometry while retaining one actual obstruction. No build was made.
+
+## Giant Pine collision
+
+Replaced the two full-tree MeshColliders in each Level 1 scene with fitted lower and upper trunk capsules. The branch canopy can be crossed without the full-tree collision hull. The Giant Pine dialogue volume remains an enabled trigger. Saved both scene changes and backed up the pre-edit scene files and the open scene's unsaved state.
+
+Unity Edit Mode raycasts verified that both local trees block rays through the trunk and leave the former branch-side path clear. The online scene was saved with the same collider refit. A gameplay replay at the reported position remains untested.
+
+## Player camera occlusion transparency
+
+Blockers now ease between full and half opacity over 0.22 seconds per view. Occluding solid colliders can fade instead of forcing the orbit camera inward. The sightline must intersect the actual collider on a pine with a trunk collider. Colliderless cutout foliage is excluded from the bounds-only fallback. `Occluder Fade Time` and `Occluder Opacity` live on Prototype Follow Camera.
+
+Unity compiled successfully. Isolated Level1_Final Play Mode checks observed intermediate opacity values, 50% opacity for a collider wall, restoration to full opacity, independent views, an opaque pine-style near miss, and ordinary camera collision at full opacity. The screenshot location was not replayed.
+
+The shared Prototype Follow Camera draws blocking mesh renderers at half opacity for the camera whose view of its animal is obstructed, then restores their materials. The effect preserves the night-vision shader and camera collision behavior. `Occluder Opacity` is adjustable on each camera. The effect covers scene mesh renderers using the night or compatible URP material, including meshes without colliders. Terrain-painted foliage uses Unity's terrain rendering path.
+
+Unity compiled successfully. Level1_Final Play Mode used temporary blockers to verify half opacity in each affected split-screen render, full opacity in the other viewport, material restoration after each render, and recovery when blockers moved away. No player build was made for this change.
+
 ## Opening storybook and chapter title
 
 The opening uses the original 11 illustrations in numerical order, the supplied English narration, and four dialogue entries on the last illustration. It uses a shared fullscreen view in split screen and a host-authoritative page, dialogue, revision, and clock in online play. The chapter title leads directly to Level 1. The original assets and Level 1 scene and gameplay logic were preserved.

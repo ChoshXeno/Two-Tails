@@ -21,7 +21,7 @@ namespace TwoTails.Blockout
             PuzzleZone or PuzzlePlaceholder => "Puzzles",
             VegetationZone or VegetationExclusion => "Vegetation",
             CameraClearance or ClimbableSurface or DeathZone => "Clearance and Hazards",
-            EventTrigger or Collectible => "Events",
+            EventTrigger or Collectible or XRay => "Events",
             _ => "Environment"
         };
 
@@ -67,9 +67,10 @@ namespace TwoTails.Blockout
                 CameraClearance => (Color.white, 0f, MarkerShape.Box),
                 ClimbableSurface => (new Color(.65f,1,0), .65f, MarkerShape.Plane),
                 EventTrigger => (new Color(1,.35f,.7f), .25f, MarkerShape.Box),
+                XRay => (new Color(1,.76f,.27f), 0f, MarkerShape.Sphere),
                 _ => (new Color(1,.72f,.1f), 1f, MarkerShape.Sphere)
             };
-            size = type == RouteCheckpoint || type == Collectible ? Vector3.one * .4f :
+            size = type == RouteCheckpoint || type == Collectible || type == XRay ? Vector3.one * .4f :
                 BlockoutMarker.IsSolid(type) ? Vector3.one : shape == MarkerShape.Plane ?
                 new Vector3(3, 2, .05f) : BlockoutMarker.IsRoute(type) ? Vector3.one : new Vector3(4, 2, 4);
         }
@@ -213,6 +214,7 @@ namespace TwoTails.Blockout
             if (type == VegetationZone) Field("vegetationDensity");
             if (type == VegetationExclusion) EditorGUILayout.HelpBox("This volume excludes decorative vegetation.", MessageType.Info);
             if (type == Boundary) Field("boundaryType");
+            if (type == XRay) Field("xrayTarget");
             if (BlockoutMarker.IsEnvironment(type)) Field("localEnvironmentOverride");
             Field("size");
             Field("customVisual");

@@ -112,7 +112,8 @@ namespace TwoTails.Prototype
    var materials=renderer.sharedMaterials;
    for(int i=0;i<materials.Length;i++)
    {
-    var source=materials[i];if(source==null||(source.shader==nightShader||source.shader==transparentShader))continue;
+    var source=materials[i];if(source==null||source.shader==nightShader||source.shader==transparentShader||
+     (source.shader!=null&&source.shader.name=="Two Tails/Stylized Spline River"))continue;
     if(!copies.TryGetValue(source,out var clone))
     {
      bool transparent=text||(source.HasProperty("_Surface")&&source.GetFloat("_Surface")>0);

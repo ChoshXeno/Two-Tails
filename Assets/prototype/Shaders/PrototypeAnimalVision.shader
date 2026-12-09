@@ -7,6 +7,10 @@ Shader "Two Tails/Prototype Animal Vision"
   _AlphaClip("Alpha Clip",Float)=0
   _Cutoff("Cutoff",Float)=0.5
   _Cull("Cull",Float)=2
+  [HideInInspector] _CameraOcclusionOpacity("Camera Occlusion Opacity",Float)=1
+  [HideInInspector] _SrcBlend("Source Blend",Float)=1
+  [HideInInspector] _DstBlend("Destination Blend",Float)=0
+  [HideInInspector] _ZWrite("Depth Write",Float)=1
   [HideInInspector] _UsePalette("Use RGB Palette Masks",Float)=0
   [HideInInspector] _Primary_Color("Primary Color",Color)=(1,0,0,1)
   [HideInInspector] _Secondary_Color("Secondary Color",Color)=(0,1,0,1)
@@ -19,6 +23,8 @@ Shader "Two Tails/Prototype Animal Vision"
   {
    Tags { "LightMode"="UniversalForwardOnly" }
    Cull [_Cull]
+   Blend [_SrcBlend] [_DstBlend]
+   ZWrite [_ZWrite]
    HLSLPROGRAM
    #pragma vertex Vert
    #pragma fragment Frag
@@ -35,6 +41,7 @@ Shader "Two Tails/Prototype Animal Vision"
    half _AlphaClip;
    half _Cutoff;
    half _UsePalette;
+   half _CameraOcclusionOpacity;
    half4 _Primary_Color;
    half4 _Secondary_Color;
    half4 _Tertiary_Color;
@@ -79,6 +86,7 @@ Shader "Two Tails/Prototype Animal Vision"
      lit.rgb=lit.rgb*max(visibility,lightReveal)+fill;
     }
     else lit.rgb=AnimalFinish(lit.rgb,visibility,localLight);
+    lit.a=_CameraOcclusionOpacity;
     return lit;
    }
    ENDHLSL

@@ -2157,6 +2157,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -3489,6 +3490,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -4150,6 +4152,8 @@ MonoBehaviour:
   obstructionRadius: 0.2
   obstructionPadding: 0.08
   recoveryTime: 0.22
+  occluderOpacity: 0.5
+  occluderFadeTime: 0.22
 --- !u!114 &89785725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4301,6 +4305,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -5571,6 +5576,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -7453,6 +7459,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -7931,6 +7938,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -9147,6 +9155,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -9305,6 +9314,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -12405,6 +12415,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E03
@@ -12736,6 +12747,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -13209,8 +13221,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8.425725, y: 2, z: 9.08108}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 6.439741, y: 2, z: 11.192553}
+  m_Center: {x: 3.4827802, y: 0, z: -1.0557324}
 --- !u!1001 &242683107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13385,8 +13397,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1155169460352603234, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
   m_PrefabInstance: {fileID: 1364328159}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &246150820
-MeshCollider:
+--- !u!136 &246150823
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13403,10 +13415,34 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5461320835613783329, guid: f82eb676d6c084740aa8f4f9de761aec, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.0006999998
+  m_Height: 0.010999997
+  m_Direction: 2
+  m_Center: {x: 0.000032000735, y: -0.00000974102, z: -0.0014291785}
+--- !u!136 &246150824
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246150816}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.00095999974
+  m_Height: 0.0045999987
+  m_Direction: 2
+  m_Center: {x: 0.000032000735, y: -0.000009740448, z: -0.007629178}
 --- !u!1001 &246964557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13914,6 +13950,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -18564,6 +18601,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -19021,6 +19059,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -20341,6 +20380,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -21727,6 +21767,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -21935,6 +21976,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -22577,6 +22619,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -23093,6 +23136,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -23249,6 +23293,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -23653,6 +23698,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -24396,6 +24442,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -25240,6 +25287,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E07
@@ -25398,6 +25446,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -27090,7 +27139,7 @@ Transform:
   m_GameObject: {fileID: 524104083}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.392, y: 2.5, z: -152.204}
+  m_LocalPosition: {x: -4.68, y: 7.59, z: -2.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -29172,6 +29221,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E03
@@ -29840,6 +29890,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -31241,6 +31292,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -33004,7 +33056,7 @@ Transform:
   m_GameObject: {fileID: 651918719}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 7.37, y: 14.94, z: -1.41}
+  m_LocalPosition: {x: 6.72, y: 14.94, z: -0.68}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33575,6 +33627,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -34506,6 +34559,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -35346,6 +35400,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -38482,6 +38537,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -38956,6 +39012,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -39876,6 +39933,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -41530,6 +41588,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -44357,6 +44416,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -46116,6 +46176,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -47970,6 +48031,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -48633,6 +48695,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -49765,6 +49828,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E07
@@ -52320,6 +52384,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -52548,6 +52613,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -53646,6 +53712,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -53724,6 +53791,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E08
@@ -55622,8 +55690,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5, y: 3, z: 5}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 17.551888, y: 3, z: 7.3602448}
+  m_Center: {x: -2.3169212, y: 0, z: 1.1801224}
 --- !u!4 &1098344031
 Transform:
   m_ObjectHideFlags: 0
@@ -56145,6 +56213,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -60007,6 +60076,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E07
@@ -61463,6 +61533,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -62905,6 +62976,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -64284,6 +64356,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E04
@@ -65311,6 +65384,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E09
@@ -65584,6 +65658,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E05
@@ -66262,6 +66337,8 @@ MonoBehaviour:
   obstructionRadius: 0.2
   obstructionPadding: 0.08
   recoveryTime: 0.22
+  occluderOpacity: 0.5
+  occluderFadeTime: 0.22
 --- !u!81 &1310377135
 AudioListener:
   m_ObjectHideFlags: 0
@@ -69028,7 +69105,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1966995706371772120, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 246150820}
+      addedObject: {fileID: 246150824}
+    - targetCorrespondingSourceObject: {fileID: 1966995706371772120, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 246150823}
   m_SourcePrefab: {fileID: 100100000, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
 --- !u!114 &1368038508
 MonoBehaviour:
@@ -70290,6 +70370,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -74005,6 +74086,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E05
@@ -74711,7 +74793,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutProfileBinding
   profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
   sceneId: Level1
-  highWater: 1801000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000001b00000000000000i
+  highWater: 1901000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000001b00000000000000i
 --- !u!4 &1435799328
 Transform:
   m_ObjectHideFlags: 0
@@ -75232,6 +75314,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E05
@@ -79212,6 +79295,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -81904,6 +81988,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -82208,35 +82293,35 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.597036
+      value: -12.652217
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 12.266001
+      value: 12.390001
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 129.17258
+      value: 129.21892
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.54144174
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: -0.54144174
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.4547976
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0.4547976
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -82244,7 +82329,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 80.059
       objectReference: {fileID: 0}
     - target: {fileID: 8794474005717649460, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
       propertyPath: m_Name
@@ -83076,9 +83161,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648689328}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.00000004371139, z: -0, w: 1}
-  m_LocalPosition: {x: -29.9, y: 24.12, z: 46.5}
-  m_LocalScale: {x: 0.8, y: 1, z: 0.8}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1416401427}
@@ -85710,6 +85795,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E05
@@ -88118,6 +88204,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -89562,6 +89649,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -90059,6 +90147,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -92044,6 +92133,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -92524,6 +92614,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: L1-E05
@@ -93599,6 +93690,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -94820,6 +94912,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -95427,8 +95520,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1155169460352603234, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
   m_PrefabInstance: {fileID: 1849652754079869579}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1888630262
-MeshCollider:
+--- !u!136 &1888630265
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -95445,10 +95538,34 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 5461320835613783329, guid: f82eb676d6c084740aa8f4f9de761aec, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.0006999998
+  m_Height: 0.010999997
+  m_Direction: 2
+  m_Center: {x: 0.000032000735, y: -0.000009742545, z: -0.0014291793}
+--- !u!136 &1888630266
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888630258}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.00095999974
+  m_Height: 0.0045999987
+  m_Direction: 2
+  m_Center: {x: 0.000032000735, y: -0.000009741973, z: -0.007629179}
 --- !u!1001 &1891149485
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95602,6 +95719,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -96217,6 +96335,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -96522,6 +96641,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -98376,9 +98496,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1937754047}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.00000004371139, z: -0, w: 1}
-  m_LocalPosition: {x: -29.9, y: 24.11, z: 46.5}
-  m_LocalScale: {x: 0.8, y: 1, z: 0.8}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1377890762}
@@ -102191,6 +102311,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -104342,7 +104463,7 @@ Transform:
   m_GameObject: {fileID: 2053277680}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 7.8, y: 14.73, z: 5.2}
+  m_LocalPosition: {x: 1.44, y: 14.73, z: -0.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -106031,6 +106152,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -106676,6 +106798,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -107140,6 +107263,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -107646,6 +107770,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -108061,6 +108186,7 @@ MonoBehaviour:
   nextMarkerIds: []
   assetCategory: 
   replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
   vegetationDensity: 0.5
   boundaryType: 
   puzzleId: 
@@ -109208,7 +109334,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1966995706371772120, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1888630262}
+      addedObject: {fileID: 1888630266}
+    - targetCorrespondingSourceObject: {fileID: 1966995706371772120, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1888630265}
   m_SourcePrefab: {fileID: 100100000, guid: bc4e3a13a6683d248ad20ba800c0cdc2, type: 3}
 --- !u!1001 &3044472709622845003
 PrefabInstance:

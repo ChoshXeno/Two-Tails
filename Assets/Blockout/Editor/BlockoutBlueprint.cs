@@ -42,6 +42,7 @@ namespace TwoTails.Blockout
             public float vegetationDensity;
             public string playerRole, boundaryType, puzzleId, puzzleStartId, puzzleTargetId, puzzleResetId, assetCategory;
             public string replacementReference, replacementAssetPath, replacementAssetGuid, environmentOverride;
+            public string xrayTargetPath;
             public int routeOrder;
             public string[] nextMarkerIds;
             public MeshInfo[] meshes;
@@ -128,6 +129,7 @@ namespace TwoTails.Blockout
                 assetCategory = marker.assetCategory, replacementReference = marker.replacementReference != null ? marker.replacementReference.name : "",
                 replacementAssetPath = replacementPath, replacementAssetGuid = AssetDatabase.AssetPathToGUID(replacementPath),
                 environmentOverride = marker.localEnvironmentOverride,
+                xrayTargetPath = marker.markerType == MarkerType.XRay ? PathOf(marker.xrayTarget) : "",
                 meshes = marker.GetComponentsInChildren<MeshFilter>(true)
                     .Where(filter => filter.sharedMesh != null && filter.GetComponentInParent<BlockoutMarker>(true) == marker)
                     .Select(CaptureMesh).ToArray()
@@ -200,6 +202,9 @@ namespace TwoTails.Blockout
                 if (!BlockoutMarker.IsSolid(marker.markerType) &&
                     (!marker.CompareTag("EditorOnly") || marker.GetComponentsInChildren<Collider>(true).Length != 0))
                     yield return "Error: Non-solid marker must be EditorOnly and collider-free: " + label;
+                if (marker.markerType == MarkerType.XRay && marker.xrayTarget != null &&
+                    marker.xrayTarget.gameObject.scene != scene)
+                    yield return "Error: X-Ray target must be in this scene: " + label;
                 if (BlockoutMarker.IsPuzzle(marker.markerType))
                 {
                     if (string.IsNullOrWhiteSpace(marker.designNotes)) yield return "Warning: Missing puzzle notes on " + label;
