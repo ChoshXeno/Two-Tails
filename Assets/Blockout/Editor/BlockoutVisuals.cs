@@ -182,9 +182,10 @@ namespace TwoTails.Blockout
             var typeField = serializedObject.FindProperty("markerType");
             var oldType = (MarkerType)typeField.enumValueIndex;
             var newType = (MarkerType)EditorGUILayout.EnumPopup("Marker Type", oldType);
-            if (BlockoutMarker.IsSolid(oldType) == BlockoutMarker.IsSolid(newType))
-                typeField.enumValueIndex = (int)newType;
-            else EditorGUILayout.HelpBox("Create a separate marker to switch between geometry and non-solid annotations.", MessageType.Warning);
+            // Marker type is authoring metadata. It must remain editable even when
+            // an existing scene mesh was registered as Geometry and is later
+            // reclassified as an annotation such as X-Ray.
+            typeField.enumValueIndex = (int)newType;
             Field("designNotes");
             var type = (MarkerType)serializedObject.FindProperty("markerType").enumValueIndex;
             if (BlockoutMarker.IsSolid(type))

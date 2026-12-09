@@ -1,5 +1,9 @@
 # Two Tails project status
 
+## X-Ray blockout marker registration
+
+The Blockout Toolkit's **Register Selected Geometry** action now uses the selected Marker type instead of always creating a Geometry marker. The Blockout Marker Inspector also permits changing an existing marker between Geometry and non-solid annotation types such as X-Ray. This editor-only fix is implemented in `Assets/Blockout/Editor/BlockoutWindow.cs` and `Assets/Blockout/Editor/BlockoutVisuals.cs`. Unity Editor compilation could not be rechecked in this session because the discovered Editor was unreachable; a fresh reload should be used to confirm the Inspector behavior.
+
 ## Otter Pond and X-Ray blockout marker
 
 Water meshes using the Stylized Spline River shader preserve their authored materials during night-vision setup, including the standalone OtterPond surface. Before the fix, Play Mode showed the pond using a generic night-vision material. A fresh local Play Mode run confirmed that the pond retained its original blue material with both cameras active. The online scene shares this runtime path and was not separately replayed.

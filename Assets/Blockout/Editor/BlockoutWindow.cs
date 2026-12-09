@@ -143,11 +143,15 @@ namespace TwoTails.Blockout
                 {
                     if (selected.scene != scene || selected.GetComponent<BlockoutMarker>() != null ||
                         !selected.GetComponentsInChildren<MeshFilter>(true).Any(mesh => mesh.sharedMesh != null)) continue;
-                    Create(scene, MarkerType.Geometry, Vector3.zero, selected);
+                    // Register using the marker type chosen above. Previously this was
+                    // hard-coded to Geometry, so selecting X-Ray still created a
+                    // Geometry marker and the Inspector appeared to be stuck.
+                    Create(scene, type, Vector3.zero, selected,
+                        type == MarkerType.XRay ? selected.transform : null);
                     count++;
                 }
                 Undo.CollapseUndoOperations(group);
-                report = $"Registered {count} geometry object(s) in the active scene.";
+                report = $"Registered {count} {type} object(s) in the active scene.";
                 SceneView.RepaintAll();
             }
 

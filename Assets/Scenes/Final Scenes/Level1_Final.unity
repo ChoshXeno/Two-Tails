@@ -708,12 +708,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5514129879276577408, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_06 (1)
+      value: X-Ray 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5514129879276577408, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 983427280}
   m_SourcePrefab: {fileID: 100100000, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
 --- !u!1 &9126949
 GameObject:
@@ -1056,7 +1059,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_04 (7)
+      value: X-Ray 9
       objectReference: {fileID: 0}
     - target: {fileID: 2432962793492408293, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_LocalScale.x
@@ -1113,7 +1116,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 370436203}
   m_SourcePrefab: {fileID: 100100000, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
 --- !u!1 &13516896
 GameObject:
@@ -7292,8 +7298,9 @@ GameObject:
   - component: {fileID: 134325324}
   - component: {fileID: 134325323}
   - component: {fileID: 134325322}
+  - component: {fileID: 134325325}
   m_Layer: 0
-  m_Name: Group B Stone 2
+  m_Name: X-Ray 27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7308,7 +7315,7 @@ Transform:
   m_GameObject: {fileID: 134325320}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.01189, y: 3.19, z: -73.43932}
+  m_LocalPosition: {x: -35.01189, y: 3.7, z: -73.43932}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7393,6 +7400,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 134325320}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &134325325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134325320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: b71f368baf1e470db17641fee0083447
+  sceneId: Level1
+  sequenceNumber: 27
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 134325321}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &134813845
 GameObject:
   m_ObjectHideFlags: 0
@@ -8419,8 +8469,9 @@ GameObject:
   - component: {fileID: 159622228}
   - component: {fileID: 159622227}
   - component: {fileID: 159622226}
+  - component: {fileID: 159622229}
   m_Layer: 0
-  m_Name: Group B Crossover 15
+  m_Name: X-Ray 23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8435,7 +8486,7 @@ Transform:
   m_GameObject: {fileID: 159622224}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.1, y: 3.19, z: -70.54}
+  m_LocalPosition: {x: -14.1, y: 3.7, z: -70.54}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8520,6 +8571,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159622224}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &159622229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159622224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 9cb88759c61843d096105c0ec4283645
+  sceneId: Level1
+  sequenceNumber: 23
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 159622225}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &159918389
 GameObject:
   m_ObjectHideFlags: 0
@@ -12080,7 +12174,7 @@ Transform:
   m_GameObject: {fileID: 202614971}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.8835, y: 3.19, z: -64.485016}
+  m_LocalPosition: {x: -35.8835, y: 3.7, z: -64.485016}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13530,7 +13624,7 @@ Transform:
   m_GameObject: {fileID: 250407401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.63035, y: 3.19, z: -67.708565}
+  m_LocalPosition: {x: -20.63035, y: 3.7, z: -67.708565}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13554,8 +13648,9 @@ GameObject:
   - component: {fileID: 256166304}
   - component: {fileID: 256166303}
   - component: {fileID: 256166302}
+  - component: {fileID: 256166306}
   m_Layer: 0
-  m_Name: Weight 2 Crate 1
+  m_Name: X-Ray 42 (Weight 2 Crate 1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13682,6 +13777,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256166300}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &256166306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256166300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: c1c2ff5ae7df40389e0dafade473291d
+  sceneId: Level1
+  sequenceNumber: 42
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 256166301}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &256595947
 GameObject:
   m_ObjectHideFlags: 0
@@ -17759,12 +17897,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_09 (11)
+      value: X-Ray 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 840434717}
   m_SourcePrefab: {fileID: 100100000, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
 --- !u!1 &355444313
 GameObject:
@@ -17964,8 +18105,9 @@ GameObject:
   - component: {fileID: 360259982}
   - component: {fileID: 360259984}
   - component: {fileID: 360259983}
+  - component: {fileID: 360259985}
   m_Layer: 0
-  m_Name: Left-route Vine
+  m_Name: X-Ray 40
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18051,6 +18193,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &360259985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360259981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 376dff71c4904e4aa961a67325d3287b
+  sceneId: Level1
+  sequenceNumber: 40
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 360259982}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &362348057 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 453977451212438917, guid: 742c22f566010df4aa62e6e16f99a3dd, type: 3}
@@ -18357,6 +18542,54 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
   m_PrefabInstance: {fileID: 581747210}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &370436199 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+  m_PrefabInstance: {fileID: 13161562}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &370436203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370436199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: b7bd8e7062d64cc19d061f41659c8a73
+  sceneId: Level1
+  sequenceNumber: 9
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!43 &373195438
 Mesh:
   m_ObjectHideFlags: 0
@@ -19358,6 +19591,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2867666076394792830, guid: 6b03fd5ce97ca2449b3b9a92cfce1ec5, type: 3}
   m_PrefabInstance: {fileID: 1453323181}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &384376036 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
+  m_PrefabInstance: {fileID: 9137290866679720732}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &387308385
 GameObject:
   m_ObjectHideFlags: 0
@@ -19723,8 +19961,9 @@ GameObject:
   - component: {fileID: 394063842}
   - component: {fileID: 394063841}
   - component: {fileID: 394063840}
+  - component: {fileID: 394063843}
   m_Layer: 0
-  m_Name: Group B Stone 16
+  m_Name: X-Ray 37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19739,7 +19978,7 @@ Transform:
   m_GameObject: {fileID: 394063838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.12, y: 3.19, z: -78.49}
+  m_LocalPosition: {x: -12.12, y: 3.7, z: -78.49}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19824,6 +20063,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 394063838}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &394063843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 394063838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 7846a047571e4c0983c31a40dc1ba39b
+  sceneId: Level1
+  sequenceNumber: 37
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 394063839}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &398108578
 GameObject:
   m_ObjectHideFlags: 0
@@ -20535,12 +20817,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_09 (13)
+      value: X-Ray 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1930514130}
   m_SourcePrefab: {fileID: 100100000, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
 --- !u!1 &418494085
 GameObject:
@@ -21192,8 +21477,9 @@ GameObject:
   - component: {fileID: 443285580}
   - component: {fileID: 443285579}
   - component: {fileID: 443285578}
+  - component: {fileID: 443285581}
   m_Layer: 0
-  m_Name: Group B Stone 17
+  m_Name: X-Ray 38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21208,7 +21494,7 @@ Transform:
   m_GameObject: {fileID: 443285576}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.72, y: 3.19, z: -90.35}
+  m_LocalPosition: {x: -12.72, y: 3.7, z: -90.35}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21293,6 +21579,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443285576}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &443285581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443285576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 5b4c02e0767a4900ae185cb781a6264a
+  sceneId: Level1
+  sequenceNumber: 38
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 443285577}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &444924842
 GameObject:
   m_ObjectHideFlags: 0
@@ -23446,7 +23775,7 @@ Transform:
   m_GameObject: {fileID: 484220960}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.039022, y: 3.19, z: -74.51384}
+  m_LocalPosition: {x: -28.039022, y: 3.7, z: -74.51384}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23994,12 +24323,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_09 (10)
+      value: X-Ray 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722877255}
   m_SourcePrefab: {fileID: 100100000, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
 --- !u!1001 &494298610
 PrefabInstance:
@@ -24071,7 +24403,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 8c9c99ebdf53d4d4982e937dffb49cb3, type: 2}
     - target: {fileID: 919132149155446097, guid: fab98deedae11914e9e0c18e818ef4ca, type: 3}
       propertyPath: m_Name
-      value: Woodplank
+      value: X-Ray 44 (Woodplank)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24089,6 +24421,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab98deedae11914e9e0c18e818ef4ca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 494298615}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab98deedae11914e9e0c18e818ef4ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 494298619}
   m_SourcePrefab: {fileID: 100100000, guid: fab98deedae11914e9e0c18e818ef4ca, type: 3}
 --- !u!1 &494298611 stripped
 GameObject:
@@ -24301,6 +24636,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fab98deedae11914e9e0c18e818ef4ca, type: 3}
   m_PrefabInstance: {fileID: 494298610}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &494298619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494298611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: f54d7e468d7a41cbbe5b818e52920aac
+  sceneId: Level1
+  sequenceNumber: 44
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 494298616}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &494492011
 GameObject:
   m_ObjectHideFlags: 0
@@ -25213,7 +25591,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -26333,6 +26711,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4764330081587859871, guid: f03ce4f97fbfadd45be2c5edd2f3aed6, type: 3}
   m_PrefabInstance: {fileID: 505321344}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &506466006 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
+  m_PrefabInstance: {fileID: 684310262}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &506466009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506466006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 2e678128170e42909b3c417ae5609a0f
+  sceneId: Level1
+  sequenceNumber: 12
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &507123516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26988,6 +27414,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 437663423}
   m_SourcePrefab: {fileID: 100100000, guid: 118e107ef89299e4e96e9210088e00b8, type: 3}
+--- !u!1 &513133920 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5514129879276577408, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
+  m_PrefabInstance: {fileID: 9053562}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &513558349
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29560,7 +29991,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_Name
-      value: Fitted WoodDeck
+      value: X-Ray 49
       objectReference: {fileID: 0}
     - target: {fileID: 5196011936422122473, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_LocalScale.x
@@ -29621,6 +30052,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       insertIndex: -1
       addedObject: {fileID: 581747214}
+    - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 581747217}
   m_SourcePrefab: {fileID: 100100000, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
 --- !u!4 &581747211 stripped
 Transform:
@@ -29648,6 +30082,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.019972738, y: 0.018710531, z: 0.0036736117}
   m_Center: {x: 0.00000055972487, y: 0.0000014500696, z: -0.0000002450543}
+--- !u!114 &581747217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370223644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 656635ea8fbb4c80aecda2cc585d40fb
+  sceneId: Level1
+  sequenceNumber: 49
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 581747211}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &582030366
 GameObject:
   m_ObjectHideFlags: 0
@@ -30879,8 +31356,9 @@ GameObject:
   - component: {fileID: 600368714}
   - component: {fileID: 600368715}
   - component: {fileID: 600368716}
+  - component: {fileID: 600368717}
   m_Layer: 0
-  m_Name: East Branch Vine (1)
+  m_Name: X-Ray 41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30966,6 +31444,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &600368717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600368713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d6ade65331904bd7bdd0e404f232329a
+  sceneId: Level1
+  sequenceNumber: 41
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 600368714}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &601269319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31662,7 +32183,7 @@ Transform:
   m_GameObject: {fileID: 612652015}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -33.08, y: 3.19, z: -69.66}
+  m_LocalPosition: {x: -33.08, y: 3.7, z: -69.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31838,7 +32359,7 @@ Transform:
   m_GameObject: {fileID: 619218555}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -29, y: 3.19, z: -86.1}
+  m_LocalPosition: {x: -29, y: 3.7, z: -86.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32992,7 +33513,7 @@ Transform:
   m_GameObject: {fileID: 647473682}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.97, y: 3.19, z: -83.58}
+  m_LocalPosition: {x: -16.97, y: 3.7, z: -83.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33189,8 +33710,9 @@ GameObject:
   - component: {fileID: 654730058}
   - component: {fileID: 654730057}
   - component: {fileID: 654730056}
+  - component: {fileID: 654730059}
   m_Layer: 0
-  m_Name: Group B Stone 13
+  m_Name: X-Ray 35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33205,7 +33727,7 @@ Transform:
   m_GameObject: {fileID: 654730054}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -43.06, y: 3.19, z: -79}
+  m_LocalPosition: {x: -43.06, y: 3.7, z: -79}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33290,6 +33812,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 654730054}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &654730059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654730054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 7d61a37c82a04bbc8da8df2adce8a536
+  sceneId: Level1
+  sequenceNumber: 35
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 654730055}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &655283539
 GameObject:
   m_ObjectHideFlags: 0
@@ -33381,6 +33946,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 655283539}
   m_Mesh: {fileID: 4300000, guid: e1dbfad252df56f47b2f22bdae3dddae, type: 2}
+--- !u!1 &661545571 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2586713759252572031, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
+  m_PrefabInstance: {fileID: 1542105041}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &669109896
 GameObject:
   m_ObjectHideFlags: 0
@@ -34213,12 +34783,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
       propertyPath: m_Name
-      value: Meshy_AI_Wooden_Barrier_20260609_texture (1)
+      value: X-Ray 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 506466009}
   m_SourcePrefab: {fileID: 100100000, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
 --- !u!1 &687283035
 GameObject:
@@ -40531,7 +41104,6 @@ Transform:
   - {fileID: 2023883010}
   - {fileID: 2088051769}
   - {fileID: 210188394}
-  - {fileID: 1276713311}
   - {fileID: 394063839}
   - {fileID: 678578254}
   - {fileID: 443285577}
@@ -43935,6 +44507,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6484165189401687574, guid: f061e5f0db32c6e4f9e5541eed29da83, type: 3}
   m_PrefabInstance: {fileID: 836727095}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &840434713 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+  m_PrefabInstance: {fileID: 353232398}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &840434717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840434713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: c9c3052a96294292a6eef3e3b66d84f3
+  sceneId: Level1
+  sequenceNumber: 7
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &843689591
 GameObject:
   m_ObjectHideFlags: 0
@@ -44149,8 +44769,9 @@ GameObject:
   - component: {fileID: 845950432}
   - component: {fileID: 845950431}
   - component: {fileID: 845950430}
+  - component: {fileID: 845950433}
   m_Layer: 0
-  m_Name: Group B Crossover 10
+  m_Name: X-Ray 19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44165,7 +44786,7 @@ Transform:
   m_GameObject: {fileID: 845950428}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.91, y: 3.19, z: -81.34}
+  m_LocalPosition: {x: -20.91, y: 3.7, z: -81.34}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -44250,6 +44871,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 845950428}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &845950433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845950428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 2b7bbcc1fae942a1891a75028832f150
+  sceneId: Level1
+  sequenceNumber: 19
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 845950429}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &847522135
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45615,7 +46279,7 @@ Transform:
   m_GameObject: {fileID: 879827797}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -24.552588, y: 3.19, z: -76.66287}
+  m_LocalPosition: {x: -24.552588, y: 3.7, z: -76.66287}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -47184,6 +47848,7 @@ GameObject:
   - component: {fileID: 914929312}
   - component: {fileID: 914929314}
   - component: {fileID: 914929313}
+  - component: {fileID: 914929315}
   m_Layer: 0
   m_Name: Shaped Hillside Tunnel
   m_TagString: Untagged
@@ -47263,6 +47928,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914929311}
+  m_Mesh: {fileID: 4300000, guid: 56f2a5de0c2f66c4697afc2b14a16768, type: 2}
+--- !u!64 &914929315
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914929311}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 56f2a5de0c2f66c4697afc2b14a16768, type: 2}
 --- !u!1001 &917401502
 PrefabInstance:
@@ -48425,7 +49112,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -49668,7 +50355,7 @@ Transform:
   m_GameObject: {fileID: 965890463}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -23.14, y: 3.19, z: -93.44}
+  m_LocalPosition: {x: -23.14, y: 3.7, z: -93.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50572,8 +51259,9 @@ GameObject:
   - component: {fileID: 977514922}
   - component: {fileID: 977514921}
   - component: {fileID: 977514920}
+  - component: {fileID: 977514923}
   m_Layer: 0
-  m_Name: Group A Stone 16
+  m_Name: X-Ray 24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50673,6 +51361,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977514918}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &977514923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977514918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 913c922fb9ab4a5dad0d2e2e13aea8c5
+  sceneId: Level1
+  sequenceNumber: 24
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 977514919}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &979162639
 GameObject:
   m_ObjectHideFlags: 0
@@ -50828,7 +51559,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -50880,6 +51611,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2795996539215933563, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
   m_PrefabInstance: {fileID: 9053562}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &983427280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513133920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 86cd70875e5543288acddabf674af5af
+  sceneId: Level1
+  sequenceNumber: 10
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &984338044 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7346818648503330275, guid: 0b7c39db641be5044ab85ba9f56a629a, type: 3}
@@ -50897,8 +51671,9 @@ GameObject:
   - component: {fileID: 987641698}
   - component: {fileID: 987641697}
   - component: {fileID: 987641696}
+  - component: {fileID: 987641699}
   m_Layer: 0
-  m_Name: Group B Stone 7
+  m_Name: X-Ray 32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50913,7 +51688,7 @@ Transform:
   m_GameObject: {fileID: 987641694}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -40.39, y: 3.19, z: -73.33}
+  m_LocalPosition: {x: -40.39, y: 3.7, z: -73.33}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -50998,6 +51773,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 987641694}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &987641699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987641694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: a9d184f44b1b4f04a6556b6f1ed75178
+  sceneId: Level1
+  sequenceNumber: 32
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 987641695}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &990358036
 GameObject:
   m_ObjectHideFlags: 0
@@ -51645,8 +52463,9 @@ GameObject:
   - component: {fileID: 1002180668}
   - component: {fileID: 1002180667}
   - component: {fileID: 1002180666}
+  - component: {fileID: 1002180669}
   m_Layer: 0
-  m_Name: Group B Stone 10
+  m_Name: X-Ray 33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51661,7 +52480,7 @@ Transform:
   m_GameObject: {fileID: 1002180664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.83, y: 3.19, z: -81.02}
+  m_LocalPosition: {x: -28.83, y: 3.7, z: -81.02}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -51746,6 +52565,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1002180664}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1002180669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002180664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 44a0aab2d5e0446ca3d7e0a5b0f4e617
+  sceneId: Level1
+  sequenceNumber: 33
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1002180665}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1002903884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53895,8 +54757,9 @@ GameObject:
   - component: {fileID: 1068793001}
   - component: {fileID: 1068793000}
   - component: {fileID: 1068792999}
+  - component: {fileID: 1068793002}
   m_Layer: 0
-  m_Name: Group A Stone 3
+  m_Name: X-Ray 15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53996,6 +54859,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068792997}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1068793002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068792997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 90f8d38d4047491daad7f5c5dd041995
+  sceneId: Level1
+  sequenceNumber: 15
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1068792998}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1069461911
 GameObject:
   m_ObjectHideFlags: 0
@@ -54743,8 +55649,9 @@ GameObject:
   - component: {fileID: 1085174170}
   - component: {fileID: 1085174169}
   - component: {fileID: 1085174168}
+  - component: {fileID: 1085174171}
   m_Layer: 0
-  m_Name: Group A Stone 1
+  m_Name: X-Ray 13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -54844,6 +55751,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1085174166}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1085174171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085174166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: bfd289528c824b79948d0581c50c6a7e
+  sceneId: Level1
+  sequenceNumber: 13
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1085174167}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1089396740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55965,8 +56915,9 @@ GameObject:
   - component: {fileID: 1109892001}
   - component: {fileID: 1109892000}
   - component: {fileID: 1109891999}
+  - component: {fileID: 1109892002}
   m_Layer: 0
-  m_Name: Group B Stone 5
+  m_Name: X-Ray 30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55981,7 +56932,7 @@ Transform:
   m_GameObject: {fileID: 1109891997}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -32.397064, y: 3.19, z: -63.052322}
+  m_LocalPosition: {x: -32.397064, y: 3.7, z: -63.052322}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -56066,6 +57017,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1109891997}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1109892002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109891997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 6d1d5b77a67847d1bba57a2573fd0956
+  sceneId: Level1
+  sequenceNumber: 30
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1109891998}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1110760727
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57469,7 +58463,7 @@ MonoBehaviour:
     symbol: 0
     activeAtStart: 0
   - mover: {fileID: 0}
-    destination: {fileID: 1276713311}
+    destination: {fileID: 0}
     speed: 1.5
     acceleration: 1.6
     releaseDelay: 0
@@ -58507,8 +59501,9 @@ GameObject:
   - component: {fileID: 1153880758}
   - component: {fileID: 1153880757}
   - component: {fileID: 1153880756}
+  - component: {fileID: 1153880759}
   m_Layer: 0
-  m_Name: Group A Stone 9
+  m_Name: X-Ray 18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58608,6 +59603,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1153880754}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1153880759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153880754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 469f6d722e8d456d8664d2a81a7145d0
+  sceneId: Level1
+  sequenceNumber: 18
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1153880755}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1154874808
 GameObject:
   m_ObjectHideFlags: 0
@@ -60623,6 +61661,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1189699344}
   m_Mesh: {fileID: 4300000, guid: b3bd47d544bbf0f408a86c3477d95079, type: 2}
+--- !u!1 &1190351143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1418860561918544383, guid: 21440718d3f07344e841a649af5745d8, type: 3}
+  m_PrefabInstance: {fileID: 1229859769}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1190351147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1190351143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d2e733f3802941f1b576f6ef90ad29c1
+  sceneId: Level1
+  sequenceNumber: 3
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 37097413}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1190660838
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60803,8 +61889,9 @@ GameObject:
   - component: {fileID: 1193337866}
   - component: {fileID: 1193337865}
   - component: {fileID: 1193337864}
+  - component: {fileID: 1193337867}
   m_Layer: 0
-  m_Name: Group A Stone 14
+  m_Name: X-Ray 22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60904,6 +61991,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1193337862}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1193337867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193337862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d172a26174f04a519cf78510bcf2ea58
+  sceneId: Level1
+  sequenceNumber: 22
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1193337863}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1194865181
 GameObject:
   m_ObjectHideFlags: 0
@@ -61071,8 +62201,9 @@ GameObject:
   - component: {fileID: 1198973233}
   - component: {fileID: 1198973232}
   - component: {fileID: 1198973231}
+  - component: {fileID: 1198973234}
   m_Layer: 0
-  m_Name: Group B Stone 12
+  m_Name: X-Ray 34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61087,7 +62218,7 @@ Transform:
   m_GameObject: {fileID: 1198973229}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.23, y: 3.19, z: -71.7}
+  m_LocalPosition: {x: -21.23, y: 3.7, z: -71.7}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -61172,6 +62303,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198973229}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1198973234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198973229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 3b8e2585ff6d409b9a66cc832c426079
+  sceneId: Level1
+  sequenceNumber: 34
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1198973230}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1201423041
 GameObject:
   m_ObjectHideFlags: 0
@@ -62601,7 +63775,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1418860561918544383, guid: 21440718d3f07344e841a649af5745d8, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_08 (5)
+      value: X-Ray 3
       objectReference: {fileID: 0}
     - target: {fileID: 6746069374164437266, guid: 21440718d3f07344e841a649af5745d8, type: 3}
       propertyPath: m_LocalScale.x
@@ -62662,7 +63836,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1418860561918544383, guid: 21440718d3f07344e841a649af5745d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1190351147}
   m_SourcePrefab: {fileID: 100100000, guid: 21440718d3f07344e841a649af5745d8, type: 3}
 --- !u!1001 &1230197233
 PrefabInstance:
@@ -63767,7 +64944,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -64076,6 +65253,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4764330081587859871, guid: f03ce4f97fbfadd45be2c5edd2f3aed6, type: 3}
   m_PrefabInstance: {fileID: 1262963498}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1264835663 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7408561102011789137, guid: 664950201819ec6499046979f0192380, type: 3}
+  m_PrefabInstance: {fileID: 1662101307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1264835666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264835663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 559256ae4e6d44a28cf56ebc4569ef2b
+  sceneId: Level1
+  sequenceNumber: 47
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 322617028}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1265494074
 GameObject:
   m_ObjectHideFlags: 0
@@ -65009,37 +66234,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1273526815}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1276713310
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1276713311}
-  m_Layer: 0
-  m_Name: Group B Stone 15 Alternate
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1276713311
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1276713310}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.105034, y: 4.680785, z: -62.69415}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 803366216}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1276737912
 GameObject:
   m_ObjectHideFlags: 0
@@ -65488,8 +66682,9 @@ GameObject:
   - component: {fileID: 1288924655}
   - component: {fileID: 1288924654}
   - component: {fileID: 1288924653}
+  - component: {fileID: 1288924656}
   m_Layer: 0
-  m_Name: Group A Stone 12
+  m_Name: X-Ray 21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65589,6 +66784,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1288924651}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1288924656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288924651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: e05ce2cd388f4c51a06365cf8bf86c02
+  sceneId: Level1
+  sequenceNumber: 21
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1288924652}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &1288985012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1458940168546055097, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
@@ -65760,8 +66998,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1290641636}
   - component: {fileID: 1290641635}
+  - component: {fileID: 1290641637}
   m_Layer: 0
-  m_Name: Climbable Wall
+  m_Name: X-Ray 45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65803,6 +67042,49 @@ Transform:
   - {fileID: 716008857}
   m_Father: {fileID: 1400270610}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &1290641637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1290641634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 95edf6b3cd39488997fbaa7156a37472
+  sceneId: Level1
+  sequenceNumber: 45
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1290641636}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1292875466
 GameObject:
   m_ObjectHideFlags: 0
@@ -66758,6 +68040,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8162755838055109262, guid: c8cbb1d0b0c25614b8b64383cacff83b, type: 3}
   m_PrefabInstance: {fileID: 1315287281}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1315691135 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+  m_PrefabInstance: {fileID: 2142167932}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1315691139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315691135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: f3fb8bcf605f475cb0fe35159c47142d
+  sceneId: Level1
+  sequenceNumber: 46
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 95303204}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1318471609
 GameObject:
   m_ObjectHideFlags: 0
@@ -67520,8 +68850,9 @@ GameObject:
   - component: {fileID: 1334668462}
   - component: {fileID: 1334668461}
   - component: {fileID: 1334668460}
+  - component: {fileID: 1334668463}
   m_Layer: 0
-  m_Name: Group A Stone 8
+  m_Name: X-Ray 17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67621,6 +68952,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1334668458}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1334668463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334668458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 466a272c1030497daa2922b3695144b0
+  sceneId: Level1
+  sequenceNumber: 17
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1334668459}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1336633575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68103,8 +69477,9 @@ GameObject:
   - component: {fileID: 1345188770}
   - component: {fileID: 1345188769}
   - component: {fileID: 1345188768}
+  - component: {fileID: 1345188771}
   m_Layer: 0
-  m_Name: Group B Stone 18
+  m_Name: X-Ray 39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68119,7 +69494,7 @@ Transform:
   m_GameObject: {fileID: 1345188766}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.02, y: 3.19, z: -94.96}
+  m_LocalPosition: {x: -17.02, y: 3.7, z: -94.96}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -68204,6 +69579,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1345188766}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1345188771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345188766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 4040db6fe9d24811ab3c8d9e1da025ac
+  sceneId: Level1
+  sequenceNumber: 39
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1345188767}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1348153053
 GameObject:
   m_ObjectHideFlags: 0
@@ -70015,8 +71433,9 @@ GameObject:
   - component: {fileID: 1382959923}
   - component: {fileID: 1382959924}
   - component: {fileID: 1382959925}
+  - component: {fileID: 1382959926}
   m_Layer: 0
-  m_Name: Vine 4
+  m_Name: X-Ray 53 (vine 4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -70102,6 +71521,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &1382959926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382959922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: fe1af0ad4f804254b39217a3a8bcb2f2
+  sceneId: Level1
+  sequenceNumber: 53
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1382959923}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1384176483
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -73921,8 +75383,9 @@ GameObject:
   - component: {fileID: 1423508501}
   - component: {fileID: 1423508500}
   - component: {fileID: 1423508499}
+  - component: {fileID: 1423508502}
   m_Layer: 0
-  m_Name: Group B Stone 4
+  m_Name: X-Ray 29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73937,7 +75400,7 @@ Transform:
   m_GameObject: {fileID: 1423508497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.99, y: 3.19, z: -69.48}
+  m_LocalPosition: {x: -28.99, y: 3.7, z: -69.48}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -74022,6 +75485,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1423508497}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1423508502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423508497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 0663767048a9483f9d69f9cb2d5cb365
+  sceneId: Level1
+  sequenceNumber: 29
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1423508498}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1424966530
 GameObject:
   m_ObjectHideFlags: 0
@@ -74793,7 +76299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutProfileBinding
   profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
   sceneId: Level1
-  highWater: 1901000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000001b00000000000000i
+  highWater: 2301000010000000100000001000000020000000630000001800000000000000000000002f0000000000000000000000000000000000000011000000220000001b0000000000000036000000i
 --- !u!4 &1435799328
 Transform:
   m_ObjectHideFlags: 0
@@ -75485,8 +76991,9 @@ GameObject:
   - component: {fileID: 1456831319}
   - component: {fileID: 1456831318}
   - component: {fileID: 1456831317}
+  - component: {fileID: 1456831320}
   m_Layer: 0
-  m_Name: Group B Stone 6
+  m_Name: X-Ray 31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75501,7 +77008,7 @@ Transform:
   m_GameObject: {fileID: 1456831315}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -29.78224, y: 3.19, z: -61.619633}
+  m_LocalPosition: {x: -29.78224, y: 3.7, z: -61.619633}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -75586,6 +77093,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1456831315}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1456831320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456831315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 265cdd52b3e045ad818e6557eb4de9ef
+  sceneId: Level1
+  sequenceNumber: 31
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1456831316}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1457102631
 GameObject:
   m_ObjectHideFlags: 0
@@ -76169,7 +77719,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_Name
-      value: Fitted WoodDeck
+      value: X-Ray 54
       objectReference: {fileID: 0}
     - target: {fileID: 5196011936422122473, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_LocalScale.x
@@ -76230,6 +77780,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1475770583}
+    - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1475770586}
   m_SourcePrefab: {fileID: 100100000, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
 --- !u!4 &1475770580 stripped
 Transform:
@@ -76257,6 +77810,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.019972738, y: 0.01871053, z: 0.0036736117}
   m_Center: {x: 0.00000055972487, y: 0.0000014649706, z: -0.0000002450543}
+--- !u!114 &1475770586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910155196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 7cc0b4909f7e4a1fb87c5a0d2f03d086
+  sceneId: Level1
+  sequenceNumber: 54
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1475770580}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1477468136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76951,6 +78547,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2022053647068728890, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
   m_PrefabInstance: {fileID: 1542105041}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1487507175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661545571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: addac963a22341de9b91b104a8107e5d
+  sceneId: Level1
+  sequenceNumber: 8
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1489330834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77418,6 +79057,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1497050544}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1499576646 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+  m_PrefabInstance: {fileID: 1528295311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1510698517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77487,8 +79131,9 @@ GameObject:
   - component: {fileID: 1510851284}
   - component: {fileID: 1510851283}
   - component: {fileID: 1510851282}
+  - component: {fileID: 1510851285}
   m_Layer: 0
-  m_Name: Group B Stone 1
+  m_Name: X-Ray 26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77503,7 +79148,7 @@ Transform:
   m_GameObject: {fileID: 1510851280}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.48, y: 3.19, z: -83.67}
+  m_LocalPosition: {x: -39.48, y: 3.7, z: -83.67}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -77588,6 +79233,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1510851280}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1510851285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510851280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: cc23300585f34b9d8640a81869877ed7
+  sceneId: Level1
+  sequenceNumber: 26
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1510851281}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1511987141
 GameObject:
   m_ObjectHideFlags: 0
@@ -77691,12 +79379,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_09 (8)
+      value: X-Ray 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2017200132}
   m_SourcePrefab: {fileID: 100100000, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
 --- !u!1 &1513617105
 GameObject:
@@ -77912,7 +79603,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -78608,7 +80299,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_04 (6)
+      value: X-Ray 4
       objectReference: {fileID: 0}
     - target: {fileID: 2432962793492408293, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_LocalScale.x
@@ -78665,7 +80356,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1802346802}
   m_SourcePrefab: {fileID: 100100000, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
 --- !u!1 &1532514084
 GameObject:
@@ -78826,12 +80520,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2586713759252572031, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_05 (2)
+      value: X-Ray 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2586713759252572031, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1487507175}
   m_SourcePrefab: {fileID: 100100000, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
 --- !u!1 &1543400500
 GameObject:
@@ -79223,7 +80920,7 @@ Transform:
   m_GameObject: {fileID: 1550020587}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.653849, y: 3.19, z: -93.85514}
+  m_LocalPosition: {x: -30.653849, y: 3.7, z: -93.85514}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81640,7 +83337,7 @@ Transform:
   m_GameObject: {fileID: 1615439656}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.039022, y: 3.19, z: -64.843185}
+  m_LocalPosition: {x: -28.039022, y: 3.7, z: -64.843185}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -83301,8 +84998,9 @@ GameObject:
   - component: {fileID: 1649792334}
   - component: {fileID: 1649792333}
   - component: {fileID: 1649792332}
+  - component: {fileID: 1649792335}
   m_Layer: 0
-  m_Name: Group B Stone 3
+  m_Name: X-Ray 28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83317,7 +85015,7 @@ Transform:
   m_GameObject: {fileID: 1649792330}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.8835, y: 3.19, z: -68.78308}
+  m_LocalPosition: {x: -35.8835, y: 3.7, z: -68.78308}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -83402,6 +85100,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1649792330}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1649792335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649792330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d35186b096c1409c985e36e857a7dfb2
+  sceneId: Level1
+  sequenceNumber: 28
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1649792331}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1653475228
 GameObject:
   m_ObjectHideFlags: 0
@@ -83650,7 +85391,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7408561102011789137, guid: 664950201819ec6499046979f0192380, type: 3}
       propertyPath: m_Name
-      value: stair
+      value: X-Ray 47
       objectReference: {fileID: 0}
     - target: {fileID: 7898099599762535915, guid: 664950201819ec6499046979f0192380, type: 3}
       propertyPath: m_LocalScale.x
@@ -83717,7 +85458,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7898099599762535915, guid: 664950201819ec6499046979f0192380, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1523719938}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7408561102011789137, guid: 664950201819ec6499046979f0192380, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1264835666}
   m_SourcePrefab: {fileID: 100100000, guid: 664950201819ec6499046979f0192380, type: 3}
 --- !u!1001 &1662951262
 PrefabInstance:
@@ -84658,8 +86402,9 @@ GameObject:
   - component: {fileID: 1680275820}
   - component: {fileID: 1680275819}
   - component: {fileID: 1680275818}
+  - component: {fileID: 1680275821}
   m_Layer: 0
-  m_Name: Group A Stone 4
+  m_Name: X-Ray 16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84759,6 +86504,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1680275816}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1680275821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1680275816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: fc613d329ae941769b773704c165a72a
+  sceneId: Level1
+  sequenceNumber: 16
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1680275817}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!114 &1681076087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86233,6 +88021,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 27484231899158783, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
   m_PrefabInstance: {fileID: 1722551459}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1722877251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+  m_PrefabInstance: {fileID: 493298721}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1722877255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722877251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 7531aaf1619145d38fee2e4dc32199ae
+  sceneId: Level1
+  sequenceNumber: 6
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1723346831
 GameObject:
   m_ObjectHideFlags: 0
@@ -86484,6 +88320,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1403174391283791198, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
   m_PrefabInstance: {fileID: 9137290866679720732}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1727999042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384376036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 3285ed9804d040b082bfb20e1216ae79
+  sceneId: Level1
+  sequenceNumber: 11
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &1729398463
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88747,7 +90626,7 @@ Transform:
   m_GameObject: {fileID: 1757494483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.70811, y: 3.19, z: -64.843185}
+  m_LocalPosition: {x: -16.70811, y: 3.7, z: -64.843185}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -91294,6 +93173,49 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2432962793492408293, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
   m_PrefabInstance: {fileID: 1528295311}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1802346802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499576646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 9380fe8e098f40108f8f156b7475696a
+  sceneId: Level1
+  sequenceNumber: 4
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1802346798}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &1803571087 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5839712203200864040, guid: 389abdfd26469e64da4d72de3bcd31a4, type: 3}
@@ -92449,8 +94371,9 @@ GameObject:
   - component: {fileID: 1835525739}
   - component: {fileID: 1835525738}
   - component: {fileID: 1835525737}
+  - component: {fileID: 1835525740}
   m_Layer: 0
-  m_Name: Group A Stone 17
+  m_Name: X-Ray 25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92550,6 +94473,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1835525735}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1835525740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835525735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 6091d6c3c33e46498f6beb5d3b10ab15
+  sceneId: Level1
+  sequenceNumber: 25
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1835525736}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1841041638
 GameObject:
   m_ObjectHideFlags: 0
@@ -93382,8 +95348,9 @@ GameObject:
   - component: {fileID: 1863269887}
   - component: {fileID: 1863269886}
   - component: {fileID: 1863269885}
+  - component: {fileID: 1863269889}
   m_Layer: 0
-  m_Name: Weight 2 Crate 2
+  m_Name: X-Ray 43 (Weight 2 Crate 2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -93510,6 +95477,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863269883}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1863269889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863269883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: ec6869bb290c4b2e96c7a3ae6cf7bade
+  sceneId: Level1
+  sequenceNumber: 43
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1863269884}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1864987244
 GameObject:
   m_ObjectHideFlags: 0
@@ -98181,6 +100191,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 27b9d678e7a284c4ea4681bf35a8e19a, type: 3}
   m_PrefabInstance: {fileID: 805095586}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1930514126 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+  m_PrefabInstance: {fileID: 416352213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1930514130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1930514126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: f894fcada66246d7a22a7335552d7f29
+  sceneId: Level1
+  sequenceNumber: 5
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1932734215
 GameObject:
   m_ObjectHideFlags: 0
@@ -99290,8 +101348,9 @@ GameObject:
   - component: {fileID: 1950384357}
   - component: {fileID: 1950384356}
   - component: {fileID: 1950384355}
+  - component: {fileID: 1950384358}
   m_Layer: 0
-  m_Name: Group A Stone 11
+  m_Name: X-Ray 20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99391,6 +101450,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1950384353}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1950384358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950384353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: aa54331c649446a093d3bac38963fba2
+  sceneId: Level1
+  sequenceNumber: 20
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 1950384354}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &1950663166
 GameObject:
   m_ObjectHideFlags: 0
@@ -101940,8 +104042,9 @@ GameObject:
   - component: {fileID: 2002175547}
   - component: {fileID: 2002175546}
   - component: {fileID: 2002175545}
+  - component: {fileID: 2002175548}
   m_Layer: 0
-  m_Name: Group A Stone 2
+  m_Name: X-Ray 14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102041,6 +104144,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002175543}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2002175548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002175543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 79a245e1fd80409383742dba8871b1f6
+  sceneId: Level1
+  sequenceNumber: 14
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2002175544}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!4 &2002733175 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8056542487826966525, guid: c65625e040ac42e46ba4222b69c41558, type: 3}
@@ -102535,7 +104681,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_Name
-      value: Fitted WoodDeck
+      value: X-Ray 48
       objectReference: {fileID: 0}
     - target: {fileID: 5196011936422122473, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       propertyPath: m_LocalScale.x
@@ -102596,6 +104742,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2013674518}
+    - targetCorrespondingSourceObject: {fileID: 4850414178006010195, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2013674521}
   m_SourcePrefab: {fileID: 100100000, guid: 27edeb62a687f0f43ab948e656fdbb78, type: 3}
 --- !u!4 &2013674515 stripped
 Transform:
@@ -102623,6 +104772,49 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.019972738, y: 0.018710531, z: 0.0036736117}
   m_Center: {x: 0.00000055972487, y: 0.0000014649708, z: -0.0000002450543}
+--- !u!114 &2013674521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956343165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 494b8614cd1a459aabe5415767bd3248
+  sceneId: Level1
+  sequenceNumber: 48
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2013674515}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &2014166632
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103009,6 +105201,54 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2017200128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+  m_PrefabInstance: {fileID: 1513478389}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2017200132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017200128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 5f174c93b89d494d8470dec7c493a55e
+  sceneId: Level1
+  sequenceNumber: 2
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 0}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  opacity: 1
+  shape: 7
+  size: {x: 1, y: 1, z: 1}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &2017794984
 GameObject:
   m_ObjectHideFlags: 0
@@ -104311,8 +106551,9 @@ GameObject:
   - component: {fileID: 2050102660}
   - component: {fileID: 2050102661}
   - component: {fileID: 2050102662}
+  - component: {fileID: 2050102663}
   m_Layer: 0
-  m_Name: Vine 3
+  m_Name: X-Ray 52 (vine 3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104398,6 +106639,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &2050102663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050102659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 0b7d2af8876841769f385f9a34328022
+  sceneId: Level1
+  sequenceNumber: 52
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2050102660}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &2053243848
 GameObject:
   m_ObjectHideFlags: 0
@@ -104652,8 +106936,9 @@ GameObject:
   - component: {fileID: 2060360174}
   - component: {fileID: 2060360176}
   - component: {fileID: 2060360175}
+  - component: {fileID: 2060360177}
   m_Layer: 0
-  m_Name: Vine 1
+  m_Name: X-Ray 50 (vine 1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104739,6 +107024,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &2060360177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060360173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 782c184cefad41ff9c0e4893d47d90c4
+  sceneId: Level1
+  sequenceNumber: 50
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2060360174}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &2061121893
 GameObject:
   m_ObjectHideFlags: 0
@@ -105924,8 +108252,9 @@ GameObject:
   - component: {fileID: 2088051772}
   - component: {fileID: 2088051771}
   - component: {fileID: 2088051770}
+  - component: {fileID: 2088051773}
   m_Layer: 0
-  m_Name: Group B Stone 14
+  m_Name: X-Ray 36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105940,7 +108269,7 @@ Transform:
   m_GameObject: {fileID: 2088051768}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.937763, y: 3.19, z: -63.76867}
+  m_LocalPosition: {x: -21.937763, y: 3.7, z: -63.76867}
   m_LocalScale: {x: 2, y: 0.45, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -106025,6 +108354,49 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2088051768}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2088051773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088051768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: 822734809beb4accbb0dd31a33801ccc
+  sceneId: Level1
+  sequenceNumber: 36
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2088051769}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1001 &2088853926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107002,8 +109374,9 @@ GameObject:
   - component: {fileID: 2106322474}
   - component: {fileID: 2106322475}
   - component: {fileID: 2106322476}
+  - component: {fileID: 2106322477}
   m_Layer: 0
-  m_Name: Vine 2
+  m_Name: X-Ray 51 (vine 2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107089,6 +109462,49 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &2106322477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106322473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5445cf1b2bd30414c943fe9a4b161765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Blockout.BlockoutMarker
+  markerId: d63cb37a4cba4be7aa6746db5531b26d
+  sceneId: Level1
+  sequenceNumber: 51
+  numberedType: 18
+  geometryType: 8
+  surfaceType: 0
+  shapeConstraint: 0
+  conversionPreference: 0
+  relatedGameplayMarkers: []
+  markerType: 18
+  designNotes: 
+  lockedGeometry: 0
+  playerRole: 
+  routeOrder: 0
+  nextMarkerIds: []
+  assetCategory: 
+  replacementReference: {fileID: 0}
+  xrayTarget: {fileID: 2106322474}
+  vegetationDensity: 0.5
+  boundaryType: 
+  puzzleId: 
+  puzzleStart: {fileID: 0}
+  puzzleTarget: {fileID: 0}
+  puzzleReset: {fileID: 0}
+  localEnvironmentOverride: 
+  customVisual: 0
+  color: {r: 1, g: 0.76, b: 0.27, a: 1}
+  opacity: 0
+  shape: 7
+  size: {x: 0.4, y: 0.4, z: 0.4}
+  profile: {fileID: 11400000, guid: db63e5a2c9f8fc84d99199e97f824230, type: 2}
 --- !u!1 &2107288064
 GameObject:
   m_ObjectHideFlags: 0
@@ -109126,7 +111542,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_Name
-      value: SM_Rocks_04
+      value: X-Ray 46
       objectReference: {fileID: 0}
     - target: {fileID: 2432962793492408293, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
       propertyPath: m_LocalPosition.x
@@ -109171,7 +111587,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1315691139}
   m_SourcePrefab: {fileID: 100100000, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
 --- !u!1 &2143545160
 GameObject:
@@ -109743,12 +112162,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
       propertyPath: m_Name
-      value: Meshy_AI_Wooden_Barrier_20260609_texture
+      value: X-Ray 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1743670411399622628, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1727999042}
   m_SourcePrefab: {fileID: 100100000, guid: 0dc35ec739e28a448a9e0fb364b65f0d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
