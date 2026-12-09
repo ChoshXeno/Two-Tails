@@ -46,6 +46,13 @@ namespace TwoTails.Prototype
             manager = GetComponent<NetworkManager>();
             transport = GetComponent<UnityTransport>();
             previousRunInBackground = Application.runInBackground;
+            if (useScenePlayers && TwoTails.Adventure.AdventureFlow.Instance is { HasOnlineSession: true })
+            {
+                // The menu's live session owns these scene players during an adventure transition.
+                manager.enabled = false;
+                enabled = false;
+                return;
+            }
             Application.runInBackground = true;
             if (!Application.isEditor)
                 Screen.fullScreenMode = FullScreenMode.Windowed;

@@ -12,7 +12,7 @@ namespace TwoTails.Prototype
         [SerializeField] private CapsuleCollider serverProxy;
 
         private readonly NetworkVariable<byte> motion = new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
-        private void Update() { if(IsSpawned && IsOwner) motion.Value=(byte)Motor.Motion; }
+        private void Update() { if(IsSpawned && IsOwner && Motor.enabled) motion.Value=(byte)Motor.Motion; }
         private void ApplyMotion(byte previous,byte current) { if(!IsOwner && TryGetComponent<PrototypeAnimal>(out var animal)) animal.ApplyMotion((PrototypeMotion)current); }
         private readonly NetworkVariable<byte> slot = new();
         private readonly NetworkVariable<int> heldLogs=new();
@@ -61,6 +61,18 @@ namespace TwoTails.Prototype
 
             slot.OnValueChanged += ApplySlot;
             ApplySlot(0, slot.Value);
+            if (TwoTails.Adventure.AdventureFlow.Instance is { HoldNetworkPlayers: true })
+            {
+                NetworkObject.DestroyWithScene = false;
+                input.enabled = false;
+                Motor.enabled = false;
+                controller.enabled = false;
+                Motor.Facing.gameObject.SetActive(false);
+                if (TryGetComponent<PrototypeAnimal>(out var animal)) animal.enabled = false;
+                if (serverProxy != null) serverProxy.enabled = false;
+                session.Register(this, IsOwner);
+                return;
+            }
             if (IsOwner)
             {
                 Motor.SetLocalContext(Camera.main.transform);
@@ -72,6 +84,20 @@ namespace TwoTails.Prototype
                 serverProxy.enabled = IsServer && !IsOwner;
 
             session.Register(this, IsOwner);
+        }
+
+        internal void ActivateAdventurePlayer(PrototypeFollowCamera follow)
+        {
+            if (!IsSpawned) return;
+            Motor.Facing.gameObject.SetActive(true);
+            if (TryGetComponent<PrototypeAnimal>(out var animal)) animal.enabled = true;
+            if (serverProxy != null) serverProxy.enabled = IsServer && !IsOwner;
+            if (!IsOwner) return;
+            follow.Bind(transform, Motor.Facing);
+            Motor.SetLocalContext(follow.transform);
+            controller.enabled = true;
+            Motor.enabled = true;
+            input.enabled = true;
         }
 
         public override void OnNetworkDespawn()

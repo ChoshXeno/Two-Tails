@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Linq;
 using Unity.Netcode.Transports.UTP;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
@@ -67,7 +68,17 @@ namespace TwoTails.Prototype
             !string.IsNullOrWhiteSpace(environmentName);
 
         public Task CreateAsync() => OpenAsync(true, null);
-        public Task JoinAsync(string code) => OpenAsync(false, code?.Trim());
+        public Task JoinAsync(string code)
+        {
+            if (!CanOpen) return Task.CompletedTask;
+            code = code?.Trim().ToUpperInvariant();
+            if (!string.IsNullOrEmpty(code) && code.Any(c => c is not (>= 'A' and <= 'Z') and not (>= '0' and <= '9')))
+            {
+                Publish("Invalid invitation code");
+                return Task.CompletedTask;
+            }
+            return OpenAsync(false, code);
+        }
         public Task LeaveAsync() => CanLeave ? CloseAsync("Ready") : Task.CompletedTask;
 
         public void Cancel()
@@ -233,8 +244,10 @@ namespace TwoTails.Prototype
             {
                 if (session.Error == SessionError.RateLimitExceeded)
                     return RateLimited();
-                if (joining && session.Error is SessionError.SessionNotFound or SessionError.SessionDeleted or SessionError.InvalidParameter)
-                    return "Invalid or expired code";
+                if (joining && session.Error is SessionError.SessionNotFound or SessionError.SessionDeleted)
+                    return "Room not found or expired";
+                if (joining && session.Error == SessionError.InvalidParameter)
+                    return "Invalid invitation code";
                 // The 2.4.1 Sessions adapter maps these backend errors to Unknown and retains only the description.
                 if (session.Error == SessionError.Unknown && joining)
                 {

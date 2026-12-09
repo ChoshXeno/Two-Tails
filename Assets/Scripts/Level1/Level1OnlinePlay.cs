@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.OnScreen;
 using UnityEngine.UI;
 using TwoTails.Prototype;
+using TwoTails.Adventure;
 
 namespace TwoTails.Level1
 {
@@ -26,6 +27,7 @@ namespace TwoTails.Level1
         private int remoteSymbolPlateMask;
         private Level1Traversal traversalSimulation;
         private Level1Story story;
+        private AdventureFlow adventure;
         private int acknowledgedCameraRevision = -1;
         private int sentStoryRevision = -1, sentStoryReady = -1, sentStoryPlayerCount = -1;
         [SerializeField] private Rigidbody[] serverBodies;
@@ -50,6 +52,12 @@ namespace TwoTails.Level1
 
         private void Awake()
         {
+            if (AdventureFlow.Instance is { HasOnlineSession: true } flow)
+            {
+                adventure = flow;
+                session = flow.Session;
+                room = flow.Room;
+            }
             foreach (var root in gameObject.scene.GetRootGameObjects())
                 if (root.TryGetComponent(out story)) break;
             input = Instantiate(inputActions);
@@ -82,6 +90,7 @@ namespace TwoTails.Level1
 
         public override void OnNetworkSpawn()
         {
+            adventure?.EnterGameplay(scenePlayers: true);
             cargoLoop = Array.Find(serverSimulation, item => item is Level1CrateLoop) as Level1CrateLoop;
             traversalSimulation = Array.Find(serverSimulation, item => item is Level1Traversal) as Level1Traversal;
             foreach (var behaviour in serverSimulation) behaviour.enabled = IsServer;
@@ -122,17 +131,24 @@ namespace TwoTails.Level1
             for (int i = 0; i < actors.Length; i++)
             {
                 var actor = actors[i];
-                if (actor == null || actor.gameObject.activeSelf == (i < playerCount))
+                bool available = playerCount > 1 || (playerCount == 1 && i == ActorForSeat(0));
+                if (actor == null || actor.gameObject.activeSelf == available)
                     continue;
-                if (i >= playerCount && inputDrivers[i] != null)
+                if (!available && inputDrivers[i] != null)
                 {
                     inputDrivers[i].ApplySceneInput(Vector2.zero, false, false, false, false);
                     actor.ShowcaseCheckpoint = null;
                     if (actor.GetComponent<CharacterController>().enabled)
                         actor.ResetToSpawn();
                 }
-                actor.gameObject.SetActive(i < playerCount);
+                actor.gameObject.SetActive(available);
             }
+        }
+
+        private int ActorForSeat(int seat)
+        {
+            int animal = adventure != null ? adventure.SelectedAnimal(seat) : -1;
+            return animal >= 0 ? animal : seat;
         }
 
         public override void OnDestroy()
@@ -169,11 +185,11 @@ namespace TwoTails.Level1
                 cargoLoop.UpdateBridgePlateVisuals(remoteBridgePlateMask, Time.deltaTime);
             if (IsSpawned && !IsServer && traversalSimulation != null)
                 traversalSimulation.UpdateSymbolPlateVisuals(remoteSymbolPlateMask, Time.deltaTime);
-            bool connected = room.IsConnected || session.LocalConnected;
+            bool connected = IsSpawned && (room.IsConnected || session.LocalConnected);
+            AssignSeat(connected ? ActorForSeat(NetworkManager.IsHost ? 0 : 1) : -1);
             if (connected != wasConnected)
             {
                 wasConnected = connected;
-                AssignSeat(connected ? (NetworkManager.IsHost ? 0 : 1) : -1);
                 Refresh();
             }
             if (localSeat >= 0)
@@ -191,8 +207,9 @@ namespace TwoTails.Level1
             if (IsSpawned && IsServer)
             {
                 SetAvailableActors(session.PlayerCount);
+                int guestActor = ActorForSeat(1);
                 if (Time.unscaledTimeAsDouble - inputReceived[1] > .30)
-                    inputDrivers[1].ApplySceneInput(Vector2.zero, false, false, false, false);
+                    inputDrivers[guestActor].ApplySceneInput(Vector2.zero, false, false, false, false);
                 if (Time.unscaledTimeAsDouble >= nextState)
                 {
                     nextState = Time.unscaledTimeAsDouble + .066;
@@ -239,14 +256,15 @@ namespace TwoTails.Level1
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         private void CameraReadyRpc(int revision, RpcParams rpc = default)
         {
-            if (session.SlotFor(rpc.Receive.SenderClientId) == 1) story?.ConfirmCamera(1, revision);
+            if (session.SlotFor(rpc.Receive.SenderClientId) == 1) story?.ConfirmCamera(ActorForSeat(1), revision);
         }
 
         private void GiveInput(int seat, Vector2 axes, byte buttons, float yaw, int storyRevision)
         {
-            headings[seat].rotation = Quaternion.Euler(0f, yaw, 0f);
+            int actor = ActorForSeat(seat);
+            headings[actor].rotation = Quaternion.Euler(0f, yaw, 0f);
             inputReceived[seat] = Time.unscaledTimeAsDouble;
-            inputDrivers[seat].ApplySceneInput(Vector2.ClampMagnitude(axes, 1f),
+            inputDrivers[actor].ApplySceneInput(Vector2.ClampMagnitude(axes, 1f),
                 (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0, storyRevision);
         }
 
@@ -279,7 +297,7 @@ namespace TwoTails.Level1
                 WorldRpc(start, length, positions, rotations, states);
             }
             ActorHudRpc((byte)actors[0].Motion, (byte)actors[1].Motion,
-                new FixedString128Bytes(OnlineHint(actors[1].ContextHint)), new FixedString512Bytes(TraversalMessage()),
+                new FixedString128Bytes(actors[ActorForSeat(1)].ContextHint ?? ""), new FixedString512Bytes(TraversalMessage()),
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(0) : -1,
                 cargoLoop != null ? cargoLoop.CargoCrateForSeat(1) : -1,
                 cargoLoop != null ? cargoLoop.BridgePlateMask : 0,
@@ -317,7 +335,7 @@ namespace TwoTails.Level1
         {
             actors[0].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)fox);
             actors[1].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)monkey);
-            if (hint != null) hint.text = message.Length == 0 ? prompt.ToString() : message.ToString();
+            if (hint != null) hint.text = message.Length == 0 ? OnlineHint(prompt.ToString()) : message.ToString();
             remoteBridgePlateMask = bridgePlateMask;
             remoteSymbolPlateMask = symbolPlateMask;
             if (cargoLoop != null)
@@ -327,7 +345,12 @@ namespace TwoTails.Level1
             }
         }
 
-        private static string OnlineHint(string text) => (text ?? "").Replace("(0)", "(E)").Replace("Hold 0", "Hold E");
+        private static string OnlineHint(string text)
+        {
+            string action = Application.isMobilePlatform ? "Interact" : "E";
+            return (text ?? "").Replace("(0)", $"({action})").Replace("(E)", $"({action})")
+                .Replace("Hold 0", $"Hold {action}").Replace("Hold E", $"Hold {action}");
+        }
 
         private void BuildRoomView()
         {
@@ -377,11 +400,16 @@ namespace TwoTails.Level1
             var backdrop = baseRect.gameObject.AddComponent<Image>();
             backdrop.color = new Color(.04f,.10f,.17f,.62f);
             backdrop.raycastTarget = false;
-            var handle = PrototypeTestMenu.Rect("Stick",baseRect,new Vector2(.5f,.5f),new Vector2(110,110));
-            handle.gameObject.AddComponent<Image>().color = new Color(.29f,.62f,.79f,.88f);
+            var handle = PrototypeTestMenu.Rect("Stick",baseRect,new Vector2(.5f,.5f),baseRect.sizeDelta);
+            handle.gameObject.AddComponent<Image>().color = Color.clear;
+            var thumb = PrototypeTestMenu.Rect("Thumb",handle,new Vector2(.5f,.5f),new Vector2(110,110))
+                .gameObject.AddComponent<Image>();
+            thumb.color = new Color(.29f,.62f,.79f,.88f);
+            thumb.raycastTarget = false;
             var stick = handle.gameObject.AddComponent<OnScreenStick>();
             stick.controlPath = "<Gamepad>/leftStick";
             stick.movementRange = 73f;
+            stick.useIsolatedInputActions = true;
             touchInteract = TouchAction(root,"Interact",new Vector2(-92, 258),"<Gamepad>/buttonSouth");
             TouchAction(root,"Jump",new Vector2(-245, 106),"<Gamepad>/buttonWest");
             touchDown = TouchAction(root,"Down",new Vector2(-92, 106),"<Gamepad>/buttonNorth");
@@ -394,7 +422,7 @@ namespace TwoTails.Level1
             var rect=PrototypeTestMenu.Rect(label,root,new Vector2(1, 0),new Vector2(130,130));
             rect.anchoredPosition = offset;
             rect.gameObject.AddComponent<Image>().color=new Color(.06f,.16f,.27f,.85f);
-            rect.gameObject.AddComponent<OnScreenButton>().controlPath=controlPath;
+            rect.gameObject.AddComponent<PrototypeScreenButton>().controlPath=controlPath;
             return PrototypeTestMenu.TextAt(rect,label,new Vector2(.5f,.5f),new Vector2(126,80),25);
         }
 

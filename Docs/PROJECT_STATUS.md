@@ -1,5 +1,27 @@
 # Two Tails project status
 
+## Opening storybook and chapter title
+
+The opening uses the original 11 illustrations in numerical order, the supplied English narration, and four dialogue entries on the last illustration. It uses a shared fullscreen view in split screen and a host-authoritative page, dialogue, revision, and clock in online play. The chapter title leads directly to Level 1. The original assets and Level 1 scene and gameplay logic were preserved.
+
+Unity Play Mode verified the full split-screen sequence, both Interact bindings, a synthetic mouse click, held and simultaneous input guards, unstretched illustrations, no text overflow in the tested landscape view, the chapter title, two Level 1 viewports, one listener and EventSystem, and the original E02 dialogue at marker 9. Physical touch, wider device layouts, and two-peer Relay acceptance remain for device testing. See [Phase A implementation and verification](Adventure_Phase_A.md).
+
+Android ARM64 APK and Windows x64 ZIP were built from the same three scenes under `Builds/Relay-Storybook-2026-12-09`. Both builds reported zero errors. The APK signature and Internet permission, and the Windows archive contents and CRCs, were verified. Device installation and cross-platform Relay play remain for acceptance testing.
+
+## Online animal selection and mobile controls
+
+The online lobby highlights the selected animal and reserves it for that player. Ready requires an animal. Players can tap their own card again before Ready to release it. The chosen animal drives the Level 1 actor, camera, and input assignment regardless of who hosts. Online mobile controls use an independent movement stick, Interact and Jump buttons, contextual Up and Down controls, and drag and pinch for the camera. Split screen retains its existing flow.
+
+Unity compiled the changes. Isolated Play Mode checks exercised conflicting selections, release, Ready locking, reversed host and guest actor assignment, and the generated touch HUD and its Input System bindings. A two-peer Relay run of this revision and an iOS or Android device check remain pending. No standalone test build was delivered.
+
+## Phase A menu, multiplayer, and storybook entry
+
+The opening storybook now leads to `Level1_Final` in split screen and `Level1_Final_Online` in online play. Unity Play Mode verified the local Ready-to-intro-to-Level-1 flow, completed intro state, and two split viewports. A loopback host verified the online scene spawned through the existing NetworkManager, with one enabled manager. A two-peer Relay check of the new Level 1 handoff remains pending.
+
+Implemented MainMenu as the first enabled build scene, split-screen and private Relay lobbies, saved mixer settings, synchronized storybook playback, and a minimal Sanctuary entry. Session-scoped progress exposes the Phase B entry points. The Level 1 ending still uses its previously authored in-scene return.
+
+Verified local split-screen movement, Ready and cancel, story panel deduplication, saved mixer settings, and an Editor host with a separate Windows client over real Relay on one PC. Both peers reached Sanctuary with their assigned species and the guest returned to MainMenu on host departure. Malformed and expired invitation feedback was verified. The temporary Windows Development build reported zero errors and six warnings. Final menu polish, mobile aspect ratios, physical hardware, room-full behavior, guest-only departure, and a full Level 1 regression need separate checks. See [Phase A implementation and verification](Adventure_Phase_A.md).
+
 ## Level 1 dialogue, Beaver ending, and checkpoints
 
 Saved EventTrigger 9–27 runtime areas, 21 dialogue sequences, and 14 independently assigned spawn anchors in Level1_Final and the Level1_Final_Online variant. The original blockout markers remain in place. Both players must reach the existing Beaver summit volume, which is beyond marker 27. The ending fades back to the authored Sanctuary starting area within the current scene because the repository has no dedicated playable Sanctuary scene or completion save system.

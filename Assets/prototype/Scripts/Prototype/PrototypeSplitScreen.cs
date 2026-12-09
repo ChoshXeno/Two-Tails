@@ -18,11 +18,13 @@ namespace TwoTails.Prototype
         [SerializeField, Tooltip("P2 zoom out key.")] private Key zoomOut=Key.Numpad3;
         [SerializeField, Min(0), Tooltip("P2 orbit speed in degrees per second.")] private float lookSpeed=90;
         [SerializeField, Min(0), Tooltip("P2 zoom speed in metres per second.")] private float zoomSpeed=3;
+        [SerializeField, Tooltip("Allow this authored split-screen entry in release players.")] private bool allowRelease;
+        private bool LocalAllowed => allowRelease || PrototypeTestMenu.LocalAllowed;
         private bool focused,paused;
         private void Awake()
         {
             if (!enabled) return;
-            if(!PrototypeTestMenu.LocalAllowed)
+            if(!LocalAllowed)
             {
                 foreach(var p in players) p.gameObject.SetActive(false);
                 UnityEngine.SceneManagement.SceneManager.LoadScene(PrototypeTestMenu.MenuScene); enabled=false; return;
@@ -68,7 +70,7 @@ namespace TwoTails.Prototype
         }
         private void Update()
         {
-            if(!focused||paused||!PrototypeTestMenu.LocalAllowed)return;
+            if(!focused||paused||!LocalAllowed)return;
             var events=EventSystem.current;
             var selection=events!=null?events.currentSelectedGameObject:null;
             if(selection!=null&&selection.TryGetComponent<InputField>(out var field)&&field.isFocused)return;

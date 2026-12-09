@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d57d3ae6bd2492f498ba7bafb594265e, type: 3}
+  m_Name: Opening Storybook
+  m_EditorClassIdentifier: Assembly-CSharp::TwoTails.Adventure.StorybookIntro
+  panels:
+  - pageId: "A Peaceful Home"
+    illustration: {fileID: 2800000, guid: 5e4c7764c1e0a6f449a2c4082935f906, type: 3}
+    speaker: 0
+    caption: "Once upon a time, deep within a beautiful forest, animals lived happily together. The forest gave them everything they needed, and every day was a little adventure."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "Unexpected Visitors"
+    illustration: {fileID: 2800000, guid: 1ab6e451e573db34f9821de3e4affb8b, type: 3}
+    speaker: 0
+    caption: "One day, unfamiliar things began appearing in the forest. The animals were curious, unaware of how much their home was about to change."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "A Changing World"
+    illustration: {fileID: 2800000, guid: f81375ac60d66ba489d0bb8690a28118, type: 3}
+    speaker: 0
+    caption: "As humans cleared more trees, some animals left in search of a new home. Others stayed, unwilling to leave everything they had ever known."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "The Endless Rain"
+    illustration: {fileID: 2800000, guid: 199cfc20797f14c429de9a5cbc6529a4, type: 3}
+    speaker: 0
+    caption: "Then came the rain. It poured through the day and into the night, with no sign of stopping."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "When the Forest Fell"
+    illustration: {fileID: 2800000, guid: 0498435a56468ee4b806ac60090bca97, type: 3}
+    speaker: 0
+    caption: "With so many trees gone, the soil could no longer hold together. The mountainsides gave way, and a raging flood swept through the forest."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "Swept Apart"
+    illustration: {fileID: 2800000, guid: beef5835dc0e1e84cadd7f49f92621da, type: 3}
+    speaker: 0
+    caption: "Homes were destroyed, and friends were swept away. Fox and Monkey struggled to stay together as the flood carried them far from home."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "Still Together"
+    illustration: {fileID: 2800000, guid: 6507db0058ed45f49bebfd0ad1032d5f, type: 3}
+    speaker: 0
+    caption: "Cold, frightened and exhausted, the two finally found somewhere to rest. They had lost almost everything, but they still had each other."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "A Little Light"
+    illustration: {fileID: 2800000, guid: a342e14af37b86a41981de5d94db1972, type: 3}
+    speaker: 0
+    caption: "Just when all hope seemed lost, a warm light appeared between the trees. They had found a hidden refuge, sheltered from the flood."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "A Moment of Peace"
+    illustration: {fileID: 2800000, guid: 3177cc9a041dc31488e7744b79b20326, type: 3}
+    speaker: 0
+    caption: "For the first time in what felt like forever, they were safe. But neither could stop thinking about the friends they had lost."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "Friends Left Behind"
+    illustration: {fileID: 2800000, guid: 408919d34392c044cb281a3868dc6008, type: 3}
+    speaker: 0
+    caption: "As night fell, the two looked towards the distant mountains. Somewhere out there, their friends were still waiting to be found."
+    dialogue: []
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  - pageId: "Two Tails, One Journey"
+    illustration: {fileID: 2800000, guid: fafb03ae6da612f429296b284b9d36fc, type: 3}
+    speaker: 0
+    caption:
+    dialogue:
+    - speaker: 1
+      text: "\"Come on. We've got friends to find!\""
+    - speaker: 2
+      text: "\"We're really doing this, huh?\""
+    - speaker: 1
+      text: "\"Together?\""
+    - speaker: 2
+      text: "\"Together.\""
+    audio: {fileID: 0}
+    ambience: {fileID: 0}
+    fadeOverride: 0
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  fadeDuration: 0.7
+  textFadeDuration: 0.25
+  minimumInputInterval: 0.2
+  finalFadeDuration: 1
+  chapterDuration: 3
+  destinationScene: Level1_Final
+  onlineDestinationScene: Level1_Final_Online
+  music: {fileID: 0}
+  pageTurn: {fileID: 0}
+  chapterMusic: {fileID: 0}

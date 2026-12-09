@@ -5,14 +5,29 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
+    path: Assets/Scenes/Final Scenes/MainMenu.unity
+    guid: a71ba2e1657c7214888dc823952edda6
+  - enabled: 0
+    path: Assets/Scenes/Final Scenes/Level1_Final.unity
+    guid: 9af6c22ccdbee394daf44142a302bd8e
+  - enabled: 0
+    path: Assets/Scenes/Final Scenes/Level1_Final_Online.unity
+    guid: d052c2abfacb79b4faa098739f3fb75a
+  - enabled: 0
+    path: Assets/Scenes/Final Scenes/Sanctuary.unity
+    guid: 0873aa5e12d908f49a7ed357eb6d2282
+  - enabled: 0
     path: Assets/Scenes/Final Scenes/Archive/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/prototype/Scenes/Prototype_Network.unity
     guid: af082842244f05c4da47bb9b55f3cb17
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Final Scenes/Archive/level1_prototype.unity
     guid: 94ace5e6751f32c428a2a7d1adf109e0
+  - enabled: 1
+    path: Assets/prototype/Scenes/Prototype_SplitScreen.unity
+    guid: 611073a14f851ef4fad22392628404fc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

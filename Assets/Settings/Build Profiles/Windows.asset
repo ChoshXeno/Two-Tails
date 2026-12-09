@@ -22,7 +22,7 @@ MonoBehaviour:
   m_AdditionalPlatformBuildSettings: []
   m_OverrideGlobalSceneList: 1
   m_Scenes:
-  - m_enabled: 1
+  - m_enabled: 0
     m_path: Assets/prototype/Scenes/Prototype_Greybox.unity
     m_guid: bd29d690a19ac1846a9d2d570b4b260e
   m_HasScriptingDefines: 0
