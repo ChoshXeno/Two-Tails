@@ -28,7 +28,7 @@ Shader "Two Tails/Prototype Visible Transparent"
  V Vert(A a){V o;o.world=TransformObjectToWorld(a.p.xyz);o.p=TransformWorldToHClip(o.world);o.uv=a.uv;o.color=a.color;return o;}
  half4 Frag(V i):SV_Target
  {
-  float v=AnimalVisibility(i.world);float l=AnimalLocalLight(i.world,i.p);
+  float v=AnimalVisibility(i.world);float l=AnimalLocalLight(i.world,GetNormalizedScreenSpaceUV(i.p));
   half alpha=_BaseColor.a*(_IsText>.5?SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv).a*i.color.a:1);
   float reveal=v;
   if(_AnimalVisionEnabled>.5&&reveal<=.00001)return 0;

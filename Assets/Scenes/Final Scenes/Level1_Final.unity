@@ -23981,16 +23981,14 @@ MonoBehaviour:
   equalLoadMaximumTilt: 4
   centerDeadZone: 0.12
   maximumAngularSpeed: 42
+  loadedAngularSpeed: 18
   springStrength: 78.4
   angularDamping: 16.8
   maximumAngularAcceleration: 313.6
   angleTolerance: 0.03
   crateGroundContactTolerance: 0.16
   deckFriction: 0.8
-  enableSurfaceAlignment: 1
-  surfaceAlignmentSpeed: 5
   supportNormalSmoothing: 14
-  maximumAlignmentAngle: 40
   slopeDriveAcceleration: 28
   showLoadGizmos: 1
   entryBevelLength: 0.55
@@ -26894,7 +26892,7 @@ Transform:
   m_GameObject: {fileID: 524104083}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.68, y: 7.59, z: -2.99}
+  m_LocalPosition: {x: -3.45, y: 7.36, z: 0.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -91334,11 +91332,11 @@ MonoBehaviour:
   nightShader: {fileID: 4800000, guid: efaaa64083b04b7498d22093c844c974, type: 3}
   visibleRadius: 2
   fadeWidth: 3
-  localLightFadeWidth: 0.431
+  localLightFadeWidth: 0.45
   nightBrightness: 0.28
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
-  foxBrightness: 1.4
-  foxGamma: 1
+  foxBrightness: 1
+  foxGamma: 0.85
   transparentShader: {fileID: 4800000, guid: 3c9ff2200a9064e4393e1d82e54afb39, type: 3}
   revealBarriers: []
   daylight: {fileID: 0}
@@ -109474,10 +109472,9 @@ MonoBehaviour:
     sourceOffset: {x: 0, y: 0, z: 0}
     playbackSpeed: 1
     toneCutoffHz: 22000
-  creakLocalXAngle: -90
   seesawWoodDrop:
     clip: {fileID: 8300000, guid: 5fe71d88ecb16994f938f4b5932b2cbf, type: 3}
-    volume: .65
+    volume: 0.65
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}
@@ -109485,12 +109482,13 @@ MonoBehaviour:
     toneCutoffHz: 22000
   rescueSplash:
     clip: {fileID: 8300000, guid: 7fdf620ce4e9dea4ea50947d25682864, type: 3}
-    volume: .75
+    volume: 0.75
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}
     playbackSpeed: 1
     toneCutoffHz: 22000
+  creakLocalXAngle: -90
   crateDragLoop:
     clip: {fileID: 8300000, guid: 1d1241f290026a045b89504ff1fd4a2f, type: 3}
     volume: 0.47

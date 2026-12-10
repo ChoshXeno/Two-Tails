@@ -75,7 +75,7 @@ Shader "Two Tails/Prototype Animal Vision"
     surface.albedo=baseSample.rgb;surface.alpha=1;surface.occlusion=1;
     surface.smoothness=0.18;surface.normalTS=half3(0,0,1);
     half4 lit=UniversalFragmentPBR(data,surface);
-    float localLight=AnimalLocalLight(i.positionWS,i.positionCS);
+    float localLight=AnimalLocalLight(i.positionWS,data.normalizedScreenSpaceUV);
     if(nearReveal)
     {
      // Fixed diffuse fill carries no view-dependent highlight or shadow map.

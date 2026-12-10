@@ -1,9 +1,11 @@
 #ifndef TWO_TAILS_VISIBILITY
 #define TWO_TAILS_VISIBILITY
 #include "PrototypeReveal.hlsl"
-float AnimalLocalLight(float3 positionWS,float4 positionCS)
+float AnimalLocalLight(float3 positionWS,float2 normalizedScreenSpaceUV)
 {
- InputData inputData=(InputData)0;inputData.positionWS=positionWS;inputData.normalizedScreenSpaceUV=GetNormalizedScreenSpaceUV(positionCS);
+ InputData inputData=(InputData)0;
+ inputData.positionWS=positionWS;
+ inputData.normalizedScreenSpaceUV=normalizedScreenSpaceUV;
  float amount=0;uint count=GetAdditionalLightsCount();
  LIGHT_LOOP_BEGIN(count)
   Light l=GetAdditionalLight(lightIndex,positionWS,half4(1,1,1,1));

@@ -8,8 +8,8 @@ half4 NightTerrainPBR(InputData data, half3 albedo, half metallic, half3 specula
     half4 lit = UniversalFragmentPBR(data, albedo, metallic, specular, smoothness, occlusion, emission, alpha);
     if (_AnimalVisionEnabled < .5 || _AnimalFox.w > .5) return lit;
     float visible = AnimalVisibility(data.positionWS);
-    float localLight = AnimalLocalLight(data.positionWS,
-        float4(data.normalizedScreenSpaceUV * GetScaledScreenParams().xy, 0, 1));
+    // Use the same cluster coordinates as the terrain PBR pass.
+    float localLight = AnimalLocalLight(data.positionWS, data.normalizedScreenSpaceUV);
     half strength = _AnimalFox.x > .5 ? _AnimalMaterialTuning.y : _AnimalMaterialTuning.x;
     half hemi = .35 + .65 * saturate(dot(data.normalWS, normalize(half3(-.4,.8,-.3))));
     lit.rgb += albedo * lerp(half3(1,1,1), _AnimalNightTint.rgb, .45) * strength * hemi;

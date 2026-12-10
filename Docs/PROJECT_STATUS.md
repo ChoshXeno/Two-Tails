@@ -1,5 +1,19 @@
 # Two Tails project status
 
+## Split-screen night-vision light boundary
+
+Live Level1_Final Play Mode inspection showed Mobile_RPAsset was active, with Forward and a four-additional-light per-object limit. Riverbank blue point lights were enabled above the terrain on matching rendering layer 1. Switched Mobile_Renderer to Forward+ to remove that per-object selection limit on the terrain. Both formal scenes retain the Monkey terrain visibility shader. Post-change visual comparison and physical mobile performance remain to be verified.
+
+Restored Night Terrain Shader in both formal Level 1 scenes after the user reported that Monkey could see distant terrain. The blue and glowing mushroom prefabs contain realtime point lights. The latest screenshot shows blue light on rock but little on the nearby terrain even with the standard Terrain Lit material, so the terrain visibility mask does not explain the whole lighting issue. Next step is to inspect the riverbank terrain draw and its assigned additional lights during Play Mode.
+
+After importing Forward+ and re-entering Level1_Final, a split-screen Game View capture at E08 Logging Overlook showed blue light on the ground beside the stairs in Monkey's view while unlit surroundings stayed dark. The exact riverbank angle from the report and physical mobile performance still require comparison.
+
+The new comparison screenshots show Scene View before and during Play Mode. The runtime night environment enabled the animal mask for Scene View even without a tracked animal, using world origin as the reveal center. The camera callback now skips unbound, non-cinematic cameras. This removes the unintended animal mask from the Play Mode Scene View comparison.
+
+The user reported that terrain lighting disappeared in Play Mode after the Draw Instanced trial. Restored Draw Instanced to its previous disabled state for both terrains in both formal scenes. The original straight boundary appeared in Fox and Scene View as well as Monkey. Its cause remains unconfirmed. Next step is a Play Mode comparison at the Sanctuary with the restored settings and a frame capture of the terrain lighting pass.
+
+The terrain night-light reveal was normalizing an already normalized screen coordinate, applying URP's screen Y transform twice on affected platforms. This can select a different Forward+ light tile from the terrain PBR pass and cut off the reveal along a straight edge. The reveal now uses the same coordinates as PBR across the terrain, additive terrain layers, and terrain basemap. The opaque and transparent material callers were audited for the same double conversion. Shader call sites and git diff checks passed. Play Mode visual verification of both Sanctuary mushrooms and other local lights remains pending.
+
 ## Seesaw launch and impact audio
 
 Seesaw drive projects crate acceleration onto the actual deck contact plane. The loaded board has a lower angular speed limit and crate depenetration speed is capped. Crate rotation stays physics-driven. Both formal scenes assign Woodcreak at −90°, an independently configurable wood-drop cue at −62.8° and −117° using CrateDrop.mp3, and WaterWoosh at the released otter log position. The log cues once on arrival and uses the existing online gameplay audio event. C# source compilation and diff checks passed. Play Mode launch and audible timing checks remain pending.

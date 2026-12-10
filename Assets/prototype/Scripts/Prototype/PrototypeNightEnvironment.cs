@@ -12,7 +12,7 @@ namespace TwoTails.Prototype
   [SerializeField, Tooltip("Prototype-only URP material shader, never applied outside this scene.")] private Shader nightShader;
   [SerializeField, Min(0), Tooltip("Monkey fully clear radius in world metres from its feet.")] private float visibleRadius=3;
   [SerializeField, Min(0.01f), Tooltip("World-space fade width beyond the clear radius.")] private float fadeWidth=3;
-  [SerializeField, Range(0.01f,1f), Tooltip("Night-only light-mask contribution width. Higher values soften the transition from locally lit space to black.")] private float localLightFadeWidth=0.2f;
+  [SerializeField, Range(0.01f,1f), Tooltip("Night-only light-mask contribution width. Higher values soften the transition from locally lit space to black.")] private float localLightFadeWidth=0.75f;
   [SerializeField, Range(0,2), Tooltip("Unlit surface brightness for animal night vision.")] private float nightBrightness=0.28f;
   [SerializeField, Tooltip("Cool night fill, modulated by world-space surface orientation.")] private Color nightTint=new Color(0.38f,0.52f,0.75f);
   [SerializeField,Range(.25f,3),Tooltip("Fox camera only: linear night-vision brightness multiplier.")] private float foxBrightness=1.4f;
@@ -218,6 +218,9 @@ namespace TwoTails.Prototype
   {
    var follow=camera.GetComponent<PrototypeFollowCamera>();
    var actor=follow!=null&&follow.Target!=null?follow.Target.GetComponent<PrototypeAnimal>():null;
+   // Scene View and other unbound cameras show the authored lighting.
+   // Applying the animal mask without an actor creates a reveal at world origin.
+   if(actor==null && (follow==null || !follow.IsCinematic))return;
    if (restrictVisionToZones && (actor == null || !UsesNightVisionAt(actor.transform.position))) return;
    bool fox=actor!=null&&actor.Species==PrototypeSpecies.Fox;
    bool cinematic=follow!=null&&follow.IsCinematic;

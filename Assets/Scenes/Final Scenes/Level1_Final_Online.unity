@@ -91979,7 +91979,7 @@ MonoBehaviour:
   nightShader: {fileID: 4800000, guid: efaaa64083b04b7498d22093c844c974, type: 3}
   visibleRadius: 2
   fadeWidth: 3
-  localLightFadeWidth: 0.431
+  localLightFadeWidth: 0.75
   nightBrightness: 0.28
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
   foxBrightness: 1.4
