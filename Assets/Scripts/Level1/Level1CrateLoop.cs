@@ -44,7 +44,8 @@ namespace TwoTails.Level1
         [SerializeField] private float bridgeCloseSpeed = 5f;
         [SerializeField] private float wheelTripSeconds = 4f;
         [SerializeField] private float bridgeAngularAcceleration = 48f;
-        [SerializeField] private float cratePushSpeed = 3.35f;
+        [SerializeField] private float cratePushSpeed = 4.75f;
+        [SerializeField, Min(0f)] private float cratePullSpeed = 5.25f;
         [SerializeField] private float cratePushResponse = .95f;
         [SerializeField, Range(0, 1)] private float crateDynamicFriction = .04f;
         [SerializeField, Range(0, 1)] private float crateStaticFriction = .08f;
@@ -319,9 +320,8 @@ namespace TwoTails.Level1
                     }
                 }
                 if (crate.isKinematic || crateShapes[i] == null) continue;
-                if (controlledSeesaw == null || !controlledSeesaw.IsNearDeck(crate))
+                if (cargoPullers[i] != null || controlledSeesaw == null || !controlledSeesaw.IsNearDeck(crate))
                     TryPullCargo(i, dt);
-                else cargoPullers[i] = null;
                 if (Time.time < cargoReleaseUntil[i]) continue;
 
                 var bounds = crateShapes[i].bounds;
@@ -451,10 +451,8 @@ namespace TwoTails.Level1
             if (puller != null)
             {
                 int playerIndex = Array.IndexOf(players, puller);
-                Vector3 hand = puller.transform.position + Vector3.up * .75f;
-                if (playerIndex < 0 || !puller.CanLoadMovingSupport ||
-                    playerInputs[playerIndex]?.IsInteractHeld != true ||
-                    (hand - crate.position).sqrMagnitude > 6.25f)
+                if (playerIndex < 0 || !puller.isActiveAndEnabled || puller.IsRecovering ||
+                    puller.IsClimbing || puller.IsOnRope || playerInputs[playerIndex]?.IsInteractHeld != true)
                 {
                     cargoPullers[index] = null;
                     return false;
@@ -481,14 +479,17 @@ namespace TwoTails.Level1
                     puller.transform.position + cargoGripOffsets[index] - crate.position, Vector3.up);
                 // Keep the grab distance when collision stops the crate.
                 if (error.magnitude > .16f)
-                    puller.Ride(-Vector3.ClampMagnitude(error - error.normalized * .16f, cratePushSpeed * dt));
+                    puller.Ride(-Vector3.ClampMagnitude(error - error.normalized * .16f, cratePullSpeed * dt));
                 error = Vector3.ProjectOnPlane(
                     puller.transform.position + cargoGripOffsets[index] - crate.position, Vector3.up);
                 Vector3 velocity = crate.linearVelocity;
-                Vector3 target = Vector3.ClampMagnitude(error * 22f, cratePushSpeed);
-                Vector3 horizontal = Vector3.MoveTowards(Vector3.ProjectOnPlane(velocity, Vector3.up),
-                    target, cratePushResponse * dt * 50f);
-                crate.linearVelocity = horizontal + Vector3.up * velocity.y;
+                Vector3 target = Vector3.ClampMagnitude(error * 22f, cratePullSpeed);
+                if (controlledSeesaw == null || !controlledSeesaw.QueueCratePush(crate, target, cratePushResponse))
+                {
+                    Vector3 horizontal = Vector3.MoveTowards(Vector3.ProjectOnPlane(velocity, Vector3.up),
+                        target, cratePushResponse * dt * 50f);
+                    crate.linearVelocity = horizontal + Vector3.up * velocity.y;
+                }
             }
             cargoReleaseUntil[index] = Time.time + .35f;
             return true;
@@ -511,7 +512,8 @@ namespace TwoTails.Level1
             for (int i = 0; i < players.Length; i++)
             {
                 var player = players[i];
-                if (!player.CanLoadMovingSupport || playerInputs[i]?.IsInteractHeld != true)
+                if (!player.CanLoadMovingSupport || playerInputs[i]?.IsInteractHeld != true ||
+                    Array.IndexOf(cargoPullers, player) >= 0)
                 {
                     heldCrates[i] = null;
                     continue;
@@ -530,7 +532,8 @@ namespace TwoTails.Level1
                     float nearest = .85f * .85f;
                     for (int j = 0; j < crates.Length; j++)
                     {
-                        if (crates[j].isKinematic || crateShapes[j] == null || !controlledSeesaw.IsNearDeck(crates[j])) continue;
+                        if (crates[j].isKinematic || crateShapes[j] == null || cargoPullers[j] != null ||
+                            !controlledSeesaw.IsNearDeck(crates[j])) continue;
                         var delta = crateShapes[j].ClosestPoint(hand) - hand;
                         if (delta.sqrMagnitude >= nearest || Vector3.Dot(player.Facing.forward, delta.normalized) < .5f ||
                             Physics.Linecast(hand, hand + delta * .95f, ~(1 << player.gameObject.layer),

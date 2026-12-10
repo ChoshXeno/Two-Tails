@@ -57555,6 +57555,30 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   output: {fileID: -7196217823254446588, guid: c0ce40dfa70e15b49af230e830a14ceb, type: 2}
   adventureAudio: {fileID: 11400000, guid: 19fa64bdd7c46194ab03adf19eaddcaf, type: 2}
+  seesawCreak:
+    clip: {fileID: 8300000, guid: 720281824da6af84785f471887dffa7c, type: 3}
+    volume: .39
+    distance: 22
+    sourceAnchor: {fileID: 0}
+    sourceOffset: {x: 0, y: 0, z: 0}
+    playbackSpeed: 1
+    toneCutoffHz: 22000
+  seesawWoodDrop:
+    clip: {fileID: 8300000, guid: 5fe71d88ecb16994f938f4b5932b2cbf, type: 3}
+    volume: .65
+    distance: 22
+    sourceAnchor: {fileID: 0}
+    sourceOffset: {x: 0, y: 0, z: 0}
+    playbackSpeed: 1
+    toneCutoffHz: 22000
+  rescueSplash:
+    clip: {fileID: 8300000, guid: 7fdf620ce4e9dea4ea50947d25682864, type: 3}
+    volume: .75
+    distance: 22
+    sourceAnchor: {fileID: 0}
+    sourceOffset: {x: 0, y: 0, z: 0}
+    playbackSpeed: 1
+    toneCutoffHz: 22000
   rivers:
   - {fileID: 1116158321}
   - {fileID: 647111308}

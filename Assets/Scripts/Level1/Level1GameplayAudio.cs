@@ -10,7 +10,7 @@ namespace TwoTails.Level1
     [DisallowMultipleComponent]
     public sealed class Level1GameplayAudio : MonoBehaviour
     {
-        internal enum EventCue : byte { Lever, CrateDrop, StoneGroupSwap }
+        internal enum EventCue : byte { Lever, CrateDrop, StoneGroupSwap, RescueSplash }
 
         [Serializable]
         private sealed class Cue
@@ -45,6 +45,8 @@ namespace TwoTails.Level1
         [SerializeField] private Cue monkeyClimbLoop = new();
         [SerializeField] private Cue animalJump = new();
         [SerializeField] private Cue seesawCreak = new();
+        [SerializeField] private Cue seesawWoodDrop = new();
+        [SerializeField] private Cue rescueSplash = new();
         [SerializeField, Range(-180f, 180f)] private float creakLocalXAngle = -90f;
         [SerializeField] private Cue crateDragLoop = new();
         [SerializeField] private Cue crateDrop = new();
@@ -83,6 +85,7 @@ namespace TwoTails.Level1
         private Renderer[] bridgeRenderers;
         private float? previousSeesawAngle;
         private bool creakArmed;
+        private bool leftDropArmed, rightDropArmed;
         private int lastBridgeMask, lastSymbolMask;
         private bool connected;
         private readonly List<AudioSource> shots = new();
@@ -191,21 +194,23 @@ namespace TwoTails.Level1
             // The plank rotates around its local X axis. Euler decomposition folds at -90°.
             var rotation = plank.localRotation;
             float angle = 2f * Mathf.Atan2(rotation.x, rotation.w) * Mathf.Rad2Deg;
-            float offset = Mathf.DeltaAngle(creakLocalXAngle, angle);
-            const float hitTolerance = .2f;
-            if (previousSeesawAngle is float previous && creakArmed)
-            {
-                float before = Mathf.DeltaAngle(creakLocalXAngle, previous);
-                float after = before + Mathf.DeltaAngle(previous, angle);
-                if (Mathf.Abs(offset) <= hitTolerance || before * after < 0f)
-                {
-                    OneShot(seesawCreak, plank.position);
-                    creakArmed = false;
-                }
-            }
-            if (Mathf.Abs(offset) >= 2f) creakArmed = true;
-            else if (!previousSeesawAngle.HasValue) creakArmed = false;
+            PlayAtAngle(seesawCreak, creakLocalXAngle, .6f, ref creakArmed);
+            PlayAtAngle(seesawWoodDrop, -62.8f, .25f, ref leftDropArmed);
+            PlayAtAngle(seesawWoodDrop, -117f, .25f, ref rightDropArmed);
             previousSeesawAngle = angle;
+
+            void PlayAtAngle(Cue cue, float threshold, float tolerance, ref bool armed)
+            {
+                float distance = Mathf.Abs(Mathf.DeltaAngle(threshold, angle));
+                if (!previousSeesawAngle.HasValue) armed = distance >= 2f;
+                else if (armed && (distance <= tolerance ||
+                    Mathf.DeltaAngle(threshold, previousSeesawAngle.Value) * Mathf.DeltaAngle(threshold, angle) < 0f))
+                {
+                    OneShot(cue, plank.position);
+                    armed = false;
+                }
+                else if (distance >= 2f) armed = true;
+            }
         }
 
         private void UpdateActor(PrototypeMotor actor)
@@ -321,6 +326,7 @@ namespace TwoTails.Level1
         internal void LeverUsed(Vector3 position) => Emit(EventCue.Lever, position);
         internal void CrateLanded(Vector3 position) => Emit(EventCue.CrateDrop, position);
         internal void StonesSwapped(Vector3 position) => Emit(EventCue.StoneGroupSwap, position);
+        internal void RescueLogSplashed(Vector3 position) => Emit(EventCue.RescueSplash, position);
         private void Emit(EventCue cue, Vector3 position)
         {
             if (online != null && (!online.IsSpawned || !online.IsServer)) return;
@@ -333,6 +339,7 @@ namespace TwoTails.Level1
             EventCue.Lever => lever,
             EventCue.CrateDrop => crateDrop,
             EventCue.StoneGroupSwap => stoneGroupSwap,
+            EventCue.RescueSplash => rescueSplash,
             _ => null
         };
 

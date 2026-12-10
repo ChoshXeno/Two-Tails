@@ -41,6 +41,7 @@ namespace TwoTails.Level1
         private Vector3 rescueLogStart;
         private Quaternion rescueLogRotation, otterRestRotation;
         private float rescueReleasedAt;
+        private bool rescueSplashPlayed;
         [SerializeField] private BoxCollider[] symbolPlates;
         [SerializeField, Min(0f)] private float symbolPlatePressDepth = .035f;
         private Transform[] symbolPlateVisuals;
@@ -357,6 +358,11 @@ namespace TwoTails.Level1
                     Vector3.Lerp(rescueLogStart, releasedLogPose.position, blend) + Vector3.up * bob,
                     Quaternion.Slerp(rescueLogRotation, releasedLogPose.rotation, blend));
                 if (elapsed < .85f) return;
+                if (!rescueSplashPlayed)
+                {
+                    rescueSplashPlayed = true;
+                    gameplayAudio?.RescueLogSplashed(releasedLogPose.position);
+                }
             }
             bool bothAboard = Inside(ferryBoarding, players[0]) && Inside(ferryBoarding, players[1]) &&
                 IsOn(players[0], ferry.mover) && IsOn(players[1], ferry.mover);

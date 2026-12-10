@@ -109475,6 +109475,22 @@ MonoBehaviour:
     playbackSpeed: 1
     toneCutoffHz: 22000
   creakLocalXAngle: -90
+  seesawWoodDrop:
+    clip: {fileID: 8300000, guid: 5fe71d88ecb16994f938f4b5932b2cbf, type: 3}
+    volume: .65
+    distance: 22
+    sourceAnchor: {fileID: 0}
+    sourceOffset: {x: 0, y: 0, z: 0}
+    playbackSpeed: 1
+    toneCutoffHz: 22000
+  rescueSplash:
+    clip: {fileID: 8300000, guid: 7fdf620ce4e9dea4ea50947d25682864, type: 3}
+    volume: .75
+    distance: 22
+    sourceAnchor: {fileID: 0}
+    sourceOffset: {x: 0, y: 0, z: 0}
+    playbackSpeed: 1
+    toneCutoffHz: 22000
   crateDragLoop:
     clip: {fileID: 8300000, guid: 1d1241f290026a045b89504ff1fd4a2f, type: 3}
     volume: 0.47

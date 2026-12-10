@@ -38,16 +38,14 @@ namespace TwoTails.Level1
         [SerializeField, Min(0), Tooltip("Neutral half-width from the pivot in world metres.")]
         private float centerDeadZone = .38f;
         [SerializeField, Min(1)] private float maximumAngularSpeed = 30f;
+        [SerializeField, Min(1)] private float loadedAngularSpeed = 18f;
         [SerializeField, Min(0)] private float springStrength = 40f;
         [SerializeField, Min(0)] private float angularDamping = 12f;
         [SerializeField, Min(1)] private float maximumAngularAcceleration = 160f;
         [SerializeField, Min(.001f)] private float angleTolerance = .03f;
         [SerializeField, Min(.01f)] private float crateGroundContactTolerance = .16f;
         [SerializeField, Range(0,1)] private float deckFriction = .8f;
-        [SerializeField] private bool enableSurfaceAlignment = true;
-        [SerializeField, Min(0)] private float surfaceAlignmentSpeed = 5f;
         [SerializeField, Min(0)] private float supportNormalSmoothing = 14f;
-        [SerializeField, Range(0,80)] private float maximumAlignmentAngle = 40f;
         [SerializeField, Min(0f), Tooltip("Maximum tangent acceleration in m/s² while driving a supported crate on the deck.")]
         private float slopeDriveAcceleration = 28f;
         public int LastNonNeutralTiltDirection { get; private set; }
@@ -98,15 +96,12 @@ namespace TwoTails.Level1
 
         private sealed class CrateMotion
         {
-            public RigidbodyConstraints OriginalConstraints;
             public Vector3 Normal = Vector3.up;
             public Vector3 DesiredVelocity;
             public float PushResponse;
             public bool Pending;
             public bool Aligning;
-            public Vector3 Heading;
             public Vector3 SupportVelocity;
-            public Vector3 AlignmentNormal = Vector3.up;
             public float FullDeckSupportTime;
             public float OffDeckTime;
             public bool DeckTiltActive;
@@ -125,7 +120,9 @@ namespace TwoTails.Level1
                 if (crates[i] != null)
                 {
                     crateColliders[i] = crates[i].GetComponent<Collider>();
-                    crateMotion[i] = new CrateMotion { OriginalConstraints = crates[i].constraints };
+                    crateMotion[i] = new CrateMotion();
+                    crates[i].constraints &= ~RigidbodyConstraints.FreezeRotation;
+                    crates[i].maxDepenetrationVelocity = Mathf.Min(crates[i].maxDepenetrationVelocity, 1.5f);
                 }
             deckMaterial = new PhysicsMaterial("Seesaw Deck") { staticFriction = deckFriction,
                 dynamicFriction = deckFriction, frictionCombine = PhysicsMaterialCombine.Maximum };
@@ -195,15 +192,12 @@ namespace TwoTails.Level1
             {
                 if (crates[i] == null || crateMotion[i] == null) continue;
                 var motion = crateMotion[i];
-                crates[i].constraints = motion.OriginalConstraints;
                 motion.Normal = Vector3.up;
-                motion.AlignmentNormal = Vector3.up;
                 motion.FullDeckSupportTime = motion.OffDeckTime = 0f;
                 motion.DeckTiltActive = false;
                 motion.DriveBlend = 0f;
                 motion.SupportVelocity = Vector3.zero;
                 motion.Pending = motion.Aligning = false;
-                motion.Heading = Vector3.zero;
             }
         }
 
@@ -258,11 +252,7 @@ namespace TwoTails.Level1
             RaycastHit lead = default;
             bool approaching = pending && FindApproachingDeck(crateColliders[index].bounds, motion.DesiredVelocity, out lead);
             bool onDeck = supported && support.rigidbody == board;
-            if ((onDeck || approaching) && !motion.Aligning)
-            {
-                motion.Aligning = true;
-                motion.Heading = crate.rotation * Vector3.forward;
-            }
+            if (onDeck || approaching) motion.Aligning = true;
             if (!motion.Aligning) return;
 
             float dt = Time.fixedDeltaTime;
@@ -288,33 +278,8 @@ namespace TwoTails.Level1
                     normal = Vector3.Slerp(normal, lead.normal, .7f);
                 float normalBlend = supportNormalSmoothing > 0f ? 1f - Mathf.Exp(-supportNormalSmoothing * dt) : 1f;
                 motion.Normal = Vector3.Slerp(motion.Normal, normal, normalBlend);
-                // While straddling the seam, drive uphill but don't rotate the box into either
-                // contact surface. Once aboard, ignore brief terrain hits at the trailing edge.
-                if (onDeck == motion.DeckTiltActive)
-                    motion.AlignmentNormal = Vector3.Slerp(motion.AlignmentNormal, support.normal, normalBlend);
-                var alignmentNormal = motion.AlignmentNormal;
-                if (enableSurfaceAlignment && Vector3.Angle(Vector3.up, alignmentNormal) <= maximumAlignmentAngle)
-                {
-                    crate.constraints = motion.OriginalConstraints & ~RigidbodyConstraints.FreezeRotation;
-                    var heading = Vector3.ProjectOnPlane(motion.Heading, alignmentNormal);
-                    if (heading.sqrMagnitude < .001f)
-                        heading = Vector3.Cross(crate.rotation * Vector3.right, alignmentNormal);
-                    var targetRotation = Quaternion.LookRotation(heading, alignmentNormal);
-                    var correction = targetRotation * Quaternion.Inverse(crate.rotation);
-                    correction.ToAngleAxis(out float angle, out var axis);
-                    if (angle > 180f) angle -= 360f;
-                    var desiredSpin = axis * (angle * Mathf.Deg2Rad * surfaceAlignmentSpeed);
-                    // Ease into the new pitch instead of replacing the box's spin when support changes.
-                    var targetSpin = Vector3.ClampMagnitude(desiredSpin, 2.5f);
-                    var spinCorrection = (targetSpin - crate.angularVelocity) * 14f;
-                    crate.AddTorque(Vector3.ClampMagnitude(spinCorrection, 28f), ForceMode.Acceleration);
-                }
-                if (!onDeck && !approaching && !motion.DeckTiltActive && !pending &&
-                    Vector3.Angle(crate.rotation * Vector3.up, alignmentNormal) < 2f)
-                {
-                    crate.constraints = motion.OriginalConstraints;
+                if (!onDeck && !approaching && !motion.DeckTiltActive && !pending)
                     motion.Aligning = false;
-                }
             }
             var supportVelocity = onDeck ? board.GetPointVelocity(support.point) : Vector3.zero;
             motion.SupportVelocity = Vector3.Lerp(motion.SupportVelocity, supportVelocity, 1f - Mathf.Exp(-12f * dt));
@@ -354,10 +319,7 @@ namespace TwoTails.Level1
                 var slopeDrive = Vector3.ClampMagnitude(acceleration, slopeDriveAcceleration);
                 var drive = Vector3.Lerp(flatDrive, slopeDrive, motion.DriveBlend);
                 if (onDeck)
-                {
-                    float intoDeck = Vector3.Dot(drive, support.normal);
-                    if (intoDeck < 0f) drive -= support.normal * intoDeck;
-                }
+                    drive = Vector3.ClampMagnitude(Vector3.ProjectOnPlane(drive, support.normal), slopeDriveAcceleration);
                 crate.AddForce(drive, ForceMode.Acceleration);
                 return;
             }
@@ -471,6 +433,7 @@ namespace TwoTails.Level1
                 riding[i] = true;
                 CountLoad(player, hit, animal.Weight);
             }
+            bool crateOnDeck = false;
             for (int i = 0; i < crates.Length; i++)
             {
                 var crate = crates[i];
@@ -479,7 +442,10 @@ namespace TwoTails.Level1
                     !crate.gameObject.activeInHierarchy || System.Array.IndexOf(crates, crate) != i) continue;
                 bool supported = FindCrateSupport(shape.bounds, out var hit, true);
                 if (supported && hit.rigidbody == board)
+                {
+                    crateOnDeck = true;
                     CountLoad(crate, hit, mediumCrateWeight);
+                }
                 UpdateCrate(i, supported, hit);
             }
 
@@ -488,7 +454,8 @@ namespace TwoTails.Level1
             float error = TargetTilt - CurrentTilt;
             float acceleration = Mathf.Clamp(drive - angularDamping * AngularVelocity,
                 -maximumAngularAcceleration, maximumAngularAcceleration);
-            AngularVelocity = Mathf.Clamp(AngularVelocity + acceleration * dt, -maximumAngularSpeed, maximumAngularSpeed);
+            float speedLimit = crateOnDeck ? Mathf.Min(maximumAngularSpeed, loadedAngularSpeed) : maximumAngularSpeed;
+            AngularVelocity = Mathf.Clamp(AngularVelocity + acceleration * dt, -speedLimit, speedLimit);
             float next = CurrentTilt + AngularVelocity * dt;
             // An already tilted board returns smoothly. A board inside the equal-load envelope
             // cannot gain extra height by coasting through its cap.

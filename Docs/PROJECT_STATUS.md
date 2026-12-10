@@ -1,5 +1,13 @@
 # Two Tails project status
 
+## Seesaw launch and impact audio
+
+Seesaw drive projects crate acceleration onto the actual deck contact plane. The loaded board has a lower angular speed limit and crate depenetration speed is capped. Crate rotation stays physics-driven. Both formal scenes assign Woodcreak at −90°, an independently configurable wood-drop cue at −62.8° and −117° using CrateDrop.mp3, and WaterWoosh at the released otter log position. The log cues once on arrival and uses the existing online gameplay audio event. C# source compilation and diff checks passed. Play Mode launch and audible timing checks remain pending.
+
+## Crate handling
+
+Both formal Level 1 scenes use 4.75 m/s push and 5.25 m/s pull targets. Active ropes survive temporary loss of ground contact, separation, and entry onto the seesaw. The seesaw uses its tangential drive for a pulled crate and no longer applies a face-up torque or restores frozen rotation during play. Actual crate resets still restore their spawn pose. Source compilation and diff checks passed. Play Mode checks are pending for rope continuity and flipped crates on the deck in local and online play.
+
 ## Vine launch and Start Square
 
 Monkey rejects discontinuous vine grip poses before moving and clamps the inherited swing velocity on a jump. The Start Square trigger in both formal Level 1 scenes moved down 0.221 m so its volume reaches standing feet. The Square sensor index and symbol 2 log mapping remain connected. C# source compilation passed. Next step is to verify repeated climbs and jumps at vine tops and to step onto Start Square in each gameplay mode.
