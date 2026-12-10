@@ -256,6 +256,12 @@ namespace TwoTails.Level1
             if (!motion.Aligning) return;
 
             float dt = Time.fixedDeltaTime;
+            if (pending && (onDeck || approaching))
+            {
+                Vector3 spin = crate.angularVelocity;
+                Vector3 yaw = Vector3.Project(spin, Vector3.up);
+                crate.angularVelocity = yaw + (spin - yaw) * Mathf.Exp(-18f * dt);
+            }
             var bounds = crateColliders[index].bounds;
             var alongDeck = Vector3.ProjectOnPlane(board.rotation * leftAxis, Vector3.up).normalized;
             float reach = .65f * (Mathf.Abs(alongDeck.x) * bounds.extents.x +

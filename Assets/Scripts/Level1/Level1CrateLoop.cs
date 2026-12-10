@@ -15,6 +15,14 @@ namespace TwoTails.Level1
         private Vector3[] bridgePlatePressed;
         internal int BridgePlateMask { get; private set; }
         internal Rigidbody[] AudioCrates => crates;
+        internal bool SecondCrateTouches(BoxCollider area)
+        {
+            if (area == null || !area.enabled || !area.gameObject.activeInHierarchy ||
+                crateShapes == null || crateShapes.Length < 2 || crateShapes[1] == null) return false;
+            var shape = crateShapes[1];
+            return Physics.ComputePenetration(area, area.transform.position, area.transform.rotation,
+                shape, shape.transform.position, shape.transform.rotation, out _, out _);
+        }
         internal BoxCollider[] AudioBridgePlates => bridgePlates;
         internal Transform AudioWheel => wheelRotor;
         internal Transform AudioSeesaw => controlledSeesaw != null ? controlledSeesaw.transform : seesawPivot;
@@ -44,8 +52,10 @@ namespace TwoTails.Level1
         [SerializeField] private float bridgeCloseSpeed = 5f;
         [SerializeField] private float wheelTripSeconds = 4f;
         [SerializeField] private float bridgeAngularAcceleration = 48f;
-        [SerializeField] private float cratePushSpeed = 4.75f;
-        [SerializeField, Min(0f)] private float cratePullSpeed = 5.25f;
+        [SerializeField] private float cratePushSpeed = 5.75f;
+        [SerializeField, Min(0f)] private float cratePullSpeed = 6.25f;
+        [SerializeField, Min(1f)] private float crateSizeMultiplier = 1.1f;
+        [SerializeField, Min(.1f)] private float ropeDropLimit = 1.25f;
         [SerializeField] private float cratePushResponse = .95f;
         [SerializeField, Range(0, 1)] private float crateDynamicFriction = .04f;
         [SerializeField, Range(0, 1)] private float crateStaticFriction = .08f;
@@ -135,6 +145,7 @@ namespace TwoTails.Level1
             {
                 start[i] = crates[i].position;
                 rotations[i] = crates[i].rotation;
+                crates[i].transform.localScale *= crateSizeMultiplier;
                 if (crates[i].TryGetComponent<Collider>(out var contact))
                 {
                     crateShapes[i] = contact;
@@ -247,7 +258,7 @@ namespace TwoTails.Level1
             else StepLegacyCargo(dt);
 
             for (int i = 0; i < crates.Length; i++)
-                if (!crates[i].isKinematic && (crates[i].position.y < 5f ||
+                if (cargoPullers[i] == null && !crates[i].isKinematic && (crates[i].position.y < 5f ||
                     Vector3.Distance(crates[i].position, start[i]) > 140f))
                     ResetCrate(i);
         }
@@ -438,8 +449,7 @@ namespace TwoTails.Level1
             if (!player.CanLoadMovingSupport) return false;
             Vector3 hand = player.transform.position + Vector3.up * .75f;
             Vector3 toCrate = crate.position - hand;
-            if (toCrate.sqrMagnitude > 2.25f ||
-                Vector3.Dot(player.Facing.forward, toCrate.normalized) < .25f) return false;
+            if (toCrate.sqrMagnitude > 2.25f) return false;
             return !Physics.Linecast(hand, crate.position, out var hit, ~0, QueryTriggerInteraction.Ignore) ||
                 hit.rigidbody == crate || hit.transform.IsChildOf(player.transform);
         }
@@ -483,6 +493,14 @@ namespace TwoTails.Level1
                 error = Vector3.ProjectOnPlane(
                     puller.transform.position + cargoGripOffsets[index] - crate.position, Vector3.up);
                 Vector3 velocity = crate.linearVelocity;
+                float drop = puller.transform.position.y - crate.position.y;
+                float gravityStep = crate.useGravity ? Physics.gravity.y * dt : 0f;
+                float minimumVerticalSpeed = (drop - ropeDropLimit) / Mathf.Max(.001f, dt) - gravityStep;
+                if (velocity.y < minimumVerticalSpeed)
+                {
+                    velocity.y = Mathf.Min(minimumVerticalSpeed, cratePullSpeed);
+                    crate.linearVelocity = velocity;
+                }
                 Vector3 target = Vector3.ClampMagnitude(error * 22f, cratePullSpeed);
                 if (controlledSeesaw == null || !controlledSeesaw.QueueCratePush(crate, target, cratePushResponse))
                 {

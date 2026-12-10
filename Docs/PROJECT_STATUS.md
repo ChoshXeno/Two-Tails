@@ -1,5 +1,13 @@
 # Two Tails project status
 
+## Sanctuary local controllers
+
+Sanctuary's `Local Split Screen` rig already contains the `P1 Fox` and `P2 Monkey` controller prefabs and their two follow cameras. `SanctuaryEntry` now explicitly enables that rig for split-screen and disables it before online network players are activated. This prevents duplicate local animals online while ensuring both local controllers spawn on Sanctuary entry. Source diff checks are pending Play Mode confirmation.
+
+## Fox Signal, respawn and crate handling
+
+Fox Signal picking now ignores intervening geometry while choosing the nearest eligible registered target at the click or tap. Level 1 story checkpoints advance per animal for markers 14, 16, 17, 19, 20, 21, 23–26. Marker 19 advances Fox when crate 2 overlaps its trigger, outranks marker 20, and cancels the 30-second crate hint timer started by Fox reaching marker 20. New checkpoints without authored anchors sample the arriving animal's grounded pose. Both formal scenes use 5.75 m/s push and 6.25 m/s pull, crates scale by 1.1 at runtime, and a held rope brakes a drop at a 1.25 m vertical offset. Seesaw drive damps tipping without restoring a particular face orientation. Unity's bundled C# compiler and scoped diff checks passed. Play Mode verification is pending for checkpoint landings, mouse and touch picking, crate fits and suspension, and online authority.
+
 ## Split-screen night-vision light boundary
 
 Live Level1_Final Play Mode inspection showed Mobile_RPAsset was active, with Forward and a four-additional-light per-object limit. Riverbank blue point lights were enabled above the terrain on matching rendering layer 1. Switched Mobile_Renderer to Forward+ to remove that per-object selection limit on the terrain. Both formal scenes retain the Monkey terrain visibility shader. Post-change visual comparison and physical mobile performance remain to be verified.

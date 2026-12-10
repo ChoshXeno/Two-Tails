@@ -31,6 +31,9 @@ namespace TwoTails.Adventure
             var flow = AdventureFlow.Instance;
             if (flow != null && flow.Mode == AdventureMode.Online)
             {
+                // Sanctuary contains local Fox and Monkey controller prefabs for
+                // split-screen. Keep them dormant when online network players spawn.
+                if (splitRig != null) splitRig.SetActive(false);
                 onlineView.gameObject.SetActive(true);
                 var network = NetworkManager.Singleton;
                 while (network != null && network.IsListening && network.LocalClient?.PlayerObject == null)
@@ -39,7 +42,11 @@ namespace TwoTails.Adventure
                     player.ActivateAdventurePlayer(onlineView);
                 if (Application.isMobilePlatform) BuildTouchControls();
             }
-            else splitRig.SetActive(true);
+            else if (splitRig != null)
+            {
+                // This rig owns both scene controllers: P1 Fox and P2 Monkey.
+                splitRig.SetActive(true);
+            }
             flow?.EnterGameplay();
 
             float start = Time.unscaledTime;

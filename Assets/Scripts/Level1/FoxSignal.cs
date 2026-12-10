@@ -165,22 +165,7 @@ namespace TwoTails.Level1
                 }
             }
             if (chosen == null) return;
-            foreach (var hit in Physics.RaycastAll(ray, nearest, camera.cullingMask, QueryTriggerInteraction.Ignore))
-                if (!hit.transform.IsChildOf(chosen.root) && !hit.transform.IsChildOf(fox) &&
-                    (hit.collider is TerrainCollider || hit.collider is MeshCollider &&
-                     hit.collider.TryGetComponent<Renderer>(out var surface) && Visible(surface))) return;
-            // Many dressed platforms and props have no collider. Test opaque
-            // rendered geometry too, so a click cannot pass through those meshes.
-            foreach (var root in gameObject.scene.GetRootGameObjects())
-            foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>())
-            {
-                if (!Visible(renderer) || renderer.transform.IsChildOf(chosen.root) ||
-                    (camera.cullingMask & (1 << renderer.gameObject.layer)) == 0 ||
-                    !renderer.bounds.IntersectRay(ray, out float distance) || distance >= nearest) continue;
-                if (Array.Exists(renderer.sharedMaterials, material => material != null &&
-                    material.renderQueue < 2450 && !material.IsKeywordEnabled("_ALPHATEST_ON")) &&
-                    TryHit(renderer, ray, nearest - .015f, out _)) return;
-            }
+            // Selection considers registered targets only, even behind an occluder.
             if (submit != null)
             {
                 pending = true;

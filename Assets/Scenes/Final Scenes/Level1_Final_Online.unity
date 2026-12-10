@@ -73198,8 +73198,8 @@ MonoBehaviour:
   bridgeCloseSpeed: 5
   wheelTripSeconds: 4
   bridgeAngularAcceleration: 48
-  cratePushSpeed: 4.75
-  cratePullSpeed: 5.25
+  cratePushSpeed: 5.75
+  cratePullSpeed: 6.25
   cratePushResponse: 0.24
   crateDynamicFriction: 0.04
   crateStaticFriction: 0.08

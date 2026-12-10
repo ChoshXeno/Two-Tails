@@ -67,6 +67,8 @@ namespace TwoTails.Level1
             {
                 ("Monkey", "Look at us. Professional seesaw engineers."),
                 ("Fox", "Let's not put that on our resumes."),
+                ("Fox", "Anyway, I think we need to get to higher ground."), 
+                ("Fox", "Let's see if we can find anything else in front."),
             }),
             ("E04_04_GiantPineTree", new[]
             {
@@ -85,12 +87,12 @@ namespace TwoTails.Level1
                 ("Monkey", "Hey, it worked!"),
                 ("Fox", "Wait... who's going to keep the plates pressed while we cross?"),
                 ("Monkey", "...I knew that was too easy."),
+                ("Fox", "How about the crate just now? We could see waterwheel to bring it up."),
+                ("Monkey", "Great. More heavy lifting."),
             }),
             ("E04_07_CrateHint", new[]
             {
                 ("Fox", "Remember those crates from the seesaw? We could use them to hold down the plates."),
-                ("Monkey", "Great. More heavy lifting."),
-                ("Fox", "You're getting pretty good at it."),
             }),
             ("E05_01_PondNoise", new[]
             {

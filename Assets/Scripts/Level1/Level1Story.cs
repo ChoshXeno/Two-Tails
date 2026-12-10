@@ -47,6 +47,9 @@ namespace TwoTails.Level1
         private readonly HashSet<int> accepted = new();
         private readonly HashSet<int> completed = new();
         private readonly int[] checkpointProgress = new int[2];
+        private readonly Transform[] sampledCheckpoints = new Transform[2];
+        private float crateHintDue = -1f;
+        private bool crateDelivered;
         private int sequence = -1, line, firstSeat, revision, readyMask, cameraReadyMask;
         private int ravineArrivals, platformArrivals, firstPlatformSeat = -1;
         private int lastAdvanceFrame = -1;
@@ -86,6 +89,8 @@ namespace TwoTails.Level1
         private void OnDestroy()
         {
             if (canvas != null) Destroy(canvas);
+            foreach (var anchor in sampledCheckpoints)
+                if (anchor != null) Destroy(anchor.gameObject);
         }
 
         private void Update()
@@ -120,11 +125,18 @@ namespace TwoTails.Level1
             {
                 int mask = ArrivalMask(entry.area);
                 if (entry.marker == 27) continue;
-                if (!entry.requiresFerry || traversal.FerryCompleted)
+                if (entry.marker == 19)
+                {
+                    crateDelivered |= crates != null && crates.SecondCrateTouches(entry.area);
+                    if (crateDelivered) UpdateCheckpoint(entry, 1);
+                }
+                else
                     UpdateCheckpoint(entry, mask);
+                if (entry.marker == 20 && (mask & 1) != 0 && crateHintDue < 0f && !crateDelivered)
+                    crateHintDue = Time.time + 30f;
                 if (phase != Phase.Exploring) continue;
                 if (entry.marker == 17) { TrackPlatform(mask); continue; }
-                if (entry.marker is 14 or 22 or 23 || string.IsNullOrEmpty(entry.dialogue)) continue;
+                if (entry.marker is 14 or 20 or 22 or 23 || string.IsNullOrEmpty(entry.dialogue)) continue;
                 if (entry.marker == 11)
                 {
                     ravineArrivals |= mask;
@@ -134,6 +146,8 @@ namespace TwoTails.Level1
             }
             if (phase == Phase.Exploring)
             {
+                if (!crateDelivered && crateHintDue >= 0f && Time.time >= crateHintDue)
+                    Enqueue("E04_07_CrateHint");
                 if (traversal.FirstStoneSwapCompleted) Enqueue("E03_04_FirstStoneSwap");
                 if (crates.BridgeLoweredOnce) Enqueue("E04_06_BridgeFirstActivated");
                 if (traversal.OtterRescued) Enqueue("E06_01_OtterRescued");
@@ -192,13 +206,25 @@ namespace TwoTails.Level1
 
         private void UpdateCheckpoint(Arrival entry, int mask)
         {
+            bool newCheckpoint = entry.marker is 14 or 16 or 17 or 20 or 26;
+            if (!newCheckpoint && entry.checkpointIndex <= 0) return;
+            int progress = entry.marker == 19 ? 205 : entry.marker * 10;
             for (int seat = 0; seat < players.Length; seat++)
             {
-                if (entry.checkpointIndex <= checkpointProgress[seat] ||
-                    !Eligible(mask & (1 << seat), entry.checkpointEligibility)) continue;
+                var eligibility = entry.marker is 14 or 19 or 20 ? Eligibility.Fox : entry.checkpointEligibility;
+                if (progress <= checkpointProgress[seat] || !Eligible(mask & (1 << seat), eligibility)) continue;
                 var anchor = seat == 0 ? entry.foxRespawn : entry.monkeyRespawn;
-                if (anchor == null) continue;
-                checkpointProgress[seat] = entry.checkpointIndex;
+                if (anchor == null)
+                {
+                    var player = players[seat];
+                    if (!newCheckpoint || !player.CanLoadMovingSupport) continue;
+                    anchor = sampledCheckpoints[seat];
+                    if (anchor == null)
+                        sampledCheckpoints[seat] = anchor = new GameObject(player.name + " Respawn").transform;
+                    anchor.SetParent(entry.area.transform);
+                    anchor.SetPositionAndRotation(player.transform.position, player.Facing.rotation);
+                }
+                checkpointProgress[seat] = progress;
                 players[seat].StoryCheckpoint = anchor;
                 if (logEvents) Debug.Log($"{players[seat].name} reached {entry.checkpoint}", this);
             }
@@ -312,6 +338,8 @@ namespace TwoTails.Level1
             accepted.Clear();
             completed.Clear();
             Array.Clear(checkpointProgress, 0, checkpointProgress.Length);
+            crateDelivered = false;
+            crateHintDue = -1f;
             ravineArrivals = platformArrivals = readyMask = cameraReadyMask = 0;
             firstPlatformSeat = -1;
             sequence = -1;
