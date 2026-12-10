@@ -30,7 +30,7 @@ namespace TwoTails.Level1
             {
                 ("Fox", "I'll head up there and get a better view. Think you can climb that wall?"),
                 ("Monkey", "Finally, something I'm actually good at."),
-                ("Fox", "Show-off."),
+                ("Fox", "Yeah, yeah, yeah..."),
             }),
             ("E03_03_RiverBank", new[]
             {
@@ -57,7 +57,6 @@ namespace TwoTails.Level1
                 ("Fox", "See that plank? It's like a seesaw. One of us could weigh down an end and lift the other up."),
                 ("Monkey", "Are you calling me heavy?"),
                 ("Fox", "I'm calling you helpful."),
-                ("Monkey", "Nice save. Let's try it."),
             }),
             ("E04_02_FirstAnimalReachedPlatform", new[]
             {
@@ -97,6 +96,7 @@ namespace TwoTails.Level1
             {
                 ("Fox", "Shh... did you hear that? Something's moving near the pond."),
                 ("Monkey", "Please tell me it's something friendly."),
+                ("Otter", "Heyy! Anyone there? This heavy log is getting me pinned down."),
                 ("Fox", "Let's go check. Someone might need our help."),
             }),
             ("E06_01_OtterRescued", new[]
@@ -105,17 +105,20 @@ namespace TwoTails.Level1
                 ("Fox", "Are you alright?"),
                 ("Otter", "A little wet, but that's never really been a problem for me."),
                 ("Monkey", "Glad someone's enjoying all this water."),
+                ("Fox", "Hey, Mr. Otter, do you know a way that leads to Beaver?"),
+                ("Otter", "Oh, he is just right up there, not far away."),
+                ("Otter", "Come on, hop onto this raft and I will take you across."),
             }),
             ("E06_02_OtterTransportCompleted", new[]
             {
                 ("Fox", "Thanks, Otter! We couldn't have crossed without you."),
                 ("Otter", "Anytime! Stay safe, you two."),
-                ("Monkey", "Now that's how you cross a river."),
+                ("Monkey", "Hope he won't charge us in the future."),
                 ("Fox", "Come on, let's keep moving."),
             }),
             ("E08_01_LoggingDiscovery", new[]
             {
-                ("Fox", "...Whoa. Look at all those trees. Humans did this?"),
+                ("Fox", "...Whoa. Look at all those trees. Humans did all this?"),
                 ("Monkey", "Look at what? It's still dark, remember?"),
                 ("Fox", "The trees... they're gone. Almost all of them."),
                 ("Monkey", "...Oh."),
@@ -143,7 +146,7 @@ namespace TwoTails.Level1
                 ("Beaver", "The flood? Is everyone alright?"),
                 ("Fox", "We found Otter, but some of our friends are still missing. We were hoping you might know something."),
                 ("Beaver", "I see. Alright, count me in. Let's head back together."),
-                ("Monkey", "Please tell me there's an easier way down."),
+                ("Monkey", "Please tell me there's a shortcut."),
                 ("Beaver", "Of course there is."),
                 ("Monkey", "...You've got to be kidding me."),
                 ("Fox", "Come on, you two. Everyone's waiting for us."),
