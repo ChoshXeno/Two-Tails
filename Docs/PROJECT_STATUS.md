@@ -1,5 +1,9 @@
 # Two Tails project status
 
+## Vine launch and Start Square
+
+Monkey rejects discontinuous vine grip poses before moving and clamps the inherited swing velocity on a jump. The Start Square trigger in both formal Level 1 scenes moved down 0.221 m so its volume reaches standing feet. The Square sensor index and symbol 2 log mapping remain connected. C# source compilation passed. Next step is to verify repeated climbs and jumps at vine tops and to step onto Start Square in each gameplay mode.
+
 ## Pause settings input fix
 
 The Editor log traced the repeated MissingReferenceException to camera and gameplay input reading a destroyed UI selection after leaving pause settings. The pause menu now clears selection before destroying a page, and both input paths share a Unity-aware focus check. C# source compilation passed. Next check is to drag Music Volume, return, and resume in Level1_Final Play Mode.

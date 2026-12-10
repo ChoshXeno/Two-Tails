@@ -310,32 +310,48 @@ namespace TwoTails.Prototype
                 }
             }
             if (rope == null) return false;
+            float minimumDepth = Mathf.Min(.6f, rope.Length);
+            float nextDepth = Mathf.Clamp(ropeDepth - ropeClimb * rope.ClimbSpeed * dt, minimumDepth, rope.Length);
+            Vector3 desiredFeet = rope.Point(nextDepth) - Vector3.up * RopeGripHeight;
+            Vector3 correction = desiredFeet - transform.position;
+            // A discontinuous grip pose must not become a long CharacterController sweep.
+            if (correction.sqrMagnitude > .75f * .75f)
+            {
+                DetachRope();
+                verticalSpeed = 0f;
+                ropeMomentum = Vector3.zero;
+                jumpPending = false;
+                return false;
+            }
             if (jumpPending)
             {
-                Vector3 release = rope.Velocity(ropeDepth);
+                float jumpSpeed = Mathf.Sqrt(2f * gravity * jumpHeight);
+                // Chain constraint corrections can inflate the sampled release velocity.
+                Vector3 release = Vector3.ClampMagnitude(rope.Velocity(ropeDepth), speed);
                 ropeMomentum = Vector3.ProjectOnPlane(release, Vector3.up);
-                verticalSpeed = release.y + Mathf.Sqrt(2f * gravity * jumpHeight);
-                releasedRope = rope;
-                regrabAt = Time.time + .32f;
-                rope = null;
+                verticalSpeed = jumpSpeed + Mathf.Clamp(release.y, -jumpSpeed * .5f, jumpSpeed * .5f);
+                DetachRope();
                 jumpPending = false;
                 controller.Move((ropeMomentum + direction * speed + Vector3.up * verticalSpeed) * dt);
                 return true;
             }
 
-            float nextDepth = Mathf.Clamp(ropeDepth - ropeClimb * rope.ClimbSpeed * dt, .6f, rope.Length);
-            Vector3 desiredFeet = rope.Point(nextDepth) - Vector3.up * RopeGripHeight;
-            controller.Move(desiredFeet - transform.position);
+            controller.Move(correction);
             if ((transform.position - desiredFeet).sqrMagnitude < .04f) ropeDepth = nextDepth;
             else if ((transform.position - desiredFeet).sqrMagnitude > .7f)
             {
-                releasedRope = rope;
-                regrabAt = Time.time + .32f;
-                rope = null;
+                DetachRope();
                 return false;
             }
             rope.Drive(this, direction);
             return true;
+        }
+
+        private void DetachRope()
+        {
+            releasedRope = rope;
+            regrabAt = Time.time + .32f;
+            rope = null;
         }
 
         private bool ClearAt(Vector3 feet)
