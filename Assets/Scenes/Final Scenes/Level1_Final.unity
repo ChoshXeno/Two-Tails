@@ -92726,7 +92726,7 @@ MonoBehaviour:
   localLightFadeWidth: 0.45
   nightBrightness: 0.28
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
-  foxBrightness: 1
+  foxBrightness: 0.5
   foxGamma: 0.85
   transparentShader: {fileID: 4800000, guid: 3c9ff2200a9064e4393e1d82e54afb39, type: 3}
   revealBarriers: []
@@ -111032,7 +111032,7 @@ MonoBehaviour:
   adventureAudio: {fileID: 11400000, guid: 19fa64bdd7c46194ab03adf19eaddcaf, type: 2}
   forestLoop:
     clip: {fileID: 8300000, guid: 65db4e76829404d4ea3a954e945a14eb, type: 3}
-    volume: 0.25
+    volume: 0.08
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}

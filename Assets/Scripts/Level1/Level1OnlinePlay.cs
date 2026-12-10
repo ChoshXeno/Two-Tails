@@ -63,7 +63,10 @@ namespace TwoTails.Level1
         private Button create, join, copy, leave;
         private InputField code;
         private Text status, count, invite, leaveText, hint;
-        private Text touchInteract, touchDown;
+        private GameplayHudTheme hudTheme;
+        private GameplayActionVisual touchInteract, touchJump, touchDown;
+        private PrototypeScreenButton interactTouchInput, jumpTouchInput, downTouchInput;
+        private bool remoteInteraction, touchDialoguePress;
         private int localSeat = -1;
         private double nextSubmit, nextState;
         private bool wasConnected;
@@ -232,7 +235,7 @@ namespace TwoTails.Level1
                 follow.Bind(actors[seat].transform, actors[seat].Facing);
             }
             if (dragSurface != null) dragSurface.SetActive(seat >= 0);
-            if (touchControls != null) touchControls.SetActive(seat >= 0 && Application.isMobilePlatform);
+            if (touchControls != null) touchControls.SetActive(seat >= 0);
         }
 
         private void Update()
@@ -250,26 +253,51 @@ namespace TwoTails.Level1
             }
             if (Time.timeScale == 0)
             {
-                pressedInteract = pressedJump = false;
+                pressedInteract = pressedJump = touchDialoguePress = false;
                 return;
             }
             if (localSeat >= 0)
             {
                 var actor = actors[localSeat];
-                bool rope = actor.GetComponent<PrototypeAnimal>().Motion is
-                    PrototypeMotion.Rope or PrototypeMotion.Vine_Climb;
-                bool fox = signal != null && FoxSignal.CanUse(actor) && !rope;
+                var motion = actor.GetComponent<PrototypeAnimal>().Motion;
+                bool rope = motion is PrototypeMotion.Rope or PrototypeMotion.Vine_Climb;
+                bool wall = actor.IsClimbing || motion is PrototypeMotion.Climb or PrototypeMotion.Wall_Hang_Idle;
+                bool climbing = rope || wall;
+                bool fox = signal != null && FoxSignal.CanUse(actor) && !climbing;
                 if (hint != null && IsServer) hint.text = OnlineHint(actors[localSeat].ContextHint);
                 if (touchControls.activeSelf)
                 {
-                    touchInteract.text = rope ? "Up" : "Interact";
-                    touchDown.text = rope ? "Down" : "Signal";
-                    touchDown.transform.parent.gameObject.SetActive(rope || fox);
+                    bool swimming = actor.GetComponent<PrototypeSwimmer>()?.IsSwimming == true ||
+                        motion is PrototypeMotion.Swim_Start or PrototypeMotion.Swim_Loop or PrototypeMotion.Swim_Stop_Idle
+                            or PrototypeMotion.Dive_Loop or PrototypeMotion.Dive_Stop_Idle;
+                    var mechanics = actor.GetComponent<AnimalMechanicsActor>();
+                    bool dialogue = story != null && story.HasActiveDialogue;
+                    bool playable = !actor.IsRecovering && !actor.StoryLocked;
+                    bool beaver = mechanics != null && mechanics.IsBeaver;
+                    string jumpPath = climbing ? "<Gamepad>/buttonSouth" : swimming ? "<Gamepad>/buttonNorth" : "<Gamepad>/buttonWest";
+                    if (!jumpTouchInput.Held && jumpTouchInput.controlPath != jumpPath) jumpTouchInput.controlPath = jumpPath;
+                    string interactPath = climbing && !dialogue ? "<Gamepad>/buttonWest" : "<Gamepad>/buttonSouth";
+                    if (!interactTouchInput.Held && interactTouchInput.controlPath != interactPath) interactTouchInput.controlPath = interactPath;
+                    var interactor = actor.GetComponent<PrototypeInteractor>();
+                    var feedback = interactor != null ? interactor.GetFeedback() : PrototypeInteractor.Feedback.Hidden;
+                    bool target = actor.ContextHint != null || actor.IsGripping ||
+                        feedback is PrototypeInteractor.Feedback.OpenDoor or PrototypeInteractor.Feedback.CloseDoor ||
+                        mechanics != null && !string.IsNullOrEmpty(mechanics.Prompt);
+                    target |= traversalSimulation != null && traversalSimulation.WantsGameplayInteract(actor) || !IsServer && remoteInteraction;
+                    bool interaction = dialogue || playable && (target || climbing);
+                    var icon = dialogue ? hudTheme.paw : climbing ? hudTheme.vine :
+                        GameplayActionVisual.ContextIcon(hudTheme, actor, mechanics);
+                    touchInteract.Present(icon, interaction, false, interactTouchInput.Held);
+                    touchJump.Present(climbing || swimming ? hudTheme.up : hudTheme.jump, playable, false, jumpTouchInput.Held);
+                    var down = climbing || swimming ? hudTheme.down : fox ? hudTheme.signal : beaver ? hudTheme.build : hudTheme.down;
+                    touchDown.Present(down, playable && (climbing || swimming || fox || beaver), fox && signal.HudActive, downTouchInput.Held);
+                    string downPath = swimming ? "<Gamepad>/buttonWest" : "<Gamepad>/buttonNorth";
+                    if (!downTouchInput.Held && downTouchInput.controlPath != downPath) downTouchInput.controlPath = downPath;
                 }
                 if (fox && !wasRope && Application.isFocused && !code.isFocused &&
                     auxiliary?.WasPressedThisFrame() == true) signal.Toggle(actor);
                 wasRope = rope;
-                ReadLocalInput();
+                ReadLocalInput(wall);
             }
             if (IsSpawned && IsServer)
             {
@@ -306,17 +334,22 @@ namespace TwoTails.Level1
             if (!IsServer) signal?.Apply(current.Target.ToString(), current.End);
         }
 
-        private void ReadLocalInput()
+        private void ReadLocalInput(bool wall)
         {
             bool ready = Application.isFocused && code != null && !code.isFocused;
-            pressedInteract |= ready && interact.WasPressedThisFrame();
+            bool wallUp = wall && jumpTouchInput.Held, wallDown = wall && downTouchInput.Held;
+            bool interactStarted = ready && !wallUp && interact.WasPressedThisFrame();
+            pressedInteract |= interactStarted;
+            touchDialoguePress |= interactStarted && touchControls.activeSelf && story != null && story.HasActiveDialogue
+                && interactTouchInput.Held;
             pressedJump |= ready && jump.WasPressedThisFrame();
             if (!IsServer && Time.unscaledTimeAsDouble < nextSubmit) return;
             nextSubmit = Time.unscaledTimeAsDouble + .033;
             var axes = ready ? move.ReadValue<Vector2>() : Vector2.zero;
-            byte buttons = (byte)((ready && interact.IsPressed() ? 1 : 0) |
+            if (ready && (wallUp || wallDown)) axes.y = (wallUp ? 1 : 0) - (wallDown ? 1 : 0);
+            byte buttons = (byte)((ready && !wallUp && interact.IsPressed() ? 1 : 0) |
                 (ready && pressedInteract ? 2 : 0) | (ready && pressedJump ? 4 : 0) |
-                (ready && auxiliary != null && auxiliary.IsPressed() ? 8 : 0));
+                (ready && auxiliary != null && auxiliary.IsPressed() ? 8 : 0) | (ready && touchDialoguePress ? 16 : 0));
             float yaw = follow.transform.eulerAngles.y;
             int rev = story != null ? story.Revision : -1;
             if (IsServer) GiveInput(0, axes, buttons, yaw, rev);
@@ -330,7 +363,7 @@ namespace TwoTails.Level1
                     CameraReadyRpc(rev);
                 }
             }
-            pressedInteract = pressedJump = false;
+            pressedInteract = pressedJump = touchDialoguePress = false;
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -353,7 +386,7 @@ namespace TwoTails.Level1
             headings[actor].rotation = Quaternion.Euler(0f, yaw, 0f);
             inputReceived[seat] = Time.unscaledTimeAsDouble;
             inputDrivers[actor].ApplySceneInput(Vector2.ClampMagnitude(axes, 1f),
-                (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0, storyRevision);
+                (buttons & 1) != 0, (buttons & 2) != 0, (buttons & 4) != 0, (buttons & 8) != 0, storyRevision, (buttons & 16) != 0);
         }
 
         private void SendState()
@@ -425,6 +458,7 @@ namespace TwoTails.Level1
             actors[0].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)fox);
             actors[1].GetComponent<PrototypeAnimal>().ApplyMotion((PrototypeMotion)monkey);
             if (hint != null) hint.text = message.Length == 0 ? OnlineHint(prompt.ToString()) : message.ToString();
+            remoteInteraction = prompt.Length != 0;
             remoteBridgePlateMask = bridgePlateMask;
             remoteSymbolPlateMask = symbolPlateMask;
             remoteCrateDragMask = crateDragMask;
@@ -490,33 +524,31 @@ namespace TwoTails.Level1
             touchControls = root.gameObject;
             var baseRect = PrototypeTestMenu.Rect("Stick base",root,Vector2.zero,new Vector2(196,196));
             baseRect.anchoredPosition = new Vector2(140, 135);
-            var backdrop = baseRect.gameObject.AddComponent<Image>();
-            backdrop.color = new Color(.04f,.10f,.17f,.62f);
-            backdrop.raycastTarget = false;
+            hudTheme = GameplayHudTheme.Current;
+            var backdrop = GameplayHudTheme.Art(baseRect, "Outer ring", new Vector2(.5f, .5f), baseRect.sizeDelta, hudTheme.stickRing);
+            backdrop.color = new Color(1f, 1f, 1f, .72f);
             var handle = PrototypeTestMenu.Rect("Stick",baseRect,new Vector2(.5f,.5f),baseRect.sizeDelta);
             handle.gameObject.AddComponent<Image>().color = Color.clear;
-            var thumb = PrototypeTestMenu.Rect("Thumb",handle,new Vector2(.5f,.5f),new Vector2(110,110))
-                .gameObject.AddComponent<Image>();
-            thumb.color = new Color(.29f,.62f,.79f,.88f);
-            thumb.raycastTarget = false;
-            var stick = handle.gameObject.AddComponent<OnScreenStick>();
+            var thumb = GameplayHudTheme.Art(baseRect, "Thumb", new Vector2(.5f, .5f), new Vector2(88, 88), hudTheme.stickHandle);
+            baseRect.gameObject.AddComponent<GameplayStickThumb>().Bind(handle, thumb.rectTransform);
+            var stick = handle.gameObject.AddComponent<PrototypeScreenStick>();
             stick.controlPath = "<Gamepad>/leftStick";
-            stick.movementRange = 73f;
             stick.useIsolatedInputActions = true;
-            touchInteract = TouchAction(root,"Interact",new Vector2(-92, 258),"<Gamepad>/buttonSouth");
-            TouchAction(root,"Jump",new Vector2(-245, 106),"<Gamepad>/buttonWest");
-            touchDown = TouchAction(root,"Down",new Vector2(-92, 106),"<Gamepad>/buttonNorth");
-            touchDown.transform.parent.gameObject.SetActive(false);
+            stick.movementRange = 73f;
+            touchInteract = TouchAction(root, "Interact", new Vector2(-245, 106), "<Gamepad>/buttonSouth");
+            interactTouchInput = touchInteract.GetComponent<PrototypeScreenButton>();
+            touchJump = TouchAction(root, "Jump", new Vector2(-92, 258), "<Gamepad>/buttonWest");
+            jumpTouchInput = touchJump.GetComponent<PrototypeScreenButton>();
+            touchDown = TouchAction(root, "Ability", new Vector2(-92, 106), "<Gamepad>/buttonNorth");
+            downTouchInput = touchDown.GetComponent<PrototypeScreenButton>();
             touchControls.SetActive(false);
         }
 
-        private static Text TouchAction(Transform root,string label,Vector2 offset,string controlPath)
+        private static GameplayActionVisual TouchAction(Transform root, string name, Vector2 offset, string path)
         {
-            var rect=PrototypeTestMenu.Rect(label,root,new Vector2(1, 0),new Vector2(130,130));
-            rect.anchoredPosition = offset;
-            rect.gameObject.AddComponent<Image>().color=new Color(.06f,.16f,.27f,.85f);
-            rect.gameObject.AddComponent<PrototypeScreenButton>().controlPath=controlPath;
-            return PrototypeTestMenu.TextAt(rect,label,new Vector2(.5f,.5f),new Vector2(126,80),25);
+            var visual = GameplayActionVisual.Create(root, name, new Vector2(1, 0), offset);
+            visual.gameObject.AddComponent<PrototypeScreenButton>().controlPath = path;
+            return visual;
         }
 
         private void CreateInput(Transform panel)

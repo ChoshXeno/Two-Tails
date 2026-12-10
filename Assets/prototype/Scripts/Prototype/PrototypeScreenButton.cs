@@ -6,6 +6,7 @@ namespace TwoTails.Prototype
     public sealed class PrototypeScreenButton : OnScreenButton, IPointerDownHandler, IPointerUpHandler
     {
         private int? pointerId;
+        internal bool Held => pointerId.HasValue;
 
         void IPointerDownHandler.OnPointerDown(PointerEventData eventData)
         {

@@ -29,7 +29,7 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 875340100101}
   m_RendererFeatureMap: 05f255cecb000000
-  m_UseNativeRenderPass: 1
+  m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 2
   m_OpaqueLayerMask:

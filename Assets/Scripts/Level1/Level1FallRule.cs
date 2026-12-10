@@ -29,11 +29,10 @@ namespace TwoTails.Level1
                 ResetSample();
                 return;
             }
-            if (!motor.isActiveAndEnabled || !controller.enabled || motor.IsOnRope || motor.IsClimbing ||
+            if (motor.UsesLowGravity || !motor.isActiveAndEnabled || !controller.enabled || motor.IsOnRope || motor.IsClimbing ||
                 GetComponent<PrototypeSwimmer>()?.IsSwimming == true)
             {
-                airborne = false;
-                peak = transform.position.y;
+                ResetSample();
                 return;
             }
 

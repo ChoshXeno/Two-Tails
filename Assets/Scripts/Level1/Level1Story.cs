@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,11 +55,19 @@ namespace TwoTails.Level1
         private int ravineArrivals, platformArrivals, firstPlatformSeat = -1;
         private int lastAdvanceFrame = -1;
         private bool finalText, presented;
-        private float revealStarted, phaseStarted;
+        private const float CharactersPerSecond = 42f;
+        private const float AutoAdvanceDelay = 5f;
+        private float revealStarted, phaseStarted, autoAdvanceRemaining;
         private Phase phase;
         private GameObject canvas;
         private RectTransform dialoguePanel, completionPanel;
-        private Text speakerLabel, speechLabel, completionLabel, foxReady, monkeyReady;
+        private Text completionLabel, foxReady, monkeyReady;
+        private TextMeshProUGUI speakerLabel, speechLabel, advanceLabel;
+        private Image speakerTag;
+        private CanvasGroup dialogueFade;
+        private GameplayHudTheme hudTheme;
+        private Color tagColor;
+        private float dialogueOpacity;
         private CanvasGroup completionFade;
         private Image blackout;
 
@@ -68,6 +77,7 @@ namespace TwoTails.Level1
         internal bool CameraAcknowledgementNeeded => phase == Phase.Camera;
         internal bool LocalCameraReady => Time.unscaledTime >= phaseStarted + transitionDuration + dialogueStartDelay;
 
+        internal bool HasActiveDialogue => sequence >= 0 || phase == Phase.Finished;
         public string DialogueStatus => sequence < 0 ? phase.ToString() :
             $"{phase} · {Level1DialogueLines.Sequences[sequence].id} · line {line + 1} · {pending.Count} queued";
         public string PlatformArrivalStatus => firstPlatformSeat < 0 ? "Waiting" :
@@ -86,6 +96,12 @@ namespace TwoTails.Level1
                 actor.GetComponent<PrototypeLocalInput>().Story = this;
         }
 
+        private void Start()
+        {
+            if (gameObject.scene.name == "Level1_Final")
+                LocalGameplayHud.Build(this, traversal, players);
+        }
+
         private void OnDestroy()
         {
             if (canvas != null) Destroy(canvas);
@@ -98,6 +114,11 @@ namespace TwoTails.Level1
             if (Level1CrateLoop.HasAuthority())
             {
                 if (phase < Phase.Camera) SampleArrival();
+                if (sequence >= 0 && Time.timeScale > 0f && lastAdvanceFrame != Time.frameCount)
+                {
+                    autoAdvanceRemaining -= Time.unscaledDeltaTime;
+                    if (autoAdvanceRemaining <= 0f) AdvanceLine();
+                }
                 if (phase == Phase.Camera && LocalCameraReady &&
                     (!Online || cameraReadyMask == 3 || Time.unscaledTime - phaseStarted > transitionDuration + 8f))
                 {
@@ -244,12 +265,20 @@ namespace TwoTails.Level1
         {
             (sequence, firstSeat) = pending.Count == 0 ? (-1, 0) : pending.Dequeue();
             line = 0;
+            BeginLine();
+        }
+
+        private void BeginLine()
+        {
             finalText = false;
             revealStarted = Time.unscaledTime;
+            autoAdvanceRemaining = sequence >= 0
+                ? AutoAdvanceDelay + CurrentLine.text.Length / CharactersPerSecond
+                : 0f;
             revision++;
         }
 
-        internal bool ConsumeInteract(PrototypeMotor actor, int observedRevision = -1)
+        internal bool ConsumeInteract(PrototypeMotor actor, int observedRevision = -1, bool dialogueFirst = false)
         {
             int seat = Array.IndexOf(players, actor);
             if (seat < 0 || !Level1CrateLoop.HasAuthority()) return false;
@@ -264,23 +293,29 @@ namespace TwoTails.Level1
                     SetPhase(Phase.Returning);
                 return true;
             }
-            if (phase != Phase.Beaver && (traversal.WantsGameplayInteract(actor) || actor.ContextHint != null))
+            if (!dialogueFirst && phase != Phase.Beaver && (traversal.WantsGameplayInteract(actor) || actor.ContextHint != null))
                 return false;
             if ((observedRevision >= 0 && observedRevision != revision) || lastAdvanceFrame == Time.frameCount)
                 return true;
             lastAdvanceFrame = Time.frameCount;
-            if (!finalText && Time.unscaledTime - revealStarted < CurrentLine.text.Length / 42f)
+            if (!finalText && Time.unscaledTime - revealStarted < CurrentLine.text.Length / CharactersPerSecond)
             {
                 finalText = true;
+                autoAdvanceRemaining = AutoAdvanceDelay;
                 revision++;
                 return true;
             }
+            AdvanceLine();
+            return true;
+        }
+
+        private void AdvanceLine()
+        {
+            lastAdvanceFrame = Time.frameCount;
             if (++line < Level1DialogueLines.Sequences[sequence].lines.Length)
             {
-                finalText = false;
-                revealStarted = Time.unscaledTime;
-                revision++;
-                return true;
+                BeginLine();
+                return;
             }
             completed.Add(sequence);
             StartNext();
@@ -290,7 +325,6 @@ namespace TwoTails.Level1
                 SetPhase(Phase.Finished);
                 PlayCompletionSound();
             }
-            return true;
         }
 
         private (string speaker, string text) CurrentLine => Level1DialogueLines.Sequences[sequence].lines[line];
@@ -394,8 +428,14 @@ namespace TwoTails.Level1
                     follow.SetCinematic(Cinematic ? shotAnchor : null, lookAt != null ? lookAt : beaver,
                         transitionDuration, cameraEasing, cameraOffset, cinematicFov);
 
-            dialoguePanel.gameObject.SetActive(sequence >= 0);
-            if (sequence >= 0)
+            bool showing = sequence >= 0;
+            float fadeTime = showing ? hudTheme.fadeIn : hudTheme.fadeOut;
+            dialogueOpacity = Mathf.MoveTowards(dialogueOpacity, showing ? 1f : 0f,
+                Time.unscaledDeltaTime / Mathf.Max(.01f, fadeTime));
+            dialogueFade.alpha = Mathf.SmoothStep(0f, 1f, dialogueOpacity);
+            dialoguePanel.anchoredPosition = Vector2.down * (hudTheme.rise * (1f - dialogueFade.alpha));
+            dialoguePanel.gameObject.SetActive(showing || dialogueOpacity > 0f);
+            if (showing)
             {
                 var row = CurrentLine;
                 speakerLabel.text = row.speaker switch
@@ -405,8 +445,15 @@ namespace TwoTails.Level1
                     _ => row.speaker
                 };
                 int letters = finalText ? row.text.Length :
-                    Mathf.Min(row.text.Length, Mathf.FloorToInt((Time.unscaledTime - revealStarted) * 42f));
-                speechLabel.text = row.text.Substring(0, letters);
+                    Mathf.Min(row.text.Length, Mathf.FloorToInt((Time.unscaledTime - revealStarted) * CharactersPerSecond));
+                if (speechLabel.text != row.text) speechLabel.text = row.text;
+                speechLabel.maxVisibleCharacters = letters;
+                var desired = hudTheme.SpeakerColor(speakerLabel.text);
+                tagColor = Color.Lerp(tagColor, desired, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+                speakerTag.color = tagColor;
+                speakerTag.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                    Mathf.Clamp(speakerLabel.preferredWidth + 44f, 113f, 235f));
+                advanceLabel.alpha = letters == row.text.Length ? .9f + .1f * Mathf.Sin(Time.unscaledTime * 3f) : .56f;
             }
             completionPanel.gameObject.SetActive(phase is Phase.Finished or Phase.Returning);
             if (!completionPanel.gameObject.activeSelf) return;
@@ -425,10 +472,37 @@ namespace TwoTails.Level1
             var safe = PrototypeTestMenu.Rect("Safe Area", canvas.transform, Vector2.zero, Vector2.zero);
             safe.anchorMax = Vector2.one;
             safe.gameObject.AddComponent<PrototypeSafeArea>();
-            dialoguePanel = Panel(safe, "Dialogue", new Vector2(.13f, .08f), new Vector2(.87f, .28f));
-            speakerLabel = Label(dialoguePanel, "Speaker", "", .76f, 34, new Color(.96f, .76f, .42f));
-            speechLabel = Label(dialoguePanel, "Line", "", .42f, 32, Color.white);
-            Label(dialoguePanel, "Advance", "Press Interact to continue", .12f, 22, new Color(.84f, .78f, .67f));
+            hudTheme = GameplayHudTheme.Current;
+            float bottom = Online ? .07f : .33f;
+            float side = Online ? .22f : .29f;
+            dialoguePanel = Panel(safe, "Dialogue", new Vector2(side, bottom), new Vector2(1f - side, bottom + .19f));
+            var artwork = dialoguePanel.GetComponent<Image>();
+            artwork.sprite = hudTheme.dialogue;
+            artwork.type = Image.Type.Sliced;
+            artwork.pixelsPerUnitMultiplier = 1.65f;
+            artwork.color = Color.white;
+            dialogueFade = dialoguePanel.gameObject.AddComponent<CanvasGroup>();
+            dialogueFade.alpha = 0f;
+            dialogueFade.blocksRaycasts = false;
+            var tag = GameplayHudTheme.Art(dialoguePanel, "Speaker tag", new Vector2(.055f, .96f),
+                new Vector2(142, 49), hudTheme.nameTag);
+            tag.preserveAspect = false;
+            tag.rectTransform.pivot = new Vector2(0f, .5f);
+            tag.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -4f);
+            speakerTag = tag;
+            tagColor = Color.white;
+            speakerLabel = DialogueText(tag.rectTransform, "Speaker", Vector2.zero, Vector2.one, 25);
+            speakerLabel.alignment = TextAlignmentOptions.Center;
+            speakerLabel.fontStyle = FontStyles.Bold;
+            speakerLabel.color = new Color32(42, 30, 24, 255);
+            speechLabel = DialogueText(dialoguePanel, "Line", new Vector2(.065f, .22f),
+                new Vector2(.94f, .83f), 31);
+            speechLabel.fontSizeMin = 22;
+            speechLabel.enableAutoSizing = true;
+            advanceLabel = DialogueText(dialoguePanel, "Advance", new Vector2(.56f, .045f),
+                new Vector2(.93f, .25f), 19);
+            advanceLabel.alignment = TextAlignmentOptions.MidlineRight;
+            advanceLabel.text = "Press Interact to continue";
             completionPanel = Panel(safe, "Finished", new Vector2(.20f, .18f), new Vector2(.80f, .82f));
             completionFade = completionPanel.gameObject.AddComponent<CanvasGroup>();
             Label(completionPanel, "Title", "Finished!", .80f, 68, new Color(.96f, .76f, .42f));
@@ -440,6 +514,22 @@ namespace TwoTails.Level1
             AddPortrait(completionPanel, monkeyPortrait, .72f);
             var fade = Panel(canvas.transform, "Return Fade", Vector2.zero, Vector2.one);
             blackout = fade.GetComponent<Image>();
+        }
+
+        private TextMeshProUGUI DialogueText(Transform parent, string name, Vector2 min, Vector2 max, float size)
+        {
+            var rect = PrototypeTestMenu.Rect(name, parent, Vector2.zero, Vector2.zero);
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            if (hudTheme.dialogueFont != null) text.font = hudTheme.dialogueFont;
+            text.fontSize = size;
+            text.fontSizeMax = size;
+            text.color = hudTheme.ink;
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.raycastTarget = false;
+            return text;
         }
 
         private static RectTransform Panel(Transform parent, string label, Vector2 min, Vector2 max)

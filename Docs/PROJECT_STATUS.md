@@ -1,5 +1,27 @@
 # Two Tails project status
 
+## Level 1 HUD, low gravity and chapter audio follow-up
+
+Removed the marked player-name, checkpoint, gravity and keyboard labels from the formal gameplay HUD. G and checkpoint shortcuts retain their input bindings. Low gravity skips landing-impact death and Level 1 player death-zone triggers. Below-map falls return the player to a checkpoint without a death state in low gravity. Crate recovery remains enabled.
+
+The Chapter One splash fades the intro music over 0.45 seconds and leaves the music silent until scene entry. Level 1 dialogue now advances on the authority five seconds after a line is fully shown and pauses the countdown when gameplay is paused. Manual advancement, queue order and ending confirmation use their existing paths. The online full-screen HUD now shows for the assigned local seat on desktop as well as mobile.
+
+Play Mode on Unity 6000.6.8f1 confirmed the marked labels are absent, G switches to 0.35 gravity, a seven-metre drop survives in low gravity and triggers fall recovery in normal gravity, and a low-gravity below-map return applies no death state. The Chapter One transition fades and stays quiet until the Level 1 track starts. Verified the opening line advanced after 6.98 seconds including typewriter reveal and the five-second reading window. Exercised online HUD visibility with a simulated seat assignment. Next step is to verify the follow-up in a connected Host/Client session and on a physical device.
+
+## Level 1 gameplay HUD and dialogue redesign
+
+Implemented the two-player local HUD, local-seat online presentation, centered pause icon, shared TMP dialogue, action button prefab and adjustable HUD theme in Unity 6000.6.8f1. Existing Level 1 scenes were used without saving scene changes. Verified in local Play Mode at 1920 x 1080, 1280 x 720 and an Android-target 2340 x 1080 preview. Verified lever-range Paw changes and seat isolation, joystick return, pause and resume, opening dialogue advance and close, queue insertion, and Fox, Monkey and Beaver tag colors within the test scope documented in [the HUD and dialogue handover](Level1_Gameplay_HUD_Dialogue.md).
+
+Acceptance remains open for connected Host/Client, real-device multitouch and safe areas, the complete animal-ability and respawn matrix, and the Beaver ending from trigger to Sanctuary. A clean split-screen restart had zero Console errors after an intermediate run logged exceptions in crate and seesaw code. Next step is to exercise the outstanding scenarios with a connected client and physical device.
+
+## Creamy UI sprite assets
+
+Implemented 23 standalone RGBA PNGs in Assets/Media/UI (16 icons, six button shapes, and one panel). Each includes Unity metadata configured for a single Sprite at its original pixel dimensions. Verified that every PNG is cropped to its visible alpha bounds and that retained RGB pixels match the source at original scale. Checked the composite preview on light and dark backgrounds and confirmed the gear and outline circle have transparent centers. Next step when placing the assets in UI is to confirm their appearance in the Unity Game View.
+
+## Final Online scene synchronization
+
+Regenerated Level1_Final_Online in Unity from the saved Level1_Final with the existing Relay session, network authority and synchronization setup, online camera, and rope configuration. Online spawn descriptors use the source actors' position and facing. Unity confirmed the resulting scene was saved with its existing GUID. A two-client Relay playtest remains pending.
+
 ## Sanctuary local controllers
 
 Sanctuary's `Local Split Screen` rig already contains the `P1 Fox` and `P2 Monkey` controller prefabs and their two follow cameras. `SanctuaryEntry` now explicitly enables that rig for split-screen and disables it before online network players are activated. This prevents duplicate local animals online while ensuring both local controllers spawn on Sanctuary entry. Source diff checks are pending Play Mode confirmation.
@@ -851,3 +873,17 @@ Implemented four authored DeathZone triggers with independent respawns, and a mi
 ## E04 seesaw balance follow-up — 2026-12-02
 
 Added a bounded tail bay and side loading ramp, corrected support carry at the rising deck and sampled the grounded footprint at edges. Unity Play Mode reproduced the original tail-animal bypass in both roles and verified that the tested extreme one-animal and one-crate configurations could no longer reach Platform 2. Both animals reached Platform 1 with one crate kept loaded, and reached the main Platform 2 cliff in sequence after two crates were physically pushed into the bay. Full level progression and networking remain outside those checks. See the [balance settings and measurements](Level1_Seesaw_Balance.md).
+## Windows final export
+
+- Status: **implemented and smoke-verified** on Unity `6000.6.8f1`; no APK was built.
+- Export: [`Builds/Windows/TwoTails.exe`](../Builds/Windows/TwoTails.exe) plus its adjacent `TwoTails_Data` runtime folder and Unity player dependencies.
+- Build target: Windows 64-bit using the project's saved build scenes (MainMenu, Level1_Final_Online, Level1_Final, Sanctuary).
+- Evidence: executable and runtime data were generated on 11 Dec 2026; the exported executable launched successfully for an 8-second smoke check and was then closed.
+- Not Tested: connected Host/Client multiplayer session, physical-device input/layout validation, and full end-to-end completion of every chapter/ability path.
+
+### Windows black-screen follow-up
+
+- Root cause identified from the exported Player log: the project had both the global `DefaultRenderPipeline` and the PC quality `PC_RPAsset`, which caused URP to initialise twice and repeatedly throw `Blitter is already initialized`.
+- Fix implemented in project settings: global GraphicsSettings now references `PC_RPAsset`; PC and Mobile renderer assets also disable Native Render Pass for standalone compatibility.
+- The existing executable was produced before this fix. A clean post-fix export is **Not Tested** because the local Unity project database retains a stale lock from the previous editor session and the temporary-copy batch export did not produce a replacement package.
+

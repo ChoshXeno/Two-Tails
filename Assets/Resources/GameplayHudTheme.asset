@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 066ad1ba1a3e4ce097a6d83bad61b8a8, type: 3}
+  m_Name: GameplayHudTheme
+  m_EditorClassIdentifier:
+  paw: {fileID: 21300000, guid: 04e53742d93e40ddb08f0f5e5c481b2f, type: 3}
+  vine: {fileID: 21300000, guid: b68dcfa7f61944c1af59e2d061846fe8, type: 3}
+  strike: {fileID: 21300000, guid: 2dbf5b6b35054349867d7c175adeeccb, type: 3}
+  log: {fileID: 21300000, guid: 73f1978ac0b2496cab41f317f71b2386, type: 3}
+  jump: {fileID: 21300000, guid: 5f6bb882cc5b4a5eb467344a800790c9, type: 3}
+  up: {fileID: 21300000, guid: 7e89c66190fe457a992ff7443baba56d, type: 3}
+  down: {fileID: 21300000, guid: 47612a6546c14c52abcdfafb3d824bdb, type: 3}
+  signal: {fileID: 21300000, guid: 1e2b0e501eca458b96834d4c11b89446, type: 3}
+  build: {fileID: 21300000, guid: 956235b6a8a2462c8bfd2aaaabec7960, type: 3}
+  nightVision: {fileID: 21300000, guid: 7c20cc4f2f4742f494aa34cac166e947, type: 3}
+  pause: {fileID: 21300000, guid: af9837961c204fc8b849651ea543ff76, type: 3}
+  button: {fileID: 21300000, guid: b01da0478a0b4a6788a926520c3a54f9, type: 3}
+  stickRing: {fileID: 21300000, guid: 6c841110a80046a29ae1265f7611131f, type: 3}
+  stickHandle: {fileID: 21300000, guid: b772b9774a8a4dcf8210edfe544a45be, type: 3}
+  dialogue: {fileID: 21300000, guid: dd6adfc2b7124c22834fbec420e3706f, type: 3}
+  nameTag: {fileID: 21300000, guid: 98d79f35429e4f07aae419b7bfac6fe6, type: 3}

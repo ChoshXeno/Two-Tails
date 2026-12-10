@@ -13,6 +13,7 @@ namespace TwoTails.Prototype
         [SerializeField, Min(0.1f), Tooltip("Downhill speed in metres per second on surfaces steeper than the Character Controller Slope Limit.")]
         private float steepSlopeSlideSpeed = 3f;
         internal float FallingGravityScale { get; set; } = 1f;
+        internal bool UsesLowGravity => FallingGravityScale < 1f;
         internal Vector3? ShowcaseCheckpoint { get; set; }
         internal Transform StoryCheckpoint { get; set; }
         internal bool StoryLocked { get; private set; }
@@ -242,13 +243,18 @@ namespace TwoTails.Prototype
 
         public void FallDeath()
         {
-            DieAndRespawn(null);
+            if (!UsesLowGravity) DieAndRespawn(null);
         }
 
         public void DieAndRespawn(Transform destination)
         {
             if (StoryLocked || IsRecovering || !isActiveAndEnabled || !controller.enabled) return;
             deathUntil = Time.time + .65f;
+            ReturnToCheckpoint(destination);
+        }
+
+        private void ReturnToCheckpoint(Transform destination)
+        {
             if (StoryCheckpoint != null)
             {
                 Warp(StoryCheckpoint.position);
@@ -605,7 +611,8 @@ namespace TwoTails.Prototype
             if(GetComponent<AnimalMechanicsActor>()?.Locked==true){ClearRope();ClearPendingInput();return;}
             if (transform.position.y < resetHeight)
             {
-                DieAndRespawn(null);
+                if (UsesLowGravity) ReturnToCheckpoint(null);
+                else FallDeath();
                 return;
             }
 

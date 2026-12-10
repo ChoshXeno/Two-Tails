@@ -46,6 +46,7 @@ namespace TwoTails.Level1
         private int authorityRecovery;
         private double Now => clock?.Invoke() ?? Time.unscaledTimeAsDouble;
         internal bool Selecting => selecting;
+        internal bool HudActive => selecting || pending || marked != null && Now <= endsAt;
         internal static FoxSignal For(Scene scene) => instances.TryGetValue(scene, out var value) ? value : null;
         internal int Width => outlineWidth;
         internal static bool Visible(Renderer r) => r != null && r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff;

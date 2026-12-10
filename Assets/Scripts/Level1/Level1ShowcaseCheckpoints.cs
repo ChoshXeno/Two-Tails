@@ -22,12 +22,9 @@ namespace TwoTails.Level1
         [SerializeField] private PrototypeMotor[] players;
         [SerializeField] private Checkpoint[] points;
         [SerializeField, Min(.5f)] private float activationRadius = 2.2f;
-        [SerializeField] private bool showStatus = true;
-        private readonly int[] current = { 0, 0 };
         private readonly bool[] present = new bool[2];
         private int manuallySelected;
         private InputAction previous, next;
-        private Text status;
 
         internal static bool HasLocalAuthority =>
             NetworkManager.Singleton == null || NetworkManager.Singleton.IsHost;
@@ -51,16 +48,6 @@ namespace TwoTails.Level1
             next.performed += Next;
             previous.Enable();
             next.Enable();
-        }
-
-        private void Start()
-        {
-            if (!showStatus) return;
-            var canvas = PrototypeTestMenu.CanvasRoot("Showcase Checkpoint HUD");
-            canvas.transform.SetParent(transform, false);
-            status = PrototypeTestMenu.TextAt(canvas.transform, "", new Vector2(.5f, .097f), new Vector2(800, 45), 24);
-            status.gameObject.AddComponent<Outline>().effectColor = Color.black;
-            RefreshStatus();
         }
 
         private void Update()
@@ -90,9 +77,7 @@ namespace TwoTails.Level1
                 }
                 if (nearest < 0 || player.ShowcaseCheckpoint == Destination(nearest, seat)) continue;
                 player.ShowcaseCheckpoint = Destination(nearest, seat);
-                current[seat] = nearest;
                 if (seat == 0) manuallySelected = nearest;
-                RefreshStatus();
             }
         }
 
@@ -110,7 +95,6 @@ namespace TwoTails.Level1
                 if (player == null || !player.isActiveAndEnabled) continue;
                 Place(seat);
             }
-            RefreshStatus();
         }
 
         private void Place(int seat)
@@ -120,13 +104,6 @@ namespace TwoTails.Level1
             player.ShowcaseCheckpoint = point;
             player.Warp(point);
             player.Facing.rotation = Quaternion.LookRotation(points[manuallySelected].facing);
-            current[seat] = manuallySelected;
-        }
-
-        private void RefreshStatus()
-        {
-            if (status == null || points.Length == 0) return;
-            status.text = $"Checkpoint: {points[current[0]].label}  |  PgUp / PgDn";
         }
 
         private void OnDisable()

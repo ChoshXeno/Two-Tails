@@ -45,6 +45,7 @@ namespace TwoTails.Adventure
         private TextMeshProUGUI storyCaption, storySpeaker, pageNumber, continueHint;
         private AudioSource ambience;
         private int shownPanel = -1, shownDialogue = -1;
+        private const float SplashMusicFadeSeconds = .45f;
         private bool chapterShown;
         private bool finalPagePlayed;
         private int previousPeers = -1;
@@ -133,7 +134,6 @@ namespace TwoTails.Adventure
 
         private void Show(Page next)
         {
-            if (page == Page.Intro && next != Page.Intro) PlayMenuMusic();
             if (content != null)
             {
                 content.gameObject.SetActive(false);
@@ -141,7 +141,7 @@ namespace TwoTails.Adventure
             }
             if (page == Page.Intro && next != Page.Intro)
             {
-                if (music != null) music.Stop();
+                PlayMenuMusic();
                 if (curtain != null) Destroy(curtain.gameObject);
                 if (introBackdrop != null) Destroy(introBackdrop.gameObject);
                 if (chapter != null) Destroy(chapter.gameObject);
@@ -461,6 +461,7 @@ namespace TwoTails.Adventure
             ambience = introBackdrop.gameObject.AddComponent<AudioSource>();
             ambience.outputAudioMixerGroup = audioSettings.Sfx;
             ambience.loop = true;
+            music.volume = 1f;
             if (flow.Intro.music != null) { music.clip = flow.Intro.music; music.Play(); }
         }
 
@@ -519,7 +520,11 @@ namespace TwoTails.Adventure
                     chapter.gameObject.SetActive(true);
                     ambience.Stop();
                     PlayEffect(audioSettings.load);
-                    if (data.chapterMusic != null) { music.clip = data.chapterMusic; music.Play(); }
+                }
+                if (chapterShown && music.isPlaying)
+                {
+                    music.volume = Mathf.MoveTowards(music.volume, 0f, Time.unscaledDeltaTime / SplashMusicFadeSeconds);
+                    if (music.volume <= 0f) music.Stop();
                 }
                 return;
             }
@@ -583,6 +588,7 @@ namespace TwoTails.Adventure
 
         private void PlayMenuMusic()
         {
+            music.volume = 1f;
             music.clip = audioSettings.menuMusic;
             if (music.clip != null) music.Play();
         }

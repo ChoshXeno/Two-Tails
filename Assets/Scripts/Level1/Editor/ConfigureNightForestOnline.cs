@@ -16,6 +16,7 @@ namespace TwoTails.Level1
     public static class ConfigureNightForestOnline
     {
         private const string Prototype = "Assets/Scenes/Final Scenes/level1_prototype.unity";
+        private const string Final = "Assets/Scenes/Final Scenes/Level1_Final.unity";
         public const string FinalOnline = "Assets/Scenes/Final Scenes/Level1_Final_Online.unity";
         private const string Donor = "Assets/prototype/Scenes/Prototype_OnlineTest.unity";
         private const string GuideBulbMaterial = "Assets/Art/Level1NightForest/Guide light bulb.mat";
@@ -60,8 +61,7 @@ namespace TwoTails.Level1
             {
                 var t = new GameObject($"Online spawn descriptor {i + 1}").transform;
                 t.SetParent(sessionObject.transform);
-                t.SetPositionAndRotation(actors[i].transform.position, Quaternion.Euler(0, 180f, 0));
-                actors[i].Facing.rotation = t.rotation;
+                t.SetPositionAndRotation(actors[i].transform.position, actors[i].Facing.rotation);
                 slots.Add(t);
             }
             var sessionData = new SerializedObject(session);
@@ -146,6 +146,31 @@ namespace TwoTails.Level1
 
         [MenuItem("Tools/Two Tails/Level 1/Create Final Online Scene")]
         private static void CreateFinalOnlineMenu() => Debug.Log(CreateFinalOnline());
+
+        [MenuItem("Tools/Two Tails/Level 1/Replace Final Online From Final")]
+        public static void ReplaceFinalOnline()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode ||
+                Enumerable.Range(0, SceneManager.sceneCount).Any(i => SceneManager.GetSceneAt(i).isDirty))
+                throw new InvalidOperationException("Save all open scenes and exit Play Mode first.");
+
+            var previous = File.ReadAllBytes(FinalOnline);
+            var source = EditorSceneManager.OpenScene(Final);
+            try
+            {
+                if (!EditorSceneManager.SaveScene(source, FinalOnline, true))
+                    throw new IOException("Unable to copy Level1_Final.");
+                EditorSceneManager.OpenScene(FinalOnline);
+                Debug.Log(Install());
+            }
+            catch
+            {
+                EditorSceneManager.OpenScene(Final);
+                File.WriteAllBytes(FinalOnline, previous);
+                AssetDatabase.ImportAsset(FinalOnline);
+                throw;
+            }
+        }
 
         public static string CreateFinalOnline()
         {

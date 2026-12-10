@@ -25,6 +25,36 @@ namespace TwoTails.Prototype
         private bool externalInput;
         private bool externalInteract;
         private bool storyConsumedHold;
+        private Vector2 hudDirection;
+        private bool hudInteract, hudUp, hudDown;
+
+        internal void SetHudTouch(Vector2 direction, bool held, bool up, bool down)
+        {
+            hudDirection = direction;
+            hudInteract = held;
+            hudUp = up;
+            hudDown = down;
+        }
+
+        internal void TouchInteract()
+        {
+            if (Story?.HasActiveDialogue == true)
+            {
+                if (hasFocus && !paused && Time.timeScale > 0 && !EditingText && !motor.IsRecovering)
+                    storyConsumedHold = Story.ConsumeInteract(motor, dialogueFirst: true);
+                return;
+            }
+            OnInteract(default);
+        }
+
+        internal void TouchInteractReleased()
+        {
+            hudInteract = false;
+            if (interact?.IsPressed() != true) OnInteractReleased(default);
+        }
+
+        internal void TouchJump() => OnJump(default);
+        internal void TouchBuild() => OnAuxiliary(default);
         internal TwoTails.Level1.Level1Story Story { get; set; }
         internal static bool EditingText
         {
@@ -39,17 +69,17 @@ namespace TwoTails.Prototype
         public event System.Action InteractionPressed;
         public bool IsInteractHeld => !storyConsumedHold && !motor.StoryLocked &&
             (externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
-            interact?.IsPressed() == true);
+            (hudInteract || interact?.IsPressed() == true));
 
         internal void ApplySceneInput(Vector2 direction, bool hold, bool press, bool jumpPressed, bool auxiliaryHeld,
-            int storyRevision = -1)
+            int storyRevision = -1, bool dialogueFirst = false)
         {
             externalInput = true;
             if (externalInteract && !hold) motor.ReleaseGrip();
             externalInteract = hold;
             if (!hold) storyConsumedHold = false;
-            if (press && (motor.StoryLocked || !motor.IsOnRope && !motor.IsGripping) &&
-                Story?.ConsumeInteract(motor, storyRevision) == true)
+            if (press && (dialogueFirst || motor.StoryLocked || !motor.IsOnRope && !motor.IsGripping) &&
+                Story?.ConsumeInteract(motor, storyRevision, dialogueFirst) == true)
             {
                 storyConsumedHold = hold;
                 press = false;
@@ -117,7 +147,7 @@ namespace TwoTails.Prototype
                 return;
             }
 
-            Vector2 input = move.ReadValue<Vector2>();
+            Vector2 input = hudDirection != Vector2.zero ? hudDirection : move.ReadValue<Vector2>();
             if (waitForNeutral)
             {
                 waitForNeutral = input.sqrMagnitude > 0.0001f || jump?.IsPressed()==true || surface?.IsPressed()==true;
@@ -125,8 +155,8 @@ namespace TwoTails.Prototype
             }
 
             motor.SetMoveInput(input);
-            motor.SetRopeClimb(IsInteractHeld, surface?.IsPressed() == true);
-            GetComponent<PrototypeSwimmer>()?.SetInput(surface?.IsPressed() == true, jump?.IsPressed() == true);
+            motor.SetRopeClimb(IsInteractHeld || hudUp, hudDown || surface?.IsPressed() == true);
+            GetComponent<PrototypeSwimmer>()?.SetInput(hudUp || surface?.IsPressed() == true, hudDown || jump?.IsPressed() == true);
         }
 
         private void OnAuxiliary(InputAction.CallbackContext context)

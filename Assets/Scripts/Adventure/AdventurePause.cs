@@ -1,4 +1,5 @@
 using TwoTails.Prototype;
+using TwoTails.Level1;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -44,6 +45,23 @@ namespace TwoTails.Adventure
             safe = AdventureMenu.Area(canvas.transform, "Safe Area", Vector2.zero, Vector2.one);
             safe.gameObject.AddComponent<PrototypeSafeArea>();
             pauseButton = AdventureMenu.StyledButton(safe, "Pause", .943f, Toggle, .15f, .09f);
+            var style = GameplayHudTheme.Current;
+            var buttonRect = (RectTransform)pauseButton.transform;
+            buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(.5f, 1f);
+            buttonRect.sizeDelta = new Vector2(88f, 88f);
+            buttonRect.anchoredPosition = new Vector2(0f, -54f);
+            var pauseLabel = pauseButton.GetComponentInChildren<Text>();
+            if (pauseLabel != null) pauseLabel.enabled = false;
+            pauseButton.image.sprite = style.button;
+            pauseButton.image.color = Color.white;
+            pauseButton.image.preserveAspect = true;
+            var buttonColors = pauseButton.colors;
+            buttonColors.normalColor = Color.white;
+            buttonColors.highlightedColor = new Color(.92f, 1f, .9f);
+            buttonColors.selectedColor = buttonColors.highlightedColor;
+            buttonColors.pressedColor = new Color(.78f, .87f, .75f);
+            pauseButton.colors = buttonColors;
+            GameplayHudTheme.Art(buttonRect, "Pause icon", new Vector2(.5f, .5f), new Vector2(34f, 34f), style.pause);
         }
 
         private bool CanPause => AdventureFlow.Instance == null ||
@@ -53,7 +71,7 @@ namespace TwoTails.Adventure
         {
             bool online = AdventureFlow.Instance != null && AdventureFlow.Instance.HasOnlineSession;
             if (online) SetPaused(AdventureFlow.Instance.GameplayPaused);
-            pauseButton.gameObject.SetActive(Application.isMobilePlatform && CanPause && !paused && !exiting);
+            pauseButton.gameObject.SetActive(CanPause && !paused && !exiting);
             var keyboard = Keyboard.current;
             if (keyboard == null || (!keyboard.escapeKey.wasPressedThisFrame && !keyboard.pKey.wasPressedThisFrame)) return;
             if (paused && page != Page.Main) Show(Page.Main);

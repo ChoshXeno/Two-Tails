@@ -53,6 +53,7 @@ namespace TwoTails.Prototype
                 signalAction = new InputAction("Signal", InputActionType.Button, "<Keyboard>/q");
                 signalAction.Enable();
             }
+            bool formalLevelOne = gameObject.scene.name == "Level1_Final";
             var canvas=PrototypeTestMenu.CanvasRoot("Split HUD");
             for(int i=0;i<2;i++)
             {
@@ -68,18 +69,19 @@ namespace TwoTails.Prototype
                     surface.gameObject.AddComponent<PrototypeOrbitDrag>().Configure(i == 0 ? camera : null,
                         signal != null ? point => signal.Pick(camera, point) : null);
                 }
-                PrototypeTestMenu.TextAt(viewport,i==0?"P1 Fox":"P2 Monkey",new Vector2(0.5f,0.94f),new Vector2(450,60),30).gameObject.AddComponent<AnimalNameLabel>().Configure(players[i].GetComponent<PrototypeAnimal>(),i==0?"P1 ":"P2 ");
+                if (!formalLevelOne) PrototypeTestMenu.TextAt(viewport,i==0?"P1 Fox":"P2 Monkey",new Vector2(0.5f,0.94f),new Vector2(450,60),30).gameObject.AddComponent<AnimalNameLabel>().Configure(players[i].GetComponent<PrototypeAnimal>(),i==0?"P1 ":"P2 ");
                 var seatCamera = cameras[i];
                 PrototypeMotor SignalPlayer() => seatCamera.Target != null ? seatCamera.Target.GetComponent<PrototypeMotor>() : null;
                 viewport.gameObject.AddComponent<BeaverInventoryHud>()
                     .Configure(viewport, players[i].GetComponent<AnimalMechanicsActor>(), i == 0 ? "Q" : "Right Shift",
-                        () => signal != null && Application.isMobilePlatform && TwoTails.Level1.FoxSignal.CanUse(SignalPlayer()),
+                        () => signal != null && Application.isMobilePlatform && gameObject.scene.name != "Level1_Final"
+                            && TwoTails.Level1.FoxSignal.CanUse(SignalPlayer()),
                         () => signal.Toggle(SignalPlayer()));
                 var text=PrototypeTestMenu.TextAt(viewport,"",new Vector2(0.5f,0.84f),new Vector2(700,80));
                 text.gameObject.AddComponent<PrototypeInteractionPrompt>().Configure(players[i].GetComponent<PrototypeInteractor>(),i==1);
                 var ropeHint = PrototypeTestMenu.TextAt(viewport, "", new Vector2(.5f,.76f), new Vector2(600,50), 22);
                 ropeHint.gameObject.AddComponent<PrototypeRopeHint>().Bind(players[i], i == 0 ? "E / Q / Space" : "0 / Right Shift / Enter");
-                PrototypeTestMenu.TextAt(viewport,i==0?"WASD / E | Drag / Wheel":"Arrows / 0 | Numpad 8 2 4 6 / 9 3",new Vector2(0.5f,0.07f),new Vector2(700,60),22);
+                if (!formalLevelOne && !Application.isMobilePlatform) PrototypeTestMenu.TextAt(viewport,i==0?"WASD / E | Drag / Wheel":"Arrows / 0 | Numpad 8 2 4 6 / 9 3",new Vector2(0.5f,0.07f),new Vector2(700,60),22);
             }
         }
         private void Update()

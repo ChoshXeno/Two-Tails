@@ -41,7 +41,7 @@ namespace TwoTails.Level1
                 try
                 {
                     SceneManager.SetActiveScene(scene);
-                    report.AddRange(Configure(scene, path == BuildLevel1Showcase.SplitScene));
+                    report.AddRange(Configure(scene));
                 }
                 finally
                 {
@@ -54,7 +54,7 @@ namespace TwoTails.Level1
             return string.Join(Environment.NewLine, report);
         }
 
-        private static IEnumerable<string> Configure(Scene scene, bool offline)
+        private static IEnumerable<string> Configure(Scene scene)
         {
             Physics.SyncTransforms();
             var feet = Regions.Select(r => FindPair(scene, r.approach, r.label)).ToArray();
@@ -65,13 +65,13 @@ namespace TwoTails.Level1
             if (controls == null) controls = new GameObject("Showcase Controls", typeof(Level1ShowcaseGravity));
             controls.name = "Showcase Controls";
             var gravity = new SerializedObject(controls.GetComponent<Level1ShowcaseGravity>());
-            Bind(gravity, players, offline);
+            Bind(gravity, players);
             gravity.ApplyModifiedPropertiesWithoutUndo();
 
             var manager = controls.GetComponent<Level1ShowcaseCheckpoints>();
             if (manager == null) manager = controls.AddComponent<Level1ShowcaseCheckpoints>();
             var data = new SerializedObject(manager);
-            Bind(data, players, offline);
+            Bind(data, players);
             var points = data.FindProperty("points");
             points.arraySize = Regions.Length;
             var result = new List<string> { scene.path };
@@ -90,13 +90,12 @@ namespace TwoTails.Level1
             return result;
         }
 
-        private static void Bind(SerializedObject data, PrototypeMotor[] players, bool showStatus)
+        private static void Bind(SerializedObject data, PrototypeMotor[] players)
         {
             var slots = data.FindProperty("players");
             slots.arraySize = players.Length;
             for (int i = 0; i < slots.arraySize; i++)
                 slots.GetArrayElementAtIndex(i).objectReferenceValue = players[i];
-            data.FindProperty("showStatus").boolValue = showStatus;
         }
 
         private static (Vector3 fox, Vector3 monkey) FindPair(Scene scene, Vector3 hint, string label)
