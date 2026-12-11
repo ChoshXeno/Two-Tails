@@ -8,7 +8,15 @@ float _PaintedFoliageSilhouette;
 void PaintedFoliageSurface_float(float3 BaseColor, float3 Specular, float Smoothness, float3 PositionWS,
     out float3 ColorOut, out float3 SpecularOut, out float SmoothnessOut)
 {
-    float visible = _PaintedFoliageSilhouette > .5 ? AnimalVisibility(PositionWS) : 1.0;
+    UNITY_BRANCH
+    if (_PaintedFoliageSilhouette <= .5)
+    {
+        ColorOut = BaseColor;
+        SpecularOut = Specular;
+        SmoothnessOut = Smoothness;
+        return;
+    }
+    float visible = AnimalVisibility(PositionWS);
     ColorOut = BaseColor * visible;
     SpecularOut = Specular * visible;
     SmoothnessOut = Smoothness * visible;
@@ -17,7 +25,15 @@ void PaintedFoliageSurface_float(float3 BaseColor, float3 Specular, float Smooth
 void PaintedFoliageSurface_half(half3 BaseColor, half3 Specular, half Smoothness, float3 PositionWS,
     out half3 ColorOut, out half3 SpecularOut, out half SmoothnessOut)
 {
-    half visible = _PaintedFoliageSilhouette > .5 ? AnimalVisibility(PositionWS) : 1.0h;
+    UNITY_BRANCH
+    if (_PaintedFoliageSilhouette <= .5)
+    {
+        ColorOut = BaseColor;
+        SpecularOut = Specular;
+        SmoothnessOut = Smoothness;
+        return;
+    }
+    half visible = AnimalVisibility(PositionWS);
     ColorOut = BaseColor * visible;
     SpecularOut = Specular * visible;
     SmoothnessOut = Smoothness * visible;

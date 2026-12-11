@@ -50,12 +50,14 @@ namespace TwoTails.Level1
                 public (Renderer renderer, Color color, bool through)[] draws;
                 public bool through;
                 public Vector4 size;
+                public readonly List<Material> materials = new();
+                public readonly MaterialPropertyBlock properties = new();
             }
 
             private sealed class CompositeData
             {
                 public Material material;
-                public MaterialPropertyBlock properties;
+                public readonly MaterialPropertyBlock properties = new();
             }
 
             public OutlinePass(Material material)
@@ -107,17 +109,17 @@ namespace TwoTails.Level1
                     builder.SetRenderFunc(static (MaskData pass, RasterGraphContext context) =>
                     {
                         context.cmd.SetGlobalVector(MaskSize, pass.size);
-                        var properties = new MaterialPropertyBlock();
+                        var properties = pass.properties;
                         foreach (var item in pass.draws)
                         {
                             var renderer = item.renderer;
                             var mesh = renderer is SkinnedMeshRenderer skin ? skin.sharedMesh :
                                 renderer.GetComponent<MeshFilter>()?.sharedMesh;
                             if (mesh == null) continue;
-                            var materials = renderer.sharedMaterials;
-                            for (int submesh = 0; submesh < mesh.subMeshCount && submesh < materials.Length; submesh++)
+                            renderer.GetSharedMaterials(pass.materials);
+                            for (int submesh = 0; submesh < mesh.subMeshCount && submesh < pass.materials.Count; submesh++)
                             {
-                                var source = materials[submesh];
+                                var source = pass.materials[submesh];
                                 if (source == null) continue;
                                 bool cutout = source.IsKeywordEnabled("_ALPHATEST_ON") ||
                                     (source.HasProperty("_AlphaClip") && source.GetFloat("_AlphaClip") > .5f);
@@ -142,12 +144,12 @@ namespace TwoTails.Level1
                                 }
                             }
                         }
+                        pass.materials.Clear();
                     });
                 }
                 using (var builder = graph.AddRasterRenderPass<CompositeData>("Fox Signal outline", out var data))
                 {
                     data.material = material;
-                    data.properties = new MaterialPropertyBlock();
                     data.properties.SetVector(MaskSize, size);
                     var tint = batch[0].color;
                     tint.a = 1;

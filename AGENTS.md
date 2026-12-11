@@ -8,3 +8,5 @@
 - Distinguish **reported complete by the user** (user handover), **implemented** (confirmed in project files), **verified** (confirmed by an observed check or test), and **awaiting testing on a physical device** (hardware validation pending). Apply each label only to the work it describes.
 - Update [Docs/PROJECT_STATUS.md](Docs/PROJECT_STATUS.md) at the end of each task with the current status, evidence, and next step.
 - Do not upgrade Unity, expand the task scope, or overwrite existing user changes without authorization.
+- Consider performance in future Unity and Two Tails work. Preserve gameplay and the intended visuals, profile comparable scenarios before lowering quality, and distinguish Editor measurements from standalone and physical-device results.
+- Apply the [mobile performance checklist](Docs/Performance/MobileOptimization.md#development-checklist) proportionately to Unity changes.

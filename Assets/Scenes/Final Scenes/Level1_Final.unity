@@ -111449,7 +111449,7 @@ MonoBehaviour:
   adventureAudio: {fileID: 11400000, guid: 19fa64bdd7c46194ab03adf19eaddcaf, type: 2}
   forestLoop:
     clip: {fileID: 8300000, guid: 65db4e76829404d4ea3a954e945a14eb, type: 3}
-    volume: 0.03
+    volume: 0.04
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}

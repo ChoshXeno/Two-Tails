@@ -198,7 +198,7 @@ namespace TwoTails.Prototype
                 lastBlockPosition = block.position;
             }
             observedBlock = block;
-            if (animator.parameters.Length > 0)
+            if (AnimatorReady && animator.parameterCount > 0)
                 animator.SetFloat(GripSpeed, speed < .07f ? 0f : speed, .08f, Time.deltaTime);
 
             if (!otter) return;
@@ -240,8 +240,12 @@ namespace TwoTails.Prototype
             }
         }
 
+        private bool AnimatorReady => animator != null && animator.isActiveAndEnabled &&
+            animator.runtimeAnimatorController != null && animator.isInitialized;
+
         private void Play(string requested)
         {
+            if (!AnimatorReady) return;
             if (modelSpecies is PrototypeSpecies.Fox or PrototypeSpecies.Otter or PrototypeSpecies.Beaver or PrototypeSpecies.Rabbit or PrototypeSpecies.Elephant)
             {
                 PlayFox(requested);

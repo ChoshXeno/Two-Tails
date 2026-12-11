@@ -235,7 +235,10 @@ namespace TwoTails.Prototype
         private readonly Dictionary<MeshRenderer, float> fades = new();
         private readonly List<MeshRenderer> fadeKeys = new();
         private readonly List<Material> slots = new();
-        private readonly List<(MeshRenderer renderer, Material[] original)> changed = new();
+        private readonly List<MeshRenderer> nearbyRenderers = new();
+        private readonly List<Collider> nearbyColliders = new();
+        private readonly List<(MeshRenderer renderer, List<Material> original)> changed = new();
+        private readonly Stack<List<Material>> originalMaterialPool = new();
         private readonly Dictionary<(Material source, int step), Material> variants = new();
         private RaycastHit[] orbitHits = new RaycastHit[16];
         private float lastOpacity = 1f;
@@ -285,14 +288,18 @@ namespace TwoTails.Prototype
                 fades[renderer] = progress;
                 int step = Mathf.CeilToInt(Mathf.SmoothStep(0f, 64f, progress));
                 renderer.GetSharedMaterials(slots);
-                Material[] original = null;
+                List<Material> original = null;
                 for (int i = 0; i < slots.Count; i++)
                 {
                     var source = slots[i];
                     if (source == null) continue;
                     var faded = VariantFor(source, step);
                     if (faded == null) continue;
-                    original ??= slots.ToArray();
+                    if (original == null)
+                    {
+                        original = originalMaterialPool.Count > 0 ? originalMaterialPool.Pop() : new List<Material>();
+                        original.AddRange(slots);
+                    }
                     slots[i] = faded;
                 }
                 if (original == null) continue;
@@ -340,7 +347,7 @@ namespace TwoTails.Prototype
                 collider.Raycast(new Ray(focus, -segment), out _, segment.magnitude);
         }
 
-        private static bool HasFadeableRenderer(Collider collider, Camera camera, Vector3 origin, Vector3 focus)
+        private bool HasFadeableRenderer(Collider collider, Camera camera, Vector3 origin, Vector3 focus)
         {
             if (collider is TerrainCollider || collider.GetComponentInParent<PrototypeMotor>() != null ||
                 collider.GetComponentInParent<PrototypeAnimal>() != null) return false;
@@ -349,7 +356,8 @@ namespace TwoTails.Prototype
             if (lod == null && collider.GetComponentInParent<MeshRenderer>() is { } parent) owner = parent.transform;
             var segment = focus - origin;
             var ray = new Ray(origin, segment);
-            foreach (var renderer in owner.GetComponentsInChildren<MeshRenderer>())
+            owner.GetComponentsInChildren(false, nearbyRenderers);
+            foreach (var renderer in nearbyRenderers)
             {
                 if (!renderer.enabled || renderer.forceRenderingOff ||
                     (camera.cullingMask & (1 << renderer.gameObject.layer)) == 0 ||
@@ -357,7 +365,8 @@ namespace TwoTails.Prototype
                 if (TryGetReadableMesh(renderer, out var mesh) &&
                     !HitsVisibleMesh(mesh, renderer.transform.InverseTransformPoint(origin),
                         renderer.transform.InverseTransformVector(segment))) continue;
-                foreach (var material in renderer.sharedMaterials)
+                renderer.GetSharedMaterials(slots);
+                foreach (var material in slots)
                     if (CanFade(material)) return true;
             }
             return false;
@@ -398,12 +407,13 @@ namespace TwoTails.Prototype
                     localHit >= localSegment.magnitude)
                     continue;
                 var lod = renderer.GetComponentInParent<LODGroup>();
-                var colliders = lod != null ? lod.GetComponentsInChildren<Collider>() : renderer.GetComponentsInChildren<Collider>();
-                if (colliders.Length == 0 && renderer.transform.parent != null)
-                    colliders = renderer.transform.parent.GetComponents<Collider>();
+                var colliderRoot = lod != null ? lod.transform : renderer.transform;
+                colliderRoot.GetComponentsInChildren(false, nearbyColliders);
+                if (nearbyColliders.Count == 0 && renderer.transform.parent != null)
+                    renderer.transform.parent.GetComponents(nearbyColliders);
                 bool hasSolid = false;
                 bool hitSolid = false;
-                foreach (var collider in colliders)
+                foreach (var collider in nearbyColliders)
                 {
                     if (!collider.enabled || !collider.gameObject.activeInHierarchy || collider.isTrigger ||
                         collider is TerrainCollider) continue;
@@ -517,7 +527,11 @@ namespace TwoTails.Prototype
         public void Restore()
         {
             foreach (var (renderer, original) in changed)
-                if (renderer != null) renderer.sharedMaterials = original;
+            {
+                if (renderer != null) renderer.SetSharedMaterials(original);
+                original.Clear();
+                originalMaterialPool.Push(original);
+            }
             changed.Clear();
         }
 

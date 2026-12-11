@@ -8,6 +8,17 @@ namespace TwoTails.Prototype
         private int? pointerId;
         internal bool Held => pointerId.HasValue;
 
+        internal void RebindWhenReleased(string path)
+        {
+            if (Held || controlPath == path) return;
+            // OnScreenControl initializes immediately when its path changes.
+            // Unregister the old control before assigning a new path.
+            bool wasEnabled = enabled;
+            if (wasEnabled) enabled = false;
+            controlPath = path;
+            if (wasEnabled) enabled = true;
+        }
+
         void IPointerDownHandler.OnPointerDown(PointerEventData eventData)
         {
             if (pointerId.HasValue || eventData.button != PointerEventData.InputButton.Left)

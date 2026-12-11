@@ -53,6 +53,9 @@ namespace TwoTails.Level1
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void DialogueAdvanceSoundRpc() => story?.PlayDialogueAdvanceSound();
         private Level1Traversal traversalSimulation;
+        private UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset testPipeline;
+        private float previousTestRenderScale;
+        private const string SamePcTestKey = "TwoTails.Online.SamePcTest";
         private Level1Story story;
         private AdventureFlow adventure;
         private int acknowledgedCameraRevision = -1;
@@ -77,6 +80,12 @@ namespace TwoTails.Level1
         private bool remoteInteraction, touchDialoguePress;
         private int localSeat = -1;
         private double nextSubmit, nextState;
+        private const double InputInterval = 1.0 / 30.0;
+        private const double WorldInterval = 1.0 / 15.0;
+
+        // Preserve the send cadence when a frame arrives late, without sending a burst.
+        private static double NextSendTime(double deadline, double now, double interval) =>
+            deadline + (System.Math.Floor((now - deadline) / interval) + 1) * interval;
         private double nextStoryRefresh;
         private bool wasConnected;
         private bool pressedJump, pressedInteract;
@@ -86,6 +95,48 @@ namespace TwoTails.Level1
         private readonly Vector3[] actorPosition = new Vector3[2];
         private readonly Quaternion[] actorRotation = new Quaternion[2];
         private readonly bool[] actorPoseReady = new bool[2];
+        private readonly Vector3[] actorFromPosition = new Vector3[2];
+        private readonly Quaternion[] actorFromRotation = new Quaternion[2];
+        private readonly double[] actorSnapshotTime = { double.NegativeInfinity, double.NegativeInfinity };
+        private readonly double[] actorBlendStart = new double[2];
+        private readonly float[] actorBlendDuration = new float[2];
+        private readonly double[] actorPacketArrival = new double[2];
+        private readonly float[] actorPacketInterval = { (float)WorldInterval, (float)WorldInterval };
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private bool showNetworkStats;
+        private double nextNetworkStats;
+        private string networkStats = "";
+        private readonly double[] lastActorReceive = new double[2];
+        private readonly double[] actorReceiveGapMs = new double[2];
+        private int actorSnapCount;
+        private float lastActorSnapDistance;
+
+        private void OnGUI()
+        {
+            if (showNetworkStats && IsSpawned)
+                GUI.Box(new Rect(12, 90, 460, 76), networkStats);
+        }
+
+        private void UpdateNetworkStats()
+        {
+            if (Keyboard.current?.f8Key.wasPressedThisFrame == true)
+                showNetworkStats = !showNetworkStats;
+            double now = Time.unscaledTimeAsDouble;
+            if (!showNetworkStats || !IsSpawned || now < nextNetworkStats) return;
+            nextNetworkStats = now + .5;
+            var transport = NetworkManager.NetworkConfig.NetworkTransport;
+            ulong rtt = 0;
+            if (!IsServer) rtt = transport.GetCurrentRtt(Unity.Netcode.NetworkManager.ServerClientId);
+            else
+                foreach (ulong id in NetworkManager.ConnectedClientsIds)
+                    if (id != NetworkManager.LocalClientId) { rtt = transport.GetCurrentRtt(id); break; }
+            string animal = localSeat >= 0 ? actors[localSeat].name : "None";
+            double gap = localSeat >= 0 ? actorReceiveGapMs[localSeat] : 0;
+            networkStats = $"{(IsServer ? "Host" : "Client")} | Controls: {animal} | Tick: {NetworkManager.NetworkConfig.TickRate} Hz\n" +
+                $"Frame: {Time.smoothDeltaTime * 1000f:F1} ms | FPS: {1f / Mathf.Max(.001f, Time.smoothDeltaTime):F1} | RTT: {rtt} ms\n" +
+                $"Local pose gap: {gap:F1} ms | Position snaps: {actorSnapCount} | Last: {lastActorSnapDistance:F2} m";
+        }
+#endif
 
         private struct SignalState : INetworkSerializable, IEquatable<SignalState>
         {
@@ -151,6 +202,7 @@ namespace TwoTails.Level1
 
         public override void OnNetworkSpawn()
         {
+            ApplySamePcTestRenderScale();
             signalState.OnValueChanged += ApplySignal;
             if (!IsServer) story?.ResetRun();
             adventure?.EnterGameplay(scenePlayers: true);
@@ -170,8 +222,12 @@ namespace TwoTails.Level1
 
         public override void OnNetworkDespawn()
         {
+            RestoreSamePcTestRenderScale();
             signalState.OnValueChanged -= ApplySignal;
             Array.Clear(actorPoseReady, 0, actorPoseReady.Length);
+            Array.Fill(actorSnapshotTime, double.NegativeInfinity);
+            Array.Clear(actorPacketArrival, 0, actorPacketArrival.Length);
+            Array.Fill(actorPacketInterval, (float)WorldInterval);
             signal?.ResetSignal();
             if (IsServer) signalState.Value = default;
             story?.ResetRun();
@@ -222,12 +278,50 @@ namespace TwoTails.Level1
 
         public override void OnDestroy()
         {
+            RestoreSamePcTestRenderScale();
             if (session != null) session.Changed -= Refresh;
             if (room != null) room.Changed -= Refresh;
             if (input != null) Destroy(input);
             if (page != null) Destroy(page);
             base.OnDestroy();
         }
+
+        private void ApplySamePcTestRenderScale()
+        {
+            if (Application.isMobilePlatform || testPipeline != null) return;
+            bool enabled = Array.Exists(Environment.GetCommandLineArgs(), arg =>
+                string.Equals(arg, "-twoTailsSamePcTest", StringComparison.OrdinalIgnoreCase));
+#if UNITY_EDITOR
+            enabled |= UnityEditor.EditorPrefs.GetBool(SamePcTestKey);
+#endif
+            if (!enabled || UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline is not
+                UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset pipeline) return;
+            testPipeline = pipeline;
+            previousTestRenderScale = pipeline.renderScale;
+            pipeline.renderScale = Mathf.Min(previousTestRenderScale, .65f);
+        }
+
+        private void RestoreSamePcTestRenderScale()
+        {
+            if (testPipeline == null) return;
+            testPipeline.renderScale = previousTestRenderScale;
+            testPipeline = null;
+        }
+
+#if UNITY_EDITOR
+        private const string SamePcTestMenu = "Tools/Two Tails/Online/Low Load Same-PC Test";
+
+        [UnityEditor.MenuItem(SamePcTestMenu)]
+        private static void ToggleSamePcTest() =>
+            UnityEditor.EditorPrefs.SetBool(SamePcTestKey, !UnityEditor.EditorPrefs.GetBool(SamePcTestKey));
+
+        [UnityEditor.MenuItem(SamePcTestMenu, true)]
+        private static bool ValidateSamePcTest()
+        {
+            UnityEditor.Menu.SetChecked(SamePcTestMenu, UnityEditor.EditorPrefs.GetBool(SamePcTestKey));
+            return !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode;
+        }
+#endif
 
         private void AssignSeat(int seat)
         {
@@ -255,16 +349,25 @@ namespace TwoTails.Level1
 
         private void Update()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            UpdateNetworkStats();
+#endif
             if (IsSpawned && !IsServer)
             {
-                float blend = 1f - Mathf.Exp(-20f * Time.unscaledDeltaTime);
                 for (int i = 0; i < actors.Length; i++)
                 {
                     if (!actorPoseReady[i] || !actors[i].gameObject.activeSelf) continue;
                     var target = actors[i].transform;
+                    var currentPosition = target.localPosition;
+                    var currentRotation = target.localRotation;
+                    if (currentPosition.Equals(actorPosition[i]) && currentRotation.Equals(actorRotation[i]))
+                        continue;
+                    float blend = actorBlendDuration[i] > 0f
+                        ? Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - actorBlendStart[i]) / actorBlendDuration[i]))
+                        : 1f;
                     target.SetLocalPositionAndRotation(
-                        Vector3.Lerp(target.localPosition, actorPosition[i], blend),
-                        Quaternion.Slerp(target.localRotation, actorRotation[i], blend));
+                        Vector3.Lerp(actorFromPosition[i], actorPosition[i], blend),
+                        Quaternion.Slerp(actorFromRotation[i], actorRotation[i], blend));
                 }
             }
             if (IsSpawned && !IsServer && cargoLoop != null)
@@ -302,9 +405,9 @@ namespace TwoTails.Level1
                     bool playable = !actor.IsRecovering && !actor.StoryLocked;
                     bool beaver = mechanics != null && mechanics.IsBeaver;
                     string jumpPath = climbing ? "<Gamepad>/buttonSouth" : swimming ? "<Gamepad>/buttonNorth" : "<Gamepad>/buttonWest";
-                    if (!jumpTouchInput.Held && jumpTouchInput.controlPath != jumpPath) jumpTouchInput.controlPath = jumpPath;
+                    jumpTouchInput.RebindWhenReleased(jumpPath);
                     string interactPath = climbing && !dialogue ? "<Gamepad>/buttonWest" : "<Gamepad>/buttonSouth";
-                    if (!interactTouchInput.Held && interactTouchInput.controlPath != interactPath) interactTouchInput.controlPath = interactPath;
+                    interactTouchInput.RebindWhenReleased(interactPath);
                     var interactor = actor.GetComponent<PrototypeInteractor>();
                     var feedback = interactor != null ? interactor.GetFeedback() : PrototypeInteractor.Feedback.Hidden;
                     bool target = actor.ContextHint != null || actor.IsGripping ||
@@ -319,7 +422,7 @@ namespace TwoTails.Level1
                     var down = climbing || swimming ? hudTheme.down : fox ? hudTheme.signal : beaver ? hudTheme.build : hudTheme.down;
                     touchDown.Present(down, playable && (climbing || swimming || fox || beaver), fox && signal.HudActive, downTouchInput.Held);
                     string downPath = swimming ? "<Gamepad>/buttonWest" : "<Gamepad>/buttonNorth";
-                    if (!downTouchInput.Held && downTouchInput.controlPath != downPath) downTouchInput.controlPath = downPath;
+                    downTouchInput.RebindWhenReleased(downPath);
                 }
                 if (fox && !wasRope && Application.isFocused && (code == null || !code.isFocused) &&
                     auxiliary?.WasPressedThisFrame() == true) signal.Toggle(actor);
@@ -338,9 +441,10 @@ namespace TwoTails.Level1
                 int guestActor = ActorForSeat(1);
                 if (Time.unscaledTimeAsDouble - inputReceived[1] > .30)
                     inputDrivers[guestActor].ApplySceneInput(Vector2.zero, false, false, false, false);
-                if (Time.unscaledTimeAsDouble >= nextState)
+                double now = Time.unscaledTimeAsDouble;
+                if (now >= nextState)
                 {
-                    nextState = Time.unscaledTimeAsDouble + .066;
+                    nextState = NextSendTime(nextState, now, WorldInterval);
                     SendState();
                 }
             }
@@ -370,8 +474,9 @@ namespace TwoTails.Level1
             touchDialoguePress |= interactStarted && touchControls.activeSelf && story != null && story.HasActiveDialogue
                 && interactTouchInput.Held;
             pressedJump |= ready && jump.WasPressedThisFrame();
-            if (!IsServer && Time.unscaledTimeAsDouble < nextSubmit) return;
-            nextSubmit = Time.unscaledTimeAsDouble + .033;
+            double now = Time.unscaledTimeAsDouble;
+            if (!IsServer && now < nextSubmit && !pressedInteract && !pressedJump) return;
+            if (now >= nextSubmit) nextSubmit = NextSendTime(nextSubmit, now, InputInterval);
             var axes = ready ? move.ReadValue<Vector2>() : Vector2.zero;
             if (ready && (wallUp || wallDown)) axes.y = (wallUp ? 1 : 0) - (wallDown ? 1 : 0);
             byte buttons = (byte)((ready && !wallUp && interact.IsPressed() ? 1 : 0) |
@@ -433,6 +538,7 @@ namespace TwoTails.Level1
                     StoryRpc(revision, active, line, first, full, ending, ready);
                 }
             }
+            double snapshotTime = NetworkManager.ServerTime.Time;
             for (int start = 0; start < sharedTransforms.Length; start += positions.Length)
             {
                 int length = Mathf.Min(positions.Length, sharedTransforms.Length - start);
@@ -444,7 +550,7 @@ namespace TwoTails.Level1
                     states[i] = (byte)((t.gameObject.activeSelf ? 1 : 0) |
                         (t.TryGetComponent<Collider>(out var collider) && collider.enabled ? 2 : 0));
                 }
-                WorldRpc(start, length, positions, rotations, states);
+                WorldRpc(start, length, snapshotTime, positions, rotations, states);
             }
             ActorHudRpc((byte)actors[0].Motion, (byte)actors[1].Motion,
                 new FixedString128Bytes(actors[ActorForSeat(1)].ContextHint ?? ""), new FixedString512Bytes(TraversalMessage()),
@@ -468,23 +574,57 @@ namespace TwoTails.Level1
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
-        private void WorldRpc(int start, int length, Vector3[] p, Quaternion[] r, byte[] flags)
+        private void WorldRpc(int start, int length, double snapshotTime, Vector3[] p, Quaternion[] r, byte[] flags)
         {
             for (int i = 0; i < length; i++)
             {
                 var t = sharedTransforms[start + i];
                 int actor = actors[0].transform == t ? 0 : actors[1].transform == t ? 1 : -1;
-                if (actor < 0) t.SetLocalPositionAndRotation(p[i], r[i]);
+                if (actor < 0)
+                {
+                    if (!t.localPosition.Equals(p[i]) || !t.localRotation.Equals(r[i]))
+                        t.SetLocalPositionAndRotation(p[i], r[i]);
+                }
                 else
                 {
-                    if (!actorPoseReady[actor] || (t.localPosition - p[i]).sqrMagnitude > 4f)
+                    double previousTime = actorSnapshotTime[actor];
+                    if (snapshotTime <= previousTime) continue;
+                    actorSnapshotTime[actor] = snapshotTime;
+                    bool snap = !actorPoseReady[actor] || (t.localPosition - p[i]).sqrMagnitude > 4f;
+                    double arrival = Time.unscaledTimeAsDouble;
+                    if (!snap && actorPacketArrival[actor] > 0)
+                    {
+                        float gap = Mathf.Clamp((float)(arrival - actorPacketArrival[actor]),
+                            (float)WorldInterval * .75f, (float)WorldInterval * 1.5f);
+                        actorPacketInterval[actor] = Mathf.Lerp(actorPacketInterval[actor], gap, .25f);
+                    }
+                    else actorPacketInterval[actor] = (float)WorldInterval;
+                    actorPacketArrival[actor] = arrival;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    if (lastActorReceive[actor] > 0) actorReceiveGapMs[actor] = (arrival - lastActorReceive[actor]) * 1000;
+                    lastActorReceive[actor] = arrival;
+                    if (snap && actorPoseReady[actor])
+                    {
+                        actorSnapCount++;
+                        lastActorSnapDistance = Vector3.Distance(t.localPosition, p[i]);
+                    }
+#endif
+                    if (snap)
                         t.SetLocalPositionAndRotation(p[i], r[i]);
+                    if (snap || !actorPosition[actor].Equals(p[i]) || !actorRotation[actor].Equals(r[i]))
+                    {
+                        actorFromPosition[actor] = t.localPosition;
+                        actorFromRotation[actor] = t.localRotation;
+                        actorBlendStart[actor] = arrival;
+                        actorBlendDuration[actor] = snap ? 0f : actorPacketInterval[actor];
+                    }
                     actorPosition[actor] = p[i];
                     actorRotation[actor] = r[i];
                     actorPoseReady[actor] = (flags[i] & 1) != 0;
                 }
                 if (t.gameObject.activeSelf != ((flags[i] & 1) != 0)) t.gameObject.SetActive((flags[i] & 1) != 0);
-                if (t.GetComponent<CharacterController>() == null && t.TryGetComponent<Collider>(out var c))
+                if (t.TryGetComponent<Collider>(out var c) && c is not CharacterController &&
+                    c.enabled != ((flags[i] & 2) != 0) && t.GetComponent<CharacterController>() == null)
                     c.enabled = (flags[i] & 2) != 0;
             }
             cargoLoop?.KeepCargoDecksLevel();

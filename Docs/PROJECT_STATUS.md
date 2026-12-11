@@ -1,5 +1,43 @@
 # Two Tails project status
 
+## Online stop-start interpolation and Windows release settings
+
+The previous local guest blend covered 75% of a typical 66.7 ms snapshot interval, leaving about 16.7 ms stationary before the next on-time sample even under steady movement. The blend duration now tracks a bounded rolling packet-arrival interval and applies to both displayed actors. The previous Player log also traced Input System assertions to rebinding enabled on-screen controls. Online buttons now unregister the old binding before switching paths and defer while held. No RPC signature, network rate or authority change was made. Bundled C# compilation passed. No build was run as requested, and connected smoothness and touch transition regression remain unverified. The Windows Build Profile already has Development Build disabled, so using it produces an EXE without the Development Build watermark.
+
+## Matching Windows and Editor Relay build
+
+Built the current project as a Windows x64 Development player at Builds/Windows-Online-RPC-2026-12-12/TwoTails.exe. Unity reported success with zero build errors and 19 warnings. Created a fresh Relay room in the Editor, joined with the new EXE, selected Fox and Monkey, and loaded Level1_Final_Online with two connected peers. Observed the guest-controlled Monkey reach a climbing area and the host report its Climb state at (-20.993, 4.619, -54.540). No missing RPC receiver or dropped RPC message was found in the player log or the checked Editor log window. The player did report separate Input System initialization errors during the run. This verifies connected movement and the tested RPC path, while continuous client movement smoothness and correction metrics still need a dedicated capture.
+
+## Online client movement pacing
+
+Level 1 host owns both scene motors and publishes poses at 15 Hz. Replaced packet-driven exponential guest smoothing with timestamped, bounded interpolation from the displayed pose and rejected older actor samples. Preserved host authority, network tick and shared-object behavior. Added F8 diagnostics for frame time, RTT, arrival gaps and actor snaps in development. Unity bundled C# compilation passed. This changes the world snapshot RPC signature, so both peers need matching builds. Connected Relay/LAN, simulated loss and latency, and gameplay regression results remain unverified.
+
+## Same-PC Online testing load
+
+Added opt-in Low Load Same-PC Test for desktop Online sessions. The Editor menu and Windows argument `-twoTailsSamePcTest` cap the temporary URP render scale at 0.65 while connected, then restore it. The client also skips redundant writes for fully settled character poses. Gameplay, network timing and night vision are unchanged. Existing Windows builds need a rebuild to pick up the flag. The user reported around 15 FPS on both same-PC peers. Prior single-host timing indicates rendering contention is plausible, but no two-process capture, fresh build, or frame-rate gain has been verified for this change.
+
+## Mobile-first performance workflow
+
+Consolidated comparable Editor captures, asset and pipeline findings, priorities, quality profile proposals, mobile test procedure and the persistent development checklist in [Mobile Optimization](Performance/MobileOptimization.md). AGENTS.md links to the checklist. Fox Signal Render Graph now reuses scratch material lists and property blocks within pooled pass data. Unity's bundled C# compiler passed with existing warnings. Runtime outline regression, post-change timing, texture residency, loading, thermal performance and physical-device tests remain pending.
+
+## Online client response and wide-camera performance
+
+The reported client screenshot shows 16.6 FPS, 60.2 ms overall frame time, 33.4 ms GPU time and 2,460 draws. This measures rendering/frame delivery and cannot establish LAN RTT or input-to-motion delay. Source inspection found guest input and host snapshots scheduled relative to the actual frame that sent the previous packet, causing send-rate drift at uneven or low frame rates. The scheduler now retains the intended 30 Hz input and 15 Hz world cadence where frames allow, without sending catch-up bursts. Guest jump and interact can bypass the periodic send wait, and the guest-controlled actor eases toward the authoritative pose faster. Gameplay simulation and night vision are unchanged. Unity's bundled C# compiler passed. Matched Host/Client profiling, Wi-Fi RTT, perceived movement and wide-camera FPS remain unverified. Next measure both peer frame times, RTT, snapshot intervals and input-to-visible response with a matching development build at identical camera settings.
+
+## Matched vegetation and shadow profiling
+
+Confirmed Unity loaded the current assembly by checking the AnimatorReady member before Play Mode. At the same Fox spawn pose and 1920×1080 Game View, split-screen averaged 38.73–40.52 FPS and 3,241 draws. The loopback Online host averaged 40.40–42.35 FPS, about 2,379 draws and 23.60–24.69 ms GPU frame time. Split-screen reached 80.17 FPS with terrain foliage temporarily disabled and 41.63 FPS with only camera shadows disabled. Online reached 60.48 FPS with terrain trees disabled and 52.10 FPS with grass disabled. Tree material instancing and reducing grass distance from 80 m to 65 m or 55 m did not improve this test. All profiling toggles were restored.
+
+GPU Profiler flags reported NotSupportedWithNativeGfxJobs, and the Frame Debugger request returned no events. The timings therefore identify vegetation cost through controlled comparisons, and individual GPU pass timings remain unavailable. Both vegetation shader graphs now bypass silhouette work when it is inactive and imported without reported shader errors. Performance after this final shader change, two-peer Relay, and physical-device behavior still need measurement.
+
+## Level 1 Editor profiling
+
+Unity ProfilerRecorder sampled the same Fox spawn camera pose in each scene at a 1920×1080 Game View. Split-screen measured 41.73 FPS, 24.86 ms Main Thread and 3,241 draws. A loopback-only Online host measured 38.78–39.54 FPS, 25.51–26.65 ms Main Thread and 2,379 draws. Split-screen used two half-width cameras and Online used one full-width camera. In the steady Online sample, Physics.Simulate averaged 0.32 ms and ScriptRunBehaviourUpdate 0.37 ms. GPU timings and a matched pre-change baseline were unavailable. Online emitted repeated invalid Animator calls, so guarded Animator access and removed more transient camera occlusion query allocations. C# compiled with existing warnings. The Editor captures still used the prior assembly, so the effect of these last two changes remains unmeasured, along with two-peer Relay and physical phone performance.
+
+## Desktop and mobile frame-time pass
+
+User captures show roughly 34 ms GPU and 3,544 draws in split-screen, and 61 ms GPU and 2,673 draws in Online. Reduced URP render scale from 1.0 to 0.90 on PC and from 0.80 to 0.75 on Mobile. Night-vision mesh and terrain shaders skip the secondary local-light query where it cannot affect visibility. Camera occlusion reuses temporary material lists, and online guests skip writes for unchanged replicated transforms and collider states. Network send rates, level content, puzzle rules and night-vision thresholds are unchanged. Unity's bundled C# compiler and diff checks passed. Shader import, matched before/after profiles and physical phone validation are pending. Compare frame times and draw calls at the same camera position in a standalone build, then isolate foliage, shadow and camera passes in the Profiler if rendering remains over budget.
+
 ## Ground contact, dialogue wrapping and disconnect notice
 
 Anchored animal visuals to the CharacterController foot plane and added lateral slide-off when a descending player lands on another player. Dialogue now wraps with fixed text sizes and a separate hint area. When the host loses a connected gameplay peer or a guest loses the host, the return flow presents a disconnect notice on the main-menu scene. Unity compilation passed with zero errors. Visual ground contact, stacking, longest dialogue at mobile aspect ratios, and two-peer disconnect are Not Tested. No build was requested.
