@@ -1,5 +1,9 @@
 # Two Tails project status
 
+## Buffered client movement presentation
+
+The user reported worse stop-start motion after arrival-interval smoothing. Replaced packet-triggered interpolation restarts with a six-sample fixed buffer per actor and a continuous presentation clock targeting roughly one 15 Hz snapshot of headroom. Host authority and RPC format are unchanged. Large corrections compare consecutive authoritative positions so presentation lag alone cannot trigger a snap. C# compilation passed. In a synthetic 120 Hz constant-motion model with alternating 0, 15 or 30 ms arrival jitter, the prior algorithm produced 60, 87 and 117 stationary frames out of 479 respectively. The new model produced zero in those three cases. This is a timing-model check only. A same-revision Editor and Windows Client Relay test remains required.
+
 ## Online stop-start interpolation and Windows release settings
 
 The previous local guest blend covered 75% of a typical 66.7 ms snapshot interval, leaving about 16.7 ms stationary before the next on-time sample even under steady movement. The blend duration now tracks a bounded rolling packet-arrival interval and applies to both displayed actors. The previous Player log also traced Input System assertions to rebinding enabled on-screen controls. Online buttons now unregister the old binding before switching paths and defer while held. No RPC signature, network rate or authority change was made. Bundled C# compilation passed. No build was run as requested, and connected smoothness and touch transition regression remain unverified. The Windows Build Profile already has Development Build disabled, so using it produces an EXE without the Development Build watermark.

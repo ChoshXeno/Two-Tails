@@ -92,16 +92,19 @@ namespace TwoTails.Level1
         private FoxSignal signal;
         private int signalPlayerCount;
         private bool wasRope;
-        private readonly Vector3[] actorPosition = new Vector3[2];
-        private readonly Quaternion[] actorRotation = new Quaternion[2];
+        private struct ActorPose
+        {
+            public double Time;
+            public Vector3 Position;
+            public Quaternion Rotation;
+        }
+
+        private const int PoseCapacity = 6;
+        private readonly ActorPose[,] actorPoses = new ActorPose[2, PoseCapacity];
+        private readonly int[] actorPoseCount = new int[2];
+        private readonly double[] actorPlaybackTime = new double[2];
         private readonly bool[] actorPoseReady = new bool[2];
-        private readonly Vector3[] actorFromPosition = new Vector3[2];
-        private readonly Quaternion[] actorFromRotation = new Quaternion[2];
         private readonly double[] actorSnapshotTime = { double.NegativeInfinity, double.NegativeInfinity };
-        private readonly double[] actorBlendStart = new double[2];
-        private readonly float[] actorBlendDuration = new float[2];
-        private readonly double[] actorPacketArrival = new double[2];
-        private readonly float[] actorPacketInterval = { (float)WorldInterval, (float)WorldInterval };
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private bool showNetworkStats;
         private double nextNetworkStats;
@@ -226,8 +229,7 @@ namespace TwoTails.Level1
             signalState.OnValueChanged -= ApplySignal;
             Array.Clear(actorPoseReady, 0, actorPoseReady.Length);
             Array.Fill(actorSnapshotTime, double.NegativeInfinity);
-            Array.Clear(actorPacketArrival, 0, actorPacketArrival.Length);
-            Array.Fill(actorPacketInterval, (float)WorldInterval);
+            Array.Clear(actorPoseCount, 0, actorPoseCount.Length);
             signal?.ResetSignal();
             if (IsServer) signalState.Value = default;
             story?.ResetRun();
@@ -357,17 +359,7 @@ namespace TwoTails.Level1
                 for (int i = 0; i < actors.Length; i++)
                 {
                     if (!actorPoseReady[i] || !actors[i].gameObject.activeSelf) continue;
-                    var target = actors[i].transform;
-                    var currentPosition = target.localPosition;
-                    var currentRotation = target.localRotation;
-                    if (currentPosition.Equals(actorPosition[i]) && currentRotation.Equals(actorRotation[i]))
-                        continue;
-                    float blend = actorBlendDuration[i] > 0f
-                        ? Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - actorBlendStart[i]) / actorBlendDuration[i]))
-                        : 1f;
-                    target.SetLocalPositionAndRotation(
-                        Vector3.Lerp(actorFromPosition[i], actorPosition[i], blend),
-                        Quaternion.Slerp(actorFromRotation[i], actorRotation[i], blend));
+                    PresentActorPose(i);
                 }
             }
             if (IsSpawned && !IsServer && cargoLoop != null)
@@ -590,17 +582,12 @@ namespace TwoTails.Level1
                     double previousTime = actorSnapshotTime[actor];
                     if (snapshotTime <= previousTime) continue;
                     actorSnapshotTime[actor] = snapshotTime;
-                    bool snap = !actorPoseReady[actor] || (t.localPosition - p[i]).sqrMagnitude > 4f;
-                    double arrival = Time.unscaledTimeAsDouble;
-                    if (!snap && actorPacketArrival[actor] > 0)
-                    {
-                        float gap = Mathf.Clamp((float)(arrival - actorPacketArrival[actor]),
-                            (float)WorldInterval * .75f, (float)WorldInterval * 1.5f);
-                        actorPacketInterval[actor] = Mathf.Lerp(actorPacketInterval[actor], gap, .25f);
-                    }
-                    else actorPacketInterval[actor] = (float)WorldInterval;
-                    actorPacketArrival[actor] = arrival;
+                    bool active = (flags[i] & 1) != 0;
+                    int count = actorPoseCount[actor];
+                    bool snap = !actorPoseReady[actor] || count == 0 ||
+                        (actorPoses[actor, count - 1].Position - p[i]).sqrMagnitude > 4f;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    double arrival = Time.unscaledTimeAsDouble;
                     if (lastActorReceive[actor] > 0) actorReceiveGapMs[actor] = (arrival - lastActorReceive[actor]) * 1000;
                     lastActorReceive[actor] = arrival;
                     if (snap && actorPoseReady[actor])
@@ -609,18 +596,24 @@ namespace TwoTails.Level1
                         lastActorSnapDistance = Vector3.Distance(t.localPosition, p[i]);
                     }
 #endif
-                    if (snap)
-                        t.SetLocalPositionAndRotation(p[i], r[i]);
-                    if (snap || !actorPosition[actor].Equals(p[i]) || !actorRotation[actor].Equals(r[i]))
+                    if (!active || snap)
                     {
-                        actorFromPosition[actor] = t.localPosition;
-                        actorFromRotation[actor] = t.localRotation;
-                        actorBlendStart[actor] = arrival;
-                        actorBlendDuration[actor] = snap ? 0f : actorPacketInterval[actor];
+                        count = 0;
+                        actorPlaybackTime[actor] = snapshotTime - WorldInterval;
+                        t.SetLocalPositionAndRotation(p[i], r[i]);
                     }
-                    actorPosition[actor] = p[i];
-                    actorRotation[actor] = r[i];
-                    actorPoseReady[actor] = (flags[i] & 1) != 0;
+                    if (active)
+                    {
+                        if (count == PoseCapacity)
+                        {
+                            for (int j = 1; j < count; j++) actorPoses[actor, j - 1] = actorPoses[actor, j];
+                            count--;
+                            actorPlaybackTime[actor] = System.Math.Max(actorPlaybackTime[actor], actorPoses[actor, 0].Time);
+                        }
+                        actorPoses[actor, count++] = new ActorPose { Time = snapshotTime, Position = p[i], Rotation = r[i] };
+                    }
+                    actorPoseCount[actor] = count;
+                    actorPoseReady[actor] = active;
                 }
                 if (t.gameObject.activeSelf != ((flags[i] & 1) != 0)) t.gameObject.SetActive((flags[i] & 1) != 0);
                 if (t.TryGetComponent<Collider>(out var c) && c is not CharacterController &&
@@ -628,6 +621,32 @@ namespace TwoTails.Level1
                     c.enabled = (flags[i] & 2) != 0;
             }
             cargoLoop?.KeepCargoDecksLevel();
+        }
+
+        private void PresentActorPose(int actor)
+        {
+            int count = actorPoseCount[actor];
+            if (count < 2) return;
+            // Advance one continuous presentation clock. Packet arrival only
+            // adds samples and never restarts the current interpolation.
+            var oldest = actorPoses[actor, 0];
+            var latest = actorPoses[actor, count - 1];
+            double playback = actorPlaybackTime[actor];
+            double error = latest.Time - playback - WorldInterval;
+            float rate = Mathf.Clamp(1f + (float)(error * 2.5), .85f, 1.15f);
+            playback = System.Math.Min(latest.Time, playback + Time.unscaledDeltaTime * rate);
+            actorPlaybackTime[actor] = playback;
+            if (playback < oldest.Time) return;
+            int right = 1;
+            while (right < count - 1 && actorPoses[actor, right].Time < playback) right++;
+            var from = actorPoses[actor, right - 1];
+            var to = actorPoses[actor, right];
+            float alpha = Mathf.Clamp01((float)((playback - from.Time) / (to.Time - from.Time)));
+            var position = Vector3.Lerp(from.Position, to.Position, alpha);
+            var rotation = Quaternion.Slerp(from.Rotation, to.Rotation, alpha);
+            var target = actors[actor].transform;
+            if (!target.localPosition.Equals(position) || !target.localRotation.Equals(rotation))
+                target.SetLocalPositionAndRotation(position, rotation);
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]

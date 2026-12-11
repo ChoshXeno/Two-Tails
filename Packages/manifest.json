@@ -10,6 +10,7 @@
     "com.unity.postprocessing": "3.5.4",
     "com.unity.probuilder": "6.1.4",
     "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.services.cloud-build": "2.1.1",
     "com.unity.services.multiplayer": "2.4.1",
     "com.unity.shadergraph": "17.6.0",
     "com.unity.splines": "2.9.2",
