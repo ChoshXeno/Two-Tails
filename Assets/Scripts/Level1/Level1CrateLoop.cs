@@ -303,12 +303,18 @@ namespace TwoTails.Level1
 
         }
 
-        private void StepRotatingCargo(float dt)
+        internal void KeepCargoDecksLevel()
         {
-            // The mounting points orbit the axle. Keep the cargo decks level like gondolas.
+            if (cargoRaftDeckRotations == null) return;
             for (int i = 0; i < rotatingCargoRafts.Length; i++)
                 if (rotatingCargoRafts[i] != null)
                     rotatingCargoRafts[i].rotation = cargoRaftDeckRotations[i];
+        }
+
+        private void StepRotatingCargo(float dt)
+        {
+            // The mounting points orbit the axle. Keep the cargo decks level like gondolas.
+            KeepCargoDecksLevel();
 
             for (int i = 0; i < crates.Length; i++)
             {

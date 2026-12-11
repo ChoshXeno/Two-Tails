@@ -191,6 +191,7 @@ namespace TwoTails.Prototype
             Publish("Leaving");
             ISession endingRoom = room;
             room = null;
+            if (network != null) network.ShutdownOnline();
             if (endingRoom != null)
             {
                 endingRoom.Deleted -= MembershipEnded;
@@ -200,10 +201,15 @@ namespace TwoTails.Prototype
                 {
                     if (!membershipEnded && endingRoom.State != SessionState.Deleted)
                     {
-                        if (createdRoom && endingRoom.IsHost)
-                            await endingRoom.AsHost().DeleteAsync();
+                        Task cleanup = createdRoom && endingRoom.IsHost
+                            ? endingRoom.AsHost().DeleteAsync()
+                            : endingRoom.LeaveAsync();
+                        if (await Task.WhenAny(cleanup, Task.Delay(5000)) == cleanup) await cleanup;
                         else
-                            await endingRoom.LeaveAsync();
+                        {
+                            _ = cleanup.ContinueWith(task => { _ = task.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
+                            result = "Disconnected. Room cleanup timed out";
+                        }
                     }
                 }
                 catch (SessionException error) when (error.Error is SessionError.SessionNotFound or SessionError.SessionDeleted or SessionError.NotInLobby)

@@ -13,7 +13,7 @@ namespace TwoTails.Adventure
     [DisallowMultipleComponent]
     public sealed class AdventureMenu : MonoBehaviour
     {
-        private enum Page { Main, Play, LocalNew, OnlineNew, Settings, Keybinds, Sound, Exit, LocalReady, Room, Intro }
+        private enum Page { Main, Play, LocalNew, OnlineNew, Settings, Keybinds, Sound, Exit, Disconnected, LocalReady, Room, Intro }
         private static readonly Color Cream = new(.98f, .91f, .76f);
         private static readonly Color Honey = new(.96f, .72f, .36f);
         private static readonly Color Deep = new(.04f, .12f, .14f);
@@ -43,6 +43,10 @@ namespace TwoTails.Adventure
         private Image curtain;
         private RectTransform introBackdrop, chapter;
         private TextMeshProUGUI storyCaption, storySpeaker, pageNumber, continueHint;
+        private RectTransform skipControl, skipFill;
+        private bool skipPointerHeld, skipRequested;
+        private float skipHeld;
+        private const float SkipHoldSeconds = 1.25f;
         private AudioSource ambience;
         private int shownPanel = -1, shownDialogue = -1;
         private const float SplashMusicFadeSeconds = .45f;
@@ -92,9 +96,7 @@ namespace TwoTails.Adventure
             if (AdventureFlow.ResumeOnlineMenu)
             {
                 AdventureFlow.ResumeOnlineMenu = false;
-                roomEntryNotice = "The online connection ended.";
-                flow.OpenLobby(AdventureMode.Online);
-                Show(Page.Room);
+                Show(Page.Disconnected);
             }
             else Show(Page.Main);
         }
@@ -105,7 +107,8 @@ namespace TwoTails.Adventure
             if (flow.CurrentStage is AdventureFlow.Stage.Intro or AdventureFlow.Stage.Chapter or AdventureFlow.Stage.Loading)
             {
                 if (page != Page.Intro) Show(Page.Intro);
-                if (interact.Any(a => a.WasPressedThisFrame())) flow.Advance();
+                UpdateIntroSkip();
+                if (!skipRequested && interact.Any(a => a.WasPressedThisFrame())) flow.Advance();
                 DrawIntro();
                 return;
             }
@@ -147,7 +150,7 @@ namespace TwoTails.Adventure
                 if (chapter != null) Destroy(chapter.gameObject);
             }
             page = next;
-            var wide = next is Page.Keybinds or Page.LocalReady or Page.Room;
+            var wide = next is Page.Keybinds or Page.LocalReady or Page.Room or Page.Disconnected;
             content = next == Page.Intro ? Area(safe, "Storybook Intro", Vector2.zero, Vector2.one) :
                 Box(safe, next.ToString(), wide ? new Vector2(.14f, .07f) : new Vector2(.075f, .10f),
                     wide ? new Vector2(.86f, .93f) : new Vector2(.455f, .90f), new Color(.035f, .105f, .11f, .96f));
@@ -184,6 +187,10 @@ namespace TwoTails.Adventure
                     break;
                 case Page.Keybinds: BuildKeybinds(); break;
                 case Page.Sound: BuildSound(); break;
+                case Page.Disconnected:
+                    Title("Player Disconnected", "The other player disconnected or the connection was lost.");
+                    ButtonAt(content, "Return to Main Menu", .42f, () => Show(Page.Main));
+                    break;
                 case Page.Exit:
                     Title("Leave Two Tails?", "Are you sure you want to leave?");
                     ButtonAt(content, "Exit", .50f, Exit);
@@ -424,6 +431,8 @@ namespace TwoTails.Adventure
 
         private void BuildIntro()
         {
+            skipPointerHeld = skipRequested = false;
+            skipHeld = 0f;
             shownPanel = shownDialogue = -1;
             chapterShown = false;
             finalPagePlayed = false;
@@ -447,6 +456,26 @@ namespace TwoTails.Adventure
             pageNumber.alignment = TextAlignmentOptions.Left;
             continueHint.rectTransform.anchorMin = new Vector2(.53f, .014f);
             continueHint.alignment = TextAlignmentOptions.Right;
+
+            skipControl = Box(content, "Skip intro", new Vector2(.76f, .94f), new Vector2(.98f, .995f), Deep);
+            skipControl.GetComponent<Image>().raycastTarget = true;
+            var skipLabel = StoryText(skipControl, "Hold prompt", "Hold to skip / Esc", .22f, 1f, 24);
+            skipLabel.color = Cream;
+            skipLabel.raycastTarget = false;
+            var track = Box(skipControl, "Skip progress track", new Vector2(.06f, .10f), new Vector2(.94f, .22f), Moss);
+            track.GetComponent<Image>().raycastTarget = false;
+            skipFill = Box(track, "Skip progress", Vector2.zero, new Vector2(0f, 1f), Honey);
+            skipFill.GetComponent<Image>().raycastTarget = false;
+            var holdEvents = skipControl.gameObject.AddComponent<EventTrigger>();
+            void BindHold(EventTriggerType type, bool held)
+            {
+                var entry = new EventTrigger.Entry { eventID = type };
+                entry.callback.AddListener(_ => skipPointerHeld = held);
+                holdEvents.triggers.Add(entry);
+            }
+            BindHold(EventTriggerType.PointerDown, true);
+            BindHold(EventTriggerType.PointerUp, false);
+            BindHold(EventTriggerType.PointerExit, false);
 
             curtain = Box(safe.parent, "Storybook fade", Vector2.zero, Vector2.one, Color.clear).GetComponent<Image>();
             chapter = Area(safe.parent, "Chapter title", Vector2.zero, Vector2.one);
@@ -496,6 +525,29 @@ namespace TwoTails.Adventure
             label.color = new Color32(70, 46, 33, 255);
             label.raycastTarget = false;
             return label;
+        }
+
+        private void UpdateIntroSkip()
+        {
+            bool inIntro = flow.CurrentStage == AdventureFlow.Stage.Intro;
+            skipControl.gameObject.SetActive(inIntro);
+            if (!inIntro) return;
+            bool held = Application.isFocused && (skipPointerHeld || Keyboard.current?.escapeKey.isPressed == true);
+            if (!held)
+            {
+                skipHeld = 0f;
+                skipRequested = false;
+            }
+            else if (!skipRequested)
+            {
+                skipHeld += Time.unscaledDeltaTime;
+                if (skipHeld >= SkipHoldSeconds)
+                {
+                    skipRequested = true;
+                    flow.SkipIntro();
+                }
+            }
+            skipFill.anchorMax = new Vector2(Mathf.Clamp01(skipHeld / SkipHoldSeconds), 1f);
         }
 
         private void DrawIntro()

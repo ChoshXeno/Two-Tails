@@ -225,8 +225,18 @@ namespace TwoTails.Prototype
         }
         public event System.Action<ControllerColliderHit> CollisionContact;
 
+        private Vector3 teammateSlide;
+        private float teammateSlideUntil;
+
         private void OnControllerColliderHit(ControllerColliderHit hit)
         {
+            if (verticalSpeed <= 0f && hit.normal.y > .35f &&
+                hit.collider.GetComponentInParent<PrototypeMotor>() is { } teammate && teammate != this)
+            {
+                var away = Vector3.ProjectOnPlane(transform.position - teammate.transform.position, Vector3.up);
+                teammateSlide = away.sqrMagnitude > .001f ? away.normalized : transform.right;
+                teammateSlideUntil = Time.time + .25f;
+            }
             if (hit.collider.TryGetComponent<CooperativeWeightBox>(out var box)) box.Push(this);
             if (hit.collider.TryGetComponent<ElephantFreePushBlock>(out var freeBlock)) freeBlock.TryPush(this, hit.moveDirection);
             CollisionContact?.Invoke(hit);
@@ -660,7 +670,8 @@ namespace TwoTails.Prototype
                 controller.stepOffset = stepOffset;
                 return;
             }
-            bool jump=jumpPending && (rabbit ? jumpsUsed < 2 : controller.isGrounded); jumpPending=false;
+            bool slidingOffPlayer = Time.time < teammateSlideUntil;
+            bool jump=jumpPending && !slidingOffPlayer && (rabbit ? jumpsUsed < 2 : controller.isGrounded); jumpPending=false;
             verticalSpeed = controller.isGrounded && verticalSpeed <= 0f
                 ? -2f
                 : verticalSpeed - gravity * FallingGravityScale * deltaTime;
@@ -671,10 +682,10 @@ namespace TwoTails.Prototype
                 verticalSpeed = Mathf.Sqrt(2f * gravity * jumpHeight * (rabbit ? rabbitJumpMultiplier : 1f));
             }
             AnimalMechanicsWorld.Instance?.RequestHeavyPush(this, direction);
-            CollisionFlags collisions = controller.Move(
-                (direction * speed + ropeMomentum + Vector3.up * verticalSpeed) * deltaTime);
+            Vector3 planarVelocity = slidingOffPlayer ? teammateSlide * Mathf.Max(3f, speed) : direction * speed + ropeMomentum;
+            CollisionFlags collisions = controller.Move((planarVelocity + Vector3.up * verticalSpeed) * deltaTime);
             if ((collisions & CollisionFlags.Above)!=0 && verticalSpeed>0) verticalSpeed=0;
-            if (!jump && verticalSpeed <= 0f && (collisions & CollisionFlags.Below) != 0)
+            if (!jump && Time.time >= teammateSlideUntil && verticalSpeed <= 0f && (collisions & CollisionFlags.Below) != 0)
             {
                 verticalSpeed = -2f;
                 ropeMomentum = Vector3.zero;

@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 5d62a5b711f11cb498d1c7286da92fa5, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: d893eab9c12dd4343b2816154755391d, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -5596,6 +5596,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 2.6875419e-11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.005859375
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5923,6 +5939,14 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: NaN
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8043,6 +8067,10 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 7e-45
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16947,6 +16975,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3.0082692e+25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.2e-43
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17680,6 +17720,18 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 0.005859375
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.005859375
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19964,6 +20016,22 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 6e-44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.11e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: -54.931686
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: -1.8768622e-31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26453,6 +26521,22 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 1.8989584e+28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 247.43533
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 7.5570586e+31
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 1.15760314e+27
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39651,6 +39735,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 7.83e-43
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41382,6 +41470,10 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.2e-43
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45384,6 +45476,10 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1e-45
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68170,6 +68266,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 3.011811e+25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 7.83e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 7.83e-43
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68709,6 +68817,10 @@ PrefabInstance:
     - target: {fileID: 804583507790021189, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
       propertyPath: m_Name
       value: Lantern (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 7e-45
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -87882,6 +87994,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 2.6880748e-11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: NaN
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -93105,7 +93233,7 @@ MonoBehaviour:
   localLightFadeWidth: 0.45
   nightBrightness: 0.28
   nightTint: {r: 0.38, g: 0.52, b: 0.75, a: 1}
-  foxBrightness: 0.5
+  foxBrightness: 0.8
   foxGamma: 0.85
   transparentShader: {fileID: 4800000, guid: 3c9ff2200a9064e4393e1d82e54afb39, type: 3}
   revealBarriers: []
@@ -109725,6 +109853,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: 2.6872754e-11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.2e-43
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 0.005859375
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110931,6 +111075,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern
       objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.w
+      value: -1.4081924e-20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.x
+      value: 326
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 151
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574056550509552811, guid: e45e7e729a4e27842a39bcab9ff3cc05, type: 3}
+      propertyPath: m_BoundingSphereOverride.z
+      value: 18
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -111425,7 +111585,166 @@ MonoBehaviour:
   whiteToSignal: 0.25
   teammateFade: 0.25
   endFade: 0.4
-  targets: []
+  targets:
+  - id: 3285ed9804d040b082bfb20e1216ae79
+    root: {fileID: 1727999039}
+    anchor: {fileID: 0}
+  - id: 2e678128170e42909b3c417ae5609a0f
+    root: {fileID: 119520198}
+    anchor: {fileID: 0}
+  - id: 376dff71c4904e4aa961a67325d3287b
+    root: {fileID: 360259982}
+    anchor: {fileID: 0}
+  - id: d6ade65331904bd7bdd0e404f232329a
+    root: {fileID: 600368714}
+    anchor: {fileID: 0}
+  - id: bfd289528c824b79948d0581c50c6a7e
+    root: {fileID: 1085174167}
+    anchor: {fileID: 0}
+  - id: 79a245e1fd80409383742dba8871b1f6
+    root: {fileID: 2002175544}
+    anchor: {fileID: 0}
+  - id: 90f8d38d4047491daad7f5c5dd041995
+    root: {fileID: 1068792998}
+    anchor: {fileID: 0}
+  - id: fc613d329ae941769b773704c165a72a
+    root: {fileID: 1680275817}
+    anchor: {fileID: 0}
+  - id: 466a272c1030497daa2922b3695144b0
+    root: {fileID: 1334668459}
+    anchor: {fileID: 0}
+  - id: 469f6d722e8d456d8664d2a81a7145d0
+    root: {fileID: 1153880755}
+    anchor: {fileID: 0}
+  - id: 2b7bbcc1fae942a1891a75028832f150
+    root: {fileID: 845950429}
+    anchor: {fileID: 0}
+  - id: aa54331c649446a093d3bac38963fba2
+    root: {fileID: 1950384354}
+    anchor: {fileID: 0}
+  - id: e05ce2cd388f4c51a06365cf8bf86c02
+    root: {fileID: 1288924652}
+    anchor: {fileID: 0}
+  - id: d172a26174f04a519cf78510bcf2ea58
+    root: {fileID: 1193337863}
+    anchor: {fileID: 0}
+  - id: 9cb88759c61843d096105c0ec4283645
+    root: {fileID: 159622225}
+    anchor: {fileID: 0}
+  - id: 913c922fb9ab4a5dad0d2e2e13aea8c5
+    root: {fileID: 977514919}
+    anchor: {fileID: 0}
+  - id: 6091d6c3c33e46498f6beb5d3b10ab15
+    root: {fileID: 1835525736}
+    anchor: {fileID: 0}
+  - id: cc23300585f34b9d8640a81869877ed7
+    root: {fileID: 1510851281}
+    anchor: {fileID: 0}
+  - id: b71f368baf1e470db17641fee0083447
+    root: {fileID: 134325321}
+    anchor: {fileID: 0}
+  - id: d35186b096c1409c985e36e857a7dfb2
+    root: {fileID: 1649792331}
+    anchor: {fileID: 0}
+  - id: 0663767048a9483f9d69f9cb2d5cb365
+    root: {fileID: 1423508498}
+    anchor: {fileID: 0}
+  - id: 6d1d5b77a67847d1bba57a2573fd0956
+    root: {fileID: 1109891998}
+    anchor: {fileID: 0}
+  - id: 265cdd52b3e045ad818e6557eb4de9ef
+    root: {fileID: 1456831316}
+    anchor: {fileID: 0}
+  - id: a9d184f44b1b4f04a6556b6f1ed75178
+    root: {fileID: 987641695}
+    anchor: {fileID: 0}
+  - id: 44a0aab2d5e0446ca3d7e0a5b0f4e617
+    root: {fileID: 1002180665}
+    anchor: {fileID: 0}
+  - id: 3b8e2585ff6d409b9a66cc832c426079
+    root: {fileID: 1198973230}
+    anchor: {fileID: 0}
+  - id: 7d61a37c82a04bbc8da8df2adce8a536
+    root: {fileID: 654730055}
+    anchor: {fileID: 0}
+  - id: 822734809beb4accbb0dd31a33801ccc
+    root: {fileID: 2088051769}
+    anchor: {fileID: 0}
+  - id: 7846a047571e4c0983c31a40dc1ba39b
+    root: {fileID: 394063839}
+    anchor: {fileID: 0}
+  - id: 5b4c02e0767a4900ae185cb781a6264a
+    root: {fileID: 443285577}
+    anchor: {fileID: 0}
+  - id: 4040db6fe9d24811ab3c8d9e1da025ac
+    root: {fileID: 1345188767}
+    anchor: {fileID: 0}
+  - id: c1c2ff5ae7df40389e0dafade473291d
+    root: {fileID: 256166301}
+    anchor: {fileID: 0}
+  - id: ec6869bb290c4b2e96c7a3ae6cf7bade
+    root: {fileID: 1863269884}
+    anchor: {fileID: 0}
+  - id: f54d7e468d7a41cbbe5b818e52920aac
+    root: {fileID: 494298616}
+    anchor: {fileID: 0}
+  - id: 95edf6b3cd39488997fbaa7156a37472
+    root: {fileID: 1290641636}
+    anchor: {fileID: 0}
+  - id: 494b8614cd1a459aabe5415767bd3248
+    root: {fileID: 2013674515}
+    anchor: {fileID: 0}
+  - id: 559256ae4e6d44a28cf56ebc4569ef2b
+    root: {fileID: 322617028}
+    anchor: {fileID: 0}
+  - id: 656635ea8fbb4c80aecda2cc585d40fb
+    root: {fileID: 581747211}
+    anchor: {fileID: 0}
+  - id: 782c184cefad41ff9c0e4893d47d90c4
+    root: {fileID: 2060360174}
+    anchor: {fileID: 0}
+  - id: d63cb37a4cba4be7aa6746db5531b26d
+    root: {fileID: 2106322474}
+    anchor: {fileID: 0}
+  - id: 0b7d2af8876841769f385f9a34328022
+    root: {fileID: 2050102660}
+    anchor: {fileID: 0}
+  - id: fe1af0ad4f804254b39217a3a8bcb2f2
+    root: {fileID: 1382959923}
+    anchor: {fileID: 0}
+  - id: 7cc0b4909f7e4a1fb87c5a0d2f03d086
+    root: {fileID: 1475770580}
+    anchor: {fileID: 0}
+  - id: f3fb8bcf605f475cb0fe35159c47142d
+    root: {fileID: 95303204}
+    anchor: {fileID: 0}
+  - id: 5f174c93b89d494d8470dec7c493a55e
+    root: {fileID: 776901583}
+    anchor: {fileID: 0}
+  - id: 7531aaf1619145d38fee2e4dc32199ae
+    root: {fileID: 946031634}
+    anchor: {fileID: 0}
+  - id: c9c3052a96294292a6eef3e3b66d84f3
+    root: {fileID: 453430460}
+    anchor: {fileID: 0}
+  - id: addac963a22341de9b91b104a8107e5d
+    root: {fileID: 1487507171}
+    anchor: {fileID: 0}
+  - id: f894fcada66246d7a22a7335552d7f29
+    root: {fileID: 1450405875}
+    anchor: {fileID: 0}
+  - id: d2e733f3802941f1b576f6ef90ad29c1
+    root: {fileID: 37097413}
+    anchor: {fileID: 0}
+  - id: 86cd70875e5543288acddabf674af5af
+    root: {fileID: 983427276}
+    anchor: {fileID: 0}
+  - id: 9380fe8e098f40108f8f156b7475696a
+    root: {fileID: 1802346798}
+    anchor: {fileID: 0}
+  - id: b7bd8e7062d64cc19d061f41659c8a73
+    root: {fileID: 266493138}
+    anchor: {fileID: 0}
 --- !u!114 &875340100200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111442,7 +111761,7 @@ MonoBehaviour:
   adventureAudio: {fileID: 11400000, guid: 19fa64bdd7c46194ab03adf19eaddcaf, type: 2}
   forestLoop:
     clip: {fileID: 8300000, guid: 65db4e76829404d4ea3a954e945a14eb, type: 3}
-    volume: 0.08
+    volume: 0.03
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}
@@ -111498,7 +111817,7 @@ MonoBehaviour:
     toneCutoffHz: 22000
   walkLoop:
     clip: {fileID: 8300000, guid: e2894e11dc13d71449f4eba6723a12ed, type: 3}
-    volume: 1
+    volume: 0.8
     distance: 22
     sourceAnchor: {fileID: 0}
     sourceOffset: {x: 0, y: 0, z: 0}

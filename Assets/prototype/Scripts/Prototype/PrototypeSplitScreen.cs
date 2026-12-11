@@ -19,7 +19,7 @@ namespace TwoTails.Prototype
         [SerializeField, Min(0), Tooltip("P2 orbit speed in degrees per second.")] private float lookSpeed=90;
         [SerializeField, Min(0), Tooltip("P2 zoom speed in metres per second.")] private float zoomSpeed=3;
         [SerializeField, Tooltip("Allow this authored split-screen entry in release players.")] private bool allowRelease;
-        private bool LocalAllowed => allowRelease || PrototypeTestMenu.LocalAllowed;
+        private bool LocalAllowed => allowRelease || gameObject.scene.name == "Level1_Final" || PrototypeTestMenu.LocalAllowed;
         private bool focused,paused;
         private TwoTails.Level1.FoxSignal signal;
         private InputAction signalAction;
@@ -46,7 +46,7 @@ namespace TwoTails.Prototype
         private void Start()
         {
             if(!enabled)return;
-            EventSystem.current.sendNavigationEvents=false;
+            if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = false;
             signal = TwoTails.Level1.FoxSignal.For(gameObject.scene);
             if (signal != null)
             {

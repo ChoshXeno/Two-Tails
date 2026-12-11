@@ -1,5 +1,41 @@
 # Two Tails project status
 
+## Ground contact, dialogue wrapping and disconnect notice
+
+Anchored animal visuals to the CharacterController foot plane and added lateral slide-off when a descending player lands on another player. Dialogue now wraps with fixed text sizes and a separate hint area. When the host loses a connected gameplay peer or a guest loses the host, the return flow presents a disconnect notice on the main-menu scene. Unity compilation passed with zero errors. Visual ground contact, stacking, longest dialogue at mobile aspect ratios, and two-peer disconnect are Not Tested. No build was requested.
+
+Performance review: the prior capture shows 19.3 FPS, 51.8 ms per frame, 15.0 ms GPU, about 1.4 million triangles and 3,117 draw calls. Profile CPU and render submission on a physical target phone before changing graphics quality. The online path currently submits guest input about every 33 ms and publishes authoritative snapshots about every 66 ms, then smooths actor positions client-side. Next step is to measure RTT, snapshot gaps and corrections separately from frame time, then evaluate buffered interpolation and local prediction.
+
+## Windows gameplay regression pass
+
+The old Player log repeatedly threw in PrototypeLocalInput.IsInteractHeld during traversal and cargo physics. The formal split-screen rig also had its release flag disabled, disabling actors and attempting a prototype menu load. The formal scene now allows release split-screen, and input reads tolerate inactive, uninitialized actors. Online changes hide the in-game room panel for the adventure flow, locate nested story/audio components, refresh authoritative story state, smooth the two client actor poses, preserve cargo deck world rotation, and shut down the local connection before bounded service cleanup. Death zones retry player recovery on trigger stay. Both formal scenes now store 53 Fox Signal targets derived from editor markers. The build validates the saved references because Editor-only markers are already stripped at that stage. The intro supports a 1.25-second hold on the skip control or Escape, with a progress fill.
+
+Verified in split-screen Editor Play Mode: a simulated pointer hold advanced the intro and loaded Level1_Final, both animals spawned, the two cameras occupied half-width viewports, 53 Signal targets were loaded, and placing an animal inside each of the 10 authored death volumes triggered recovery. Bridge speed settings already match between the authored scenes. The Windows x64 build succeeded with zero errors and six warnings at Builds/Windows-Fixes/TwoTails.exe. Observed the standalone main menu, skip progress filling, Chapter One, and both animals and the dialogue rendering in split-screen. Connected Editor/Player testing, route-level death volume coverage, drawbridge timings, disconnect recovery, latency and FPS comparisons remain Not Tested.
+
+## Windows release with application icon
+
+Set dialogue Hover to a 0.5 one-shot volume scale and configured Assets/Media/TwoTailsIcon.png in Unity's default and standalone application icon slots. Unity 6000.6.8f1 compiled the code successfully. Exported Windows x64 to Builds/Windows-Release with the Windows profile's four saved scenes. The CLI timed out waiting for the build report, but Unity generated the executable and runtime files. Extracted the executable icon and visually confirmed the standalone rendered Chapter One and the level. The Player log reported an unsupported or stripped Panini Projection shader. Audible Hover level and connected online play are Not Tested.
+
+## Dialogue sound effects
+
+Fixed a regression after scene serialization left both dialogue audio references empty. Dialogue now obtains the existing Sound Settings through Level1GameplayAudio in the same scene. Unity compilation passed with zero errors. A split-screen Play Mode test queued a dialogue, observed the Pop source being created, then accepted a manual interaction and observed the source playing. Audible output and connected Host/Client remain Not Tested.
+
+Both formal Level 1 scenes use the shared Sound Settings asset for dialogue. Pop plays when the dialogue panel becomes visible from hidden. Hover plays when a manual Interact is accepted, including completing the text reveal, and the online server forwards it to the remote peer. Automatic progression is silent. Audio clip GUIDs were checked against the supplied menu assets. Audible Play Mode and connected Host/Client checks are Not Tested.
+
+## Level 1 lighting bake
+
+Rebaked and saved both formal Level 1 scenes with the existing lighting configuration. Both loaded two lightmaps. At the E10 Beaver Summit checkpoint in split-screen Play Mode, the enabled lights remained realtime. The lantern cast amber light on the ground, the campfire retained its orange flame and warm light settings, and the mushrooms cast their authored cyan light. Captures are in Logs/Beaver-Summit-Lighting.png and Logs/Beaver-Summit-Lighting-Closeup.png. Performance improvement and connected online visuals are Not Tested.
+
+Saved the pending scene edits and rebaked both formal Level 1 scenes in Unity 6000.6.8f1. After reopening, each scene loaded two lightmaps and all 37 Lantern lights had cleared their stale baked flags. Split-screen Play Mode rendered a warm light pool beneath the entrance lantern while the mushroom remained blue. Evidence is in Logs/Lantern-Warm-Light.png. Connected online visuals and a new standalone build remain Not Tested.
+
+Follow-up diagnosis in Unity confirmed all 37 active Lantern lights in Level1_Final were enabled and configured as Realtime while their loaded baking output still reported Baked and isBaked=true. Refresh both scenes' lighting data with the current prefab settings. The rebake was stopped before changes because Level1_Final has unsaved Editor changes. Visual verification remains pending.
+
+Restored the shared Lantern prefab's light to Realtime after the user reported missing lantern illumination. Unity 6000.6.8f1 imported the light as enabled, intensity 3 and range 50. Both formal scenes reference 37 instances with no serialized light-mode overrides found. Existing baked assets remain in place. Visual confirmation of the warm light and any residual baked contribution is Not Tested.
+
+Unity 6000.6.8f1 baked Level1_Final and Level1_Final_Online separately using their existing lighting configuration. Both saved scenes were reopened in the Editor and each loaded two lightmaps from its own LightingData.asset. The split-screen baseline loaded zero lightmaps and had 31 active realtime lights and 37 active baked lights. This pass preserved the existing light modes and GI contributor flags.
+
+Not Tested: Play Mode night-vision regression, connected Host/Client, performance, and standalone builds. The reusable baker, probe generation, UV audit and quality preset tuning from the broader specification remain open.
+
 ## Level 1 HUD, low gravity and chapter audio follow-up
 
 Removed the marked player-name, checkpoint, gravity and keyboard labels from the formal gameplay HUD. G and checkpoint shortcuts retain their input bindings. Low gravity skips landing-impact death and Level 1 player death-zone triggers. Below-map falls return the player to a checkpoint without a death state in low gravity. Crate recovery remains enabled.

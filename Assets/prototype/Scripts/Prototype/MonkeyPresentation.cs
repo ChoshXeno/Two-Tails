@@ -99,11 +99,13 @@ namespace TwoTails.Prototype
             }
 
             if (visual.model == null) return;
-            // The placeholder mount is centred on the capsule and can change scale
-            // during an exchange. Keep the model's authored feet at the player root.
+            // The root and the controller's foot plane can differ between scene rigs.
+            Vector3 groundAnchor = owner.transform.position;
+            if (!lobby && owner.TryGetComponent<CharacterController>(out var capsule))
+                groundAnchor = owner.transform.TransformPoint(capsule.center - Vector3.up * (capsule.height * .5f));
             visual.model.transform.localPosition = lobby
                 ? Vector3.zero
-                : mount.InverseTransformPoint(owner.transform.position);
+                : mount.InverseTransformPoint(groundAnchor);
             bool wasActive = visual.model.activeSelf;
             visual.model.SetActive(supported);
             if (placeholder != null) placeholder.enabled = !supported;

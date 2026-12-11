@@ -22,6 +22,7 @@ MonoBehaviour:
   back: {fileID: 8300000, guid: 8c3430bfb592e504498651a2bb436c64, type: 3}
   confirm: {fileID: 8300000, guid: 3339d8a437c474c4595ba8aa732b9ba4, type: 3}
   hover: {fileID: 8300000, guid: ffe1a80aba0c4b5409bbfecbf5190194, type: 3}
+  dialoguePop: {fileID: 8300000, guid: fa0c5fb6ff7858d459f4dcf7ca78272a, type: 3}
   lastPage: {fileID: 8300000, guid: 80b3dc7f4fb758e439007619fd5855ae, type: 3}
   load: {fileID: 8300000, guid: 067115b89c3627a43b0cde7d2ad5be36, type: 3}
   joined: {fileID: 8300000, guid: 16611fcccb1c254448bbf0a38058bd63, type: 3}

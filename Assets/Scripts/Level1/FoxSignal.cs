@@ -55,14 +55,16 @@ namespace TwoTails.Level1
         {
             instances[gameObject.scene] = this;
 #if UNITY_EDITOR
-            if (gameObject.scene.name == "Level1_Final") LoadAuthoredMarkers();
+            if (gameObject.scene.name is "Level1_Final" or "Level1_Final_Online") LoadAuthoredMarkers();
 #endif
             foreach (var target in targets)
                 target.renderers = target.root != null ? target.root.GetComponentsInChildren<Renderer>(true) : Array.Empty<Renderer>();
         }
 
 #if UNITY_EDITOR
-        public void LoadAuthoredMarkers()
+        public int SerializedTargetCount => Array.FindAll(targets, target => target.root != null).Length;
+
+        public int LoadAuthoredMarkers()
         {
             var entries = new List<Target>();
             foreach (var root in gameObject.scene.GetRootGameObjects())
@@ -76,6 +78,7 @@ namespace TwoTails.Level1
                     anchor = marker.transform != target ? marker.transform : null });
             }
             targets = entries.ToArray();
+            return targets.Length;
         }
 #endif
 

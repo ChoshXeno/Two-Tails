@@ -67,13 +67,14 @@ namespace TwoTails.Prototype
             }
         }
         public event System.Action InteractionPressed;
-        public bool IsInteractHeld => !storyConsumedHold && !motor.StoryLocked &&
+        public bool IsInteractHeld => motor != null && !storyConsumedHold && !motor.StoryLocked &&
             (externalInput ? externalInteract : isActiveAndEnabled && hasFocus && !paused && !EditingText &&
             (hudInteract || interact?.IsPressed() == true));
 
         internal void ApplySceneInput(Vector2 direction, bool hold, bool press, bool jumpPressed, bool auxiliaryHeld,
             int storyRevision = -1, bool dialogueFirst = false)
         {
+            if (motor == null) return;
             externalInput = true;
             if (externalInteract && !hold) motor.ReleaseGrip();
             externalInteract = hold;

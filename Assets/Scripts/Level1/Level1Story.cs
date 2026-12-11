@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TwoTails.Prototype;
+using TwoTails.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -41,6 +42,8 @@ namespace TwoTails.Level1
         [SerializeField] private Vector3 cameraOffset;
         [SerializeField] private AnimationCurve cameraEasing = AnimationCurve.EaseInOut(0, 0, 1, 1);
         [SerializeField] private AudioClip levelCompleteSound;
+        private AdventureAudio dialogueAudio;
+        private AudioSource dialogueEffects;
         [SerializeField] private Sprite foxPortrait, monkeyPortrait;
         [SerializeField] private bool logEvents;
 
@@ -98,6 +101,12 @@ namespace TwoTails.Level1
 
         private void Start()
         {
+            foreach (var audio in FindObjectsByType<Level1GameplayAudio>())
+            {
+                if (audio.gameObject.scene != gameObject.scene) continue;
+                dialogueAudio = audio.AdventureAudioSettings;
+                break;
+            }
             if (gameObject.scene.name == "Level1_Final")
                 LocalGameplayHud.Build(this, traversal, players);
         }
@@ -111,7 +120,9 @@ namespace TwoTails.Level1
 
         private void Update()
         {
-            if (Level1CrateLoop.HasAuthority())
+            if (gameObject.scene.name == "Level1_Final_Online"
+                ? Unity.Netcode.NetworkManager.Singleton is { IsListening: true, IsServer: true }
+                : Level1CrateLoop.HasAuthority())
             {
                 if (phase < Phase.Camera) SampleArrival();
                 if (sequence >= 0 && Time.timeScale > 0f && lastAdvanceFrame != Time.frameCount)
@@ -298,6 +309,9 @@ namespace TwoTails.Level1
             if ((observedRevision >= 0 && observedRevision != revision) || lastAdvanceFrame == Time.frameCount)
                 return true;
             lastAdvanceFrame = Time.frameCount;
+            PlayDialogueAdvanceSound();
+            if (Online)
+                FindFirstObjectByType<Level1OnlinePlay>()?.SendDialogueAdvanceSound();
             if (!finalText && Time.unscaledTime - revealStarted < CurrentLine.text.Length / CharactersPerSecond)
             {
                 finalText = true;
@@ -307,6 +321,21 @@ namespace TwoTails.Level1
             }
             AdvanceLine();
             return true;
+        }
+
+        internal void PlayDialogueAdvanceSound() =>
+            PlayDialogueSound(dialogueAudio != null ? dialogueAudio.hover : null, 0.5f);
+
+        private void PlayDialogueSound(AudioClip clip, float volume = 1f)
+        {
+            if (clip == null) return;
+            if (dialogueEffects == null)
+            {
+                dialogueEffects = gameObject.AddComponent<AudioSource>();
+                dialogueEffects.playOnAwake = false;
+                dialogueEffects.outputAudioMixerGroup = dialogueAudio.Sfx;
+            }
+            dialogueEffects.PlayOneShot(clip, volume);
         }
 
         private void AdvanceLine()
@@ -429,6 +458,8 @@ namespace TwoTails.Level1
                         transitionDuration, cameraEasing, cameraOffset, cinematicFov);
 
             bool showing = sequence >= 0;
+            if (showing && !dialoguePanel.gameObject.activeSelf && dialogueAudio != null)
+                PlayDialogueSound(dialogueAudio.dialoguePop);
             float fadeTime = showing ? hudTheme.fadeIn : hudTheme.fadeOut;
             dialogueOpacity = Mathf.MoveTowards(dialogueOpacity, showing ? 1f : 0f,
                 Time.unscaledDeltaTime / Mathf.Max(.01f, fadeTime));
@@ -476,6 +507,7 @@ namespace TwoTails.Level1
             float bottom = Online ? .07f : .33f;
             float side = Online ? .22f : .29f;
             dialoguePanel = Panel(safe, "Dialogue", new Vector2(side, bottom), new Vector2(1f - side, bottom + .19f));
+            dialoguePanel.gameObject.SetActive(false);
             var artwork = dialoguePanel.GetComponent<Image>();
             artwork.sprite = hudTheme.dialogue;
             artwork.type = Image.Type.Sliced;
@@ -497,10 +529,11 @@ namespace TwoTails.Level1
             speakerLabel.color = new Color32(42, 30, 24, 255);
             speechLabel = DialogueText(dialoguePanel, "Line", new Vector2(.065f, .22f),
                 new Vector2(.94f, .83f), 31);
-            speechLabel.fontSizeMin = 22;
-            speechLabel.enableAutoSizing = true;
+            speechLabel.enableAutoSizing = false;
+            speechLabel.textWrappingMode = TextWrappingModes.Normal;
+            speechLabel.overflowMode = TextOverflowModes.Truncate;
             advanceLabel = DialogueText(dialoguePanel, "Advance", new Vector2(.56f, .045f),
-                new Vector2(.93f, .25f), 19);
+                new Vector2(.93f, .19f), 19);
             advanceLabel.alignment = TextAlignmentOptions.MidlineRight;
             advanceLabel.text = "Press Interact to continue";
             completionPanel = Panel(safe, "Finished", new Vector2(.20f, .18f), new Vector2(.80f, .82f));

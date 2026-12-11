@@ -28,6 +28,7 @@ namespace TwoTails.Level1
 
         [SerializeField] private AudioMixerGroup output;
         [SerializeField] private TwoTails.Adventure.AdventureAudio adventureAudio;
+        internal TwoTails.Adventure.AdventureAudio AdventureAudioSettings => adventureAudio;
         [Header("Ambience")]
         [SerializeField] private Cue forestLoop = new() { volume = .32f };
         [SerializeField] private Cue riverLoop = new() { volume = .48f, distance = 32f };

@@ -44,6 +44,14 @@ namespace TwoTails.Level1
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
         private void GameplayAudioRpc(Level1GameplayAudio.EventCue cue, Vector3 position) =>
             gameplayAudio?.PlayReplicated(cue, position);
+
+        internal void SendDialogueAdvanceSound()
+        {
+            if (IsSpawned && IsServer) DialogueAdvanceSoundRpc();
+        }
+
+        [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
+        private void DialogueAdvanceSoundRpc() => story?.PlayDialogueAdvanceSound();
         private Level1Traversal traversalSimulation;
         private Level1Story story;
         private AdventureFlow adventure;
@@ -69,11 +77,15 @@ namespace TwoTails.Level1
         private bool remoteInteraction, touchDialoguePress;
         private int localSeat = -1;
         private double nextSubmit, nextState;
+        private double nextStoryRefresh;
         private bool wasConnected;
         private bool pressedJump, pressedInteract;
         private FoxSignal signal;
         private int signalPlayerCount;
         private bool wasRope;
+        private readonly Vector3[] actorPosition = new Vector3[2];
+        private readonly Quaternion[] actorRotation = new Quaternion[2];
+        private readonly bool[] actorPoseReady = new bool[2];
 
         private struct SignalState : INetworkSerializable, IEquatable<SignalState>
         {
@@ -99,8 +111,8 @@ namespace TwoTails.Level1
             }
             foreach (var root in gameObject.scene.GetRootGameObjects())
             {
-                if (story == null) root.TryGetComponent(out story);
-                if (gameplayAudio == null) root.TryGetComponent(out gameplayAudio);
+                if (story == null) story = root.GetComponentInChildren<Level1Story>(true);
+                if (gameplayAudio == null) gameplayAudio = root.GetComponentInChildren<Level1GameplayAudio>(true);
             }
             input = Instantiate(inputActions);
             var map = input.FindActionMap("Gameplay", true);
@@ -140,6 +152,7 @@ namespace TwoTails.Level1
         public override void OnNetworkSpawn()
         {
             signalState.OnValueChanged += ApplySignal;
+            if (!IsServer) story?.ResetRun();
             adventure?.EnterGameplay(scenePlayers: true);
             cargoLoop = Array.Find(serverSimulation, item => item is Level1CrateLoop) as Level1CrateLoop;
             traversalSimulation = Array.Find(serverSimulation, item => item is Level1Traversal) as Level1Traversal;
@@ -158,11 +171,13 @@ namespace TwoTails.Level1
         public override void OnNetworkDespawn()
         {
             signalState.OnValueChanged -= ApplySignal;
+            Array.Clear(actorPoseReady, 0, actorPoseReady.Length);
             signal?.ResetSignal();
             if (IsServer) signalState.Value = default;
             story?.ResetRun();
             acknowledgedCameraRevision = -1;
             sentStoryRevision = sentStoryReady = sentStoryPlayerCount = -1;
+            nextStoryRefresh = 0;
             if (cargoLoop != null) cargoLoop.HideCargoRopes();
             remoteBridgePlateMask = 0;
             remoteSymbolPlateMask = 0;
@@ -240,6 +255,18 @@ namespace TwoTails.Level1
 
         private void Update()
         {
+            if (IsSpawned && !IsServer)
+            {
+                float blend = 1f - Mathf.Exp(-20f * Time.unscaledDeltaTime);
+                for (int i = 0; i < actors.Length; i++)
+                {
+                    if (!actorPoseReady[i] || !actors[i].gameObject.activeSelf) continue;
+                    var target = actors[i].transform;
+                    target.SetLocalPositionAndRotation(
+                        Vector3.Lerp(target.localPosition, actorPosition[i], blend),
+                        Quaternion.Slerp(target.localRotation, actorRotation[i], blend));
+                }
+            }
             if (IsSpawned && !IsServer && cargoLoop != null)
                 cargoLoop.UpdateBridgePlateVisuals(remoteBridgePlateMask, Time.deltaTime);
             if (IsSpawned && !IsServer && traversalSimulation != null)
@@ -294,7 +321,7 @@ namespace TwoTails.Level1
                     string downPath = swimming ? "<Gamepad>/buttonWest" : "<Gamepad>/buttonNorth";
                     if (!downTouchInput.Held && downTouchInput.controlPath != downPath) downTouchInput.controlPath = downPath;
                 }
-                if (fox && !wasRope && Application.isFocused && !code.isFocused &&
+                if (fox && !wasRope && Application.isFocused && (code == null || !code.isFocused) &&
                     auxiliary?.WasPressedThisFrame() == true) signal.Toggle(actor);
                 wasRope = rope;
                 ReadLocalInput(wall);
@@ -323,7 +350,7 @@ namespace TwoTails.Level1
         private void RequestSignalRpc(FixedString64Bytes id, RpcParams rpc = default)
         {
             int seat = session.SlotFor(rpc.Receive.SenderClientId);
-            if (Time.timeScale == 0 || signal == null || seat >= session.PlayerCount || seat >= actors.Length) return;
+            if (Time.timeScale == 0 || signal == null || seat < 0 || seat >= session.PlayerCount || seat >= actors.Length) return;
             if (!signal.TryConfirm(actors[ActorForSeat(seat)], id.ToString())) return;
             signalPlayerCount = session.PlayerCount;
             signalState.Value = new SignalState { Target = id, End = signal.EndsAt };
@@ -336,7 +363,7 @@ namespace TwoTails.Level1
 
         private void ReadLocalInput(bool wall)
         {
-            bool ready = Application.isFocused && code != null && !code.isFocused;
+            bool ready = Application.isFocused && (code == null || !code.isFocused);
             bool wallUp = wall && jumpTouchInput.Held, wallDown = wall && downTouchInput.Held;
             bool interactStarted = ready && !wallUp && interact.WasPressedThisFrame();
             pressedInteract |= interactStarted;
@@ -396,8 +423,10 @@ namespace TwoTails.Level1
                 story.WriteSnapshot(out int revision, out int active, out int line, out int first,
                     out bool full, out byte ending, out int ready);
                 int playerCount = session.PlayerCount;
-                if (revision != sentStoryRevision || ready != sentStoryReady || playerCount != sentStoryPlayerCount)
+                if (revision != sentStoryRevision || ready != sentStoryReady || playerCount != sentStoryPlayerCount ||
+                    Time.unscaledTimeAsDouble >= nextStoryRefresh)
                 {
+                    nextStoryRefresh = Time.unscaledTimeAsDouble + 1;
                     sentStoryRevision = revision;
                     sentStoryReady = ready;
                     sentStoryPlayerCount = playerCount;
@@ -444,11 +473,21 @@ namespace TwoTails.Level1
             for (int i = 0; i < length; i++)
             {
                 var t = sharedTransforms[start + i];
-                t.SetLocalPositionAndRotation(p[i], r[i]);
+                int actor = actors[0].transform == t ? 0 : actors[1].transform == t ? 1 : -1;
+                if (actor < 0) t.SetLocalPositionAndRotation(p[i], r[i]);
+                else
+                {
+                    if (!actorPoseReady[actor] || (t.localPosition - p[i]).sqrMagnitude > 4f)
+                        t.SetLocalPositionAndRotation(p[i], r[i]);
+                    actorPosition[actor] = p[i];
+                    actorRotation[actor] = r[i];
+                    actorPoseReady[actor] = (flags[i] & 1) != 0;
+                }
                 if (t.gameObject.activeSelf != ((flags[i] & 1) != 0)) t.gameObject.SetActive((flags[i] & 1) != 0);
                 if (t.GetComponent<CharacterController>() == null && t.TryGetComponent<Collider>(out var c))
                     c.enabled = (flags[i] & 2) != 0;
             }
+            cargoLoop?.KeepCargoDecksLevel();
         }
 
         [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server, Delivery = RpcDelivery.Unreliable)]
@@ -493,6 +532,7 @@ namespace TwoTails.Level1
             dragSurface = orbit.gameObject;
             dragSurface.SetActive(false);
             var panel = PrototypeTestMenu.Rect("Room panel", safe, new Vector2(.5f,.92f), new Vector2(1120,153));
+            panel.gameObject.SetActive(gameObject.scene.name != "Level1_Final_Online" || adventure == null);
             panel.gameObject.AddComponent<Image>().color = new Color(.025f,.054f,.091f,.93f);
             CreateInput(panel);
             create = AddButton(panel,"Create Room",new Vector2(.19f,.64f),() => _ = room.CreateAsync());
@@ -506,6 +546,7 @@ namespace TwoTails.Level1
             leave = AddButton(panel,"Leave Room",new Vector2(.83f,.64f),() =>
             {
                 if (room.CanCancel) room.Cancel();
+                else if (adventure != null) adventure.ExitGameplay();
                 else _ = room.LeaveAsync();
             });
             leaveText = leave.GetComponentInChildren<Text>();

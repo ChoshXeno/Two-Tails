@@ -28,6 +28,7 @@ namespace TwoTails.Adventure
         private bool loadIssued;
         private bool returnToMenu;
         private bool intentionalExit;
+        private bool peerDisconnected;
         private bool usingScenePlayers;
         private AdventureAudio audioSettings;
         private AudioSource sceneMusic;
@@ -117,7 +118,7 @@ namespace TwoTails.Adventure
             if (returnToMenu && !network.IsListening && !network.ShutdownInProgress)
             {
                 returnToMenu = false;
-                ResumeOnlineMenu = !intentionalExit;
+                ResumeOnlineMenu = peerDisconnected || !intentionalExit;
                 Destroy(gameObject);
                 SceneManager.LoadSceneAsync(menuScene);
                 return;
@@ -135,10 +136,17 @@ namespace TwoTails.Adventure
                 }
                 if (live != connectedMask)
                 {
+                    bool lostPeer = CurrentStage == Stage.Gameplay && connectedMask == 3 && live != 3;
                     if (CurrentStage == Stage.Lobby)
                         for (int seat = 0; seat < selectedAnimals.Length; seat++)
                             if ((live & (1 << seat)) == 0) selectedAnimals[seat] = -1;
                     connectedMask = live;
+                    if (lostPeer)
+                    {
+                        peerDisconnected = true;
+                        ExitGameplay();
+                        return;
+                    }
                     ReadyMask &= live;
                     if (live != 3 && CurrentStage != Stage.Gameplay && !loadIssued)
                     {
@@ -241,6 +249,20 @@ namespace TwoTails.Adventure
             else if (network.IsConnectedClient) SendInput(1, revision);
         }
 
+        public void SkipIntro()
+        {
+            if (CurrentStage != Stage.Intro) return;
+            if (!Authority)
+            {
+                if (network.IsConnectedClient) SendInput(5);
+                return;
+            }
+            panelAt = Now;
+            CurrentStage = Stage.Chapter;
+            nextInputAt = panelAt + intro.finalFadeDuration + intro.chapterDuration;
+            Publish();
+        }
+
         private void AdvancePanel(int observedRevision)
         {
             if (!CanAdvance || observedRevision != revision) return;
@@ -326,6 +348,7 @@ namespace TwoTails.Adventure
             else if (kind == 2) Publish();
             else if (kind == 3) SelectAnimalForSeat(seat, value);
             else if (kind == 4 && value is 0 or 1) RequestPause(value == 1);
+            else if (kind == 5) SkipIntro();
         }
 
         private void Publish()

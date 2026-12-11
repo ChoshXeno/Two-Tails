@@ -19,6 +19,16 @@ namespace TwoTails.Level1
                     if (loop.gameObject.scene == gameObject.scene && loop.TryRespawnCrate(body))
                         return;
             }
+            CheckPlayer(other);
+        }
+
+        private void OnTriggerStay(Collider other)
+        {
+            if (Level1CrateLoop.HasAuthority()) CheckPlayer(other);
+        }
+
+        private void CheckPlayer(Collider other)
+        {
             if (other is not CharacterController || !other.TryGetComponent<PrototypeMotor>(out var motor) ||
                 motor.UsesLowGravity ||
                 !other.TryGetComponent<PrototypeAnimal>(out var animal)) return;
