@@ -1,5 +1,13 @@
 # Two Tails project status
 
+## Sanctuary Otter and Beaver
+
+Implemented the local split-screen species setup and a scene adapter for prototype swimming, wood pickup, two-log build progress, Beaver-only dam outline, rising water, full-submersion recovery and raft movement. Saved Sanctuary contains the dam, raft, stream and Alternative pose. The two log instances and Respawn/Puzzle Zone markers shown in the editor were not present in the saved scene inspected. Puzzle installation requires both named log instances, and marker recovery can fall back to the player spawn positions. Unity compilation, Play Mode behavior and device performance remain unverified. Next step: save the authored scene objects and run the full puzzle in local split screen.
+
+## Sanctuary local split-screen access
+
+Enabled and saved Sanctuary's existing `Local Split Screen` rig, which contains the project's Fox and Monkey `PrototypePlayer` controllers, separate follow cameras, and split viewports. `SanctuaryEntry` already selects this local rig when the scene is played directly; it continues to disable the rig for Online flow. `PrototypeSplitScreen.allowRelease` is enabled for this authored Sanctuary setup. This also makes the animal meshes available in the editor hierarchy/Scene View so their transforms can be selected and adjusted. The Unity bridge entered Play Mode and reported a ticking player loop once, but subsequently reported Play Mode stopped; direct movement and input-camera binding could not be confirmed. The editor scene was saved to retain the rig enablement and the user's loaded Sanctuary edits; new terrain assets seen in Git status were preserved. Next: enter Sanctuary directly and move Fox with WASD / E / Space and Monkey with Arrow keys / 0 / Enter; confirm independent camera control and validate the edited animal spawn positions.
+
 ## Buffered client movement presentation
 
 The user reported worse stop-start motion after arrival-interval smoothing. Replaced packet-triggered interpolation restarts with a six-sample fixed buffer per actor and a continuous presentation clock targeting roughly one 15 Hz snapshot of headroom. Host authority and RPC format are unchanged. Large corrections compare consecutive authoritative positions so presentation lag alone cannot trigger a snap. C# compilation passed. In a synthetic 120 Hz constant-motion model with alternating 0, 15 or 30 ms arrival jitter, the prior algorithm produced 60, 87 and 117 stationary frames out of 479 respectively. The new model produced zero in those three cases. This is a timing-model check only. A same-revision Editor and Windows Client Relay test remains required.

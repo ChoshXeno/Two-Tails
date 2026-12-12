@@ -35,18 +35,18 @@ Material:
     - _EnvironmentReflectionIntensity: 0.39
     - _FlowSpeed: 0.0001
     - _FoamAnimationSpeed: 0.09
-    - _FoamIntensity: 0.55
-    - _FoamScale: 2
+    - _FoamIntensity: 0.46
+    - _FoamScale: 1
     - _FoamSoftness: 0.75
     - _FoamWidth: 0.28
     - _FresnelPower: 4
-    - _FresnelStrength: 0.27
+    - _FresnelStrength: 0.41
     - _IntersectionEnabled: 1
-    - _Opacity: 0.8
+    - _Opacity: 0.78
     - _PatternIntensity: 0
     - _PatternScale: 1
-    - _Smoothness: 0.76
-    - _SpecularIntensity: 0.43
+    - _Smoothness: 0.78
+    - _SpecularIntensity: 0.65
     - _WaveAnimationSpeed: 0.25
     - _WaveFrequency: 1
     - _WaveStrength: 0

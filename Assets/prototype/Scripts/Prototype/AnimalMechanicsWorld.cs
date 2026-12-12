@@ -25,7 +25,7 @@ namespace TwoTails.Prototype
   internal PrototypeNightEnvironment Night => night;
   public const int BuildTarget = 20;
   private const int ReclaimStart = 40;
-  public int RequiredLogs => slots?.Length ?? 0;
+  public int RequiredLogs => sanctuary != null ? 2 : slots?.Length ?? 0;
   public float WaterTarget => RequiredLogs > 0 && Progress == RequiredLogs ? reservoir.TargetLevel : reservoir.InitialLevel;
   [SerializeField,Min(.01f),Tooltip("Authoritative water rise speed in metres per second.")] private float riseSpeed=.3f;
   [SerializeField,Min(.1f),Tooltip("Chest to target interaction distance.")] private float interactionDistance=1.5f;
@@ -43,7 +43,20 @@ namespace TwoTails.Prototype
   public double Now=>networked&&net!=null&&net.IsSpawned?net.NetworkManager.ServerTime.Time:Time.timeAsDouble;
   public int Progress => State.Progress;
   public static int Count(int mask){int n=0;for(;mask!=0;mask&=mask-1)n++;return n;}
-  private void Awake(){colors=new MaterialPropertyBlock();if(!(Application.isEditor||Debug.isDebugBuild)&&resetPoint!=null)resetPoint.gameObject.SetActive(false);Instance=this;net=GetComponent<AnimalMechanicsNetwork>();startA=displays[0].position;startB=displays[1].position;ConfigureExtendedCourse();ConfigureSlots();if(!networked)Initialize();}
+  private TwoTails.Adventure.SanctuaryDam sanctuary;
+  internal static void InstallSanctuary(Transform parent, Transform[] materials, Transform fence, TwoTails.Adventure.SanctuaryDam puzzle)
+  {
+   var holder = new GameObject("Dam Interactions");
+   holder.SetActive(false);
+   holder.transform.SetParent(parent, false);
+   var world = holder.AddComponent<AnimalMechanicsWorld>();
+   world.sanctuary = puzzle;
+   world.logs = materials;
+   world.dam = fence;
+   world.displays = System.Array.Empty<Transform>();
+   holder.SetActive(true);
+  }
+  private void Awake(){if (sanctuary != null) { Instance = this; return; }colors=new MaterialPropertyBlock();if(!(Application.isEditor||Debug.isDebugBuild)&&resetPoint!=null)resetPoint.gameObject.SetActive(false);Instance=this;net=GetComponent<AnimalMechanicsNetwork>();startA=displays[0].position;startB=displays[1].position;ConfigureExtendedCourse();ConfigureSlots();if(!networked)Initialize();}
   private void OnDestroy()
   {
    if (Instance == this) Instance = null;
@@ -91,7 +104,7 @@ namespace TwoTails.Prototype
   private const int ExtraLogStart = 60;
   private int LogIndex(int id) => id >= ExtraLogStart ? id - ExtraLogStart + 10 : id >= 10 && id < 20 ? id - 10 : -1;
   private bool IsLog(int id) => LogIndex(id) >= 0 && LogIndex(id) < Mathf.Min(logs.Length, AnimalMechanicsState.LogLimit);
-  private bool IsReclaim(int id) => id >= ReclaimStart && id < ReclaimStart + RequiredLogs;
+  private bool IsReclaim(int id) => sanctuary == null && id >= ReclaimStart && id < ReclaimStart + RequiredLogs;
   public bool IsPickup(int id) => IsLog(id) || IsReclaim(id);
   private bool IsBeaver(AnimalMechanicsActor actor) => actor != null &&
    actor.GetComponent<PrototypeAnimal>().Species == PrototypeSpecies.Beaver;
@@ -265,7 +278,7 @@ namespace TwoTails.Prototype
   }
   private void FixedUpdate()
   {
-   if (!Authority) return;
+   if (sanctuary != null || !Authority) return;
    StepHeavyPush();
    StepHeavyFall();
    if (State.WaterLevel == WaterTarget) return;
@@ -279,6 +292,12 @@ namespace TwoTails.Prototype
   {
    var previous = State;
    State = state;
+   if (sanctuary != null)
+   {
+    for (int i = 0; i < logs.Length; i++) logs[i].gameObject.SetActive((state.Picked & (1 << i)) == 0);
+    sanctuary.SetBuilt(state.Progress == RequiredLogs);
+    return;
+   }
    ApplyCourseState();
    reservoir.SetLevel(state.WaterLevel);
    if (previous.Revision == state.Revision && previous.WaterLevel != state.WaterLevel &&

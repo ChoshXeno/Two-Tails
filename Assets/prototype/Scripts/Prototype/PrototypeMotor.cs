@@ -653,6 +653,7 @@ namespace TwoTails.Prototype
             }
 
             float deltaTime = Time.deltaTime;
+            TwoTails.Adventure.SanctuaryDam.Active?.RequestPush(this, direction);
             if(GetComponent<PrototypeSwimmer>()?.Move(direction,deltaTime,controller)==true){jumpPending=false;climbing=null;climbingGeometry=null;mantling=false;verticalSpeed=0;if(visual!=null&&direction.sqrMagnitude>.0001f)visual.rotation=Quaternion.RotateTowards(visual.rotation,Quaternion.LookRotation(direction),turnSpeed*deltaTime);return;}
             if (MoveOnRope(direction, deltaTime)) return;
             if(Climb(direction,deltaTime))return;

@@ -32,7 +32,7 @@ namespace TwoTails.Prototype
     if(!candidate.ContainsXZ(position)||position.y>candidate.Level-.45f||position.y<candidate.Bottom-.2f)continue;
     if(GetComponent<PrototypeAnimal>().Species!=PrototypeSpecies.Otter)
     {
-     if(position.y<candidate.Level-1.35f){GetComponent<PrototypeMotor>().Warp(candidate.SafeShore);GetComponent<AnimalMechanicsActor>()?.Feedback("Deep water: returned to shore");return true;}
+     if(!candidate.ExternalRecovery && position.y<candidate.Level-1.35f){GetComponent<PrototypeMotor>().Warp(candidate.SafeShore);GetComponent<AnimalMechanicsActor>()?.Feedback("Deep water: returned to shore");return true;}
      return false;
     }
     water=candidate;floating=true;depth=water.Level-surfaceOffset;entryUntil=Time.time+.32f;break;

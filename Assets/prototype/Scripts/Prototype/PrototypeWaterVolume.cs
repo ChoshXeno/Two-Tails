@@ -11,6 +11,15 @@ namespace TwoTails.Prototype
   [SerializeField,Tooltip("Safe dry recovery point for non-swimming animals.")] private Transform safeShore;
   public static readonly System.Collections.Generic.List<PrototypeWaterVolume> Active=new();
   private void OnEnable()=>Active.Add(this); private void OnDisable()=>Active.Remove(this);
+  internal bool ExternalRecovery { get; private set; }
+  internal void ConfigureLevels(float floor, float initial, float target)
+  {
+   bottom = floor;
+   initialLevel = initial;
+   targetLevel = target;
+   ExternalRecovery = true;
+   SetLevel(initial);
+  }
   public float Bottom=>bottom;public float InitialLevel=>initialLevel;public float TargetLevel=>targetLevel;
   public float Level {get;private set;}
   public Vector3 SafeShore=>safeShore.position;

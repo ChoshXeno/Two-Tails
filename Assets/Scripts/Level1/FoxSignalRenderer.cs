@@ -25,7 +25,7 @@ namespace TwoTails.Level1
         {
             var camera = renderingData.cameraData.camera;
             if (material != null && camera.cameraType == CameraType.Game &&
-                FoxSignal.For(camera.gameObject.scene) is { } signal && pass.Prepare(camera, signal))
+                pass.Prepare(camera, FoxSignal.For(camera.gameObject.scene)))
                 renderer.EnqueuePass(pass);
         }
 
@@ -70,8 +70,9 @@ namespace TwoTails.Level1
             public bool Prepare(Camera camera, FoxSignal signal)
             {
                 draws.Clear();
-                signal.Collect(camera, draws);
-                width = signal.Width;
+                signal?.Collect(camera, draws);
+                TwoTails.Adventure.SanctuaryDam.Active?.Collect(camera, draws);
+                width = signal != null ? signal.Width : 2;
                 ConfigureInput(draws.Exists(item => !item.through) ? ScriptableRenderPassInput.Depth : ScriptableRenderPassInput.None);
                 return draws.Count != 0;
             }

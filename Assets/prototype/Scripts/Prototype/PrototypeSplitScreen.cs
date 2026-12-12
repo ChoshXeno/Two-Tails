@@ -69,7 +69,7 @@ namespace TwoTails.Prototype
                     surface.gameObject.AddComponent<PrototypeOrbitDrag>().Configure(i == 0 ? camera : null,
                         signal != null ? point => signal.Pick(camera, point) : null);
                 }
-                if (!formalLevelOne) PrototypeTestMenu.TextAt(viewport,i==0?"P1 Fox":"P2 Monkey",new Vector2(0.5f,0.94f),new Vector2(450,60),30).gameObject.AddComponent<AnimalNameLabel>().Configure(players[i].GetComponent<PrototypeAnimal>(),i==0?"P1 ":"P2 ");
+                if (!formalLevelOne) PrototypeTestMenu.TextAt(viewport,$"P{i+1} {players[i].GetComponent<PrototypeAnimal>().Species}",new Vector2(0.5f,0.94f),new Vector2(450,60),30).gameObject.AddComponent<AnimalNameLabel>().Configure(players[i].GetComponent<PrototypeAnimal>(),i==0?"P1 ":"P2 ");
                 var seatCamera = cameras[i];
                 PrototypeMotor SignalPlayer() => seatCamera.Target != null ? seatCamera.Target.GetComponent<PrototypeMotor>() : null;
                 viewport.gameObject.AddComponent<BeaverInventoryHud>()

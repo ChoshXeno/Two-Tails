@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 namespace TwoTails.Adventure
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class SanctuaryEntry : MonoBehaviour
     {
         [SerializeField] private GameObject splitRig;
@@ -46,6 +47,7 @@ namespace TwoTails.Adventure
             {
                 // This rig owns both scene controllers: P1 Fox and P2 Monkey.
                 splitRig.SetActive(true);
+                SanctuaryDam.Install(splitRig);
             }
             flow?.EnterGameplay();
 
